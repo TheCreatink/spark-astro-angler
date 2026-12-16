@@ -17,6 +17,7 @@ Code: `src/radar/radar.js` (pure, tested in Node), `src/ui/radar.js` (the canvas
 }
 ```
 
+- With no `targets` at all the scope is not drawn (a spark that does not use the radar). With targets but none active at the moment it shows an empty scope reading NO SIGNAL.
 - `range`: metres from the centre to the rim of the scope (default 100).
 - `unlock`: optional conditions. Until they hold the scope is not drawn at all. When it first comes on during play, the player sees the toast "Proximity radar online". Set the flag from a scroll, a puzzle rule or a cutscene with `{ "set": "radar-online" }`. Leave `unlock` out for a radar that is always on.
 - `targets`: each has exactly one place to point at:

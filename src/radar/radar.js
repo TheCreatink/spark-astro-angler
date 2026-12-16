@@ -14,7 +14,7 @@ const SOURCES = ['poi', 'anchor', 'pickup', 'at'];
  */
 export function radar(defs, st, world, view, flagged = () => false) {
   const range = defs?.range ?? 100;
-  const on = !defs?.unlock || check(defs.unlock, st);
+  const on = (defs?.targets?.length ?? 0) > 0 && (!defs?.unlock || check(defs.unlock, st)); // no targets at all: no scope
   if (!on) return { on: false, range, blips: [] };
   const fx = -Math.sin(view.yaw), fz = -Math.cos(view.yaw), rx = Math.cos(view.yaw), rz = -Math.sin(view.yaw);
   const blips = [];

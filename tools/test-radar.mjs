@@ -59,6 +59,10 @@ t('the radar stays dark until it is unlocked', () => {
   assert.deepEqual(radar(defs, st(), world, look()), { on: false, range: 100, blips: [] });
   assert.equal(radar(defs, st({ flags: { 'radar-online': true } }), world, look()).blips.length, 1);
 });
+t('a radar with no targets defined is not drawn at all', () => {
+  assert.equal(radar({ range: 100, targets: [] }, st(), world, look()).on, false); assert.equal(radar({}, st(), world, look()).on, false);
+  assert.equal(radar({ targets: [{ poi: 'hall', when: [{ flag: 'never' }] }] }, st(), world, look()).on, true); // targets exist, none active now: an empty scope
+});
 t('a target that is not in the world is skipped without an error', () => {
   assert.deepEqual(radar({ targets: [{ poi: 'nowhere' }, { anchor: 'nowhere' }] }, st(), world, look()).blips, []);
 });

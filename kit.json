@@ -1,8 +1,8 @@
 {
  "kit": {
   "repo": "TheCreatink/emberforge",
-  "commit": "b7bc2ec54ab844e09177f97a77d11a9bde16d76b",
-  "syncedAt": "2026-12-16T12:11:14.685Z"
+  "commit": "18d40fabb4734ce6b6c1954b79a8b49290eacd23",
+  "syncedAt": "2026-12-16T12:12:11.086Z"
  },
  "owned": {
   ".gitignore": "431c304a5444170ded6cbc14583de239111bc111",
@@ -13,7 +13,7 @@
   "docs/INVENTORY.md": "5fa02f22acfd9df5602dfa159ab384e20adf35ca",
   "docs/LEVEL.md": "9960bd46e3f8e3a7550af61a30463ad68f8f0771",
   "docs/MODEL-FORMAT.md": "c7b9f7465b52420b097fdb0bf5c279817bca37d0",
-  "docs/RADAR.md": "9eeefb99c44568669bff4ce8f413dfd6822a9d94",
+  "docs/RADAR.md": "abbcd4ad4dd6ceaeb402b9c0178e840a765befad",
   "docs/SCRIBE.md": "0fee4e1b61f8e9b225411690002fe378aea41ad4",
   "docs/SOUND.md": "5dd248131c9a3068085337efb1f9836f87f815a4",
   "docs/SPARKS.md": "28e9a0a2904b22f476de70ed59711ec293b0cfb8",
@@ -45,7 +45,7 @@
   "src/main.js": "a36a8936d520bd07b39004ec836005b622a8ff36",
   "src/player/cameras.js": "592d13779fd49955300b162b54f1686307b2ab7c",
   "src/player/player.js": "de8c7c20ad72aca8b04aa750005cfd937a73890e",
-  "src/radar/radar.js": "a113dd1aa3c01706f6905fb702ff2af639be8a61",
+  "src/radar/radar.js": "ed07d76acf5721b05a04644624bc6ac4a8826e7b",
   "src/scribe/scribe.js": "d287f007de84aaf4a6dc34adcf4a1ac228155a42",
   "src/ui/circuit.js": "ca9ab9369bb6185ce86d8024ae77c796c515890b",
   "src/ui/debug.js": "a1f5e6746a157f89544a76cfe492d69d2a32e4f4",
@@ -74,7 +74,7 @@
   "tools/test-forge.mjs": "1ae8c2ed76d7331331417b01ebfd8775ca2db1de",
   "tools/test-game.mjs": "44ebb5ba28136668c2fc89a76c945d4b91b99a59",
   "tools/test-level.mjs": "1448f151870449f1d9b638ee149508562f18d733",
-  "tools/test-radar.mjs": "ff3d1c29bb4e85d09d26afa8a200c09baee00f52",
+  "tools/test-radar.mjs": "1ddb390b734473d2143dc35364f8a7670588daad",
   "tools/test-scribe.mjs": "8f5e4d7c07083a5d0a7fdc633aa56f701894cb5b",
   "tools/test-spark.mjs": "c55bfe83c00f51d91ab15096c7ca218953ef5f23",
   "tools/validate.mjs": "11169cd0e3530ce4caa1aac54fee61cf3ec41714",
