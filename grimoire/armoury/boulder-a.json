@@ -1,0 +1,86 @@
+{
+ "name": "Boulder A",
+ "tags": [
+  "rock",
+  "nature",
+  "blacksmith"
+ ],
+ "budget": 160,
+ "parts": [
+  {
+   "id": "main",
+   "shape": "icosahedron",
+   "size": [
+    0.9,
+    1
+   ],
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "scale": [
+    1.2,
+    0.85,
+    1
+   ],
+   "rot": [
+    0.2,
+    0.6,
+    0.1
+   ],
+   "jitter": 0.09,
+   "color": "#b5ad9c",
+   "mat": "rockface",
+   "vary": 0.12
+  },
+  {
+   "id": "side",
+   "shape": "icosahedron",
+   "size": [
+    0.45,
+    0
+   ],
+   "pos": [
+    0.85,
+    0.2,
+    0.3
+   ],
+   "rot": [
+    0.5,
+    0.2,
+    0.7
+   ],
+   "jitter": 0.04,
+   "color": "#a09a8b",
+   "mat": "rockface",
+   "vary": 0.1
+  },
+  {
+   "id": "moss",
+   "shape": "icosahedron",
+   "size": [
+    0.5,
+    0
+   ],
+   "pos": [
+    -0.1,
+    1.05,
+    0.05
+   ],
+   "scale": [
+    1,
+    0.26,
+    1
+   ],
+   "rot": [
+    0.1,
+    0.3,
+    0
+   ],
+   "jitter": 0.03,
+   "color": "#7a8f55",
+   "mat": "moss"
+  }
+ ]
+}

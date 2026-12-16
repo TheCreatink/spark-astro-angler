@@ -1,0 +1,12 @@
+{
+  "name": "Lantern",
+  "tags": ["prop", "light"],
+  "lights": [{ "pos": [0, 0.2, 0], "color": "#ffb347", "intensity": 3, "distance": 8, "flicker": 0.1 }],
+  "parts": [
+    { "id": "base", "shape": "cylinder", "size": [0.1, 0.12, 0.04, 6], "pos": [0, 0.02, 0], "color": "#3a3a3a" },
+    { "id": "flame", "shape": "icosahedron", "size": [0.09, 0], "pos": [0, 0.17, 0], "color": "#ffb347", "emissive": true },
+    { "id": "post", "shape": "box", "size": [0.02, 0.26, 0.02], "pos": [0.09, 0.17, 0], "color": "#3a3a3a", "repeat": { "count": 4, "rotate": [0, 1.5708, 0] } },
+    { "id": "cap", "shape": "cone", "size": [0.14, 0.1, 6], "pos": [0, 0.35, 0], "color": "#3a3a3a" },
+    { "id": "handle", "shape": "torus", "size": [0.07, 0.008, 4, 10], "pos": [0, 0.42, 0], "color": "#3a3a3a" }
+  ]
+}

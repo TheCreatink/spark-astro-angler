@@ -1,0 +1,16 @@
+{
+  "name": "emberforge",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "A fantasy-forged kit for kindling 3D game prototypes.",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "validate": "node tools/validate.mjs",
+    "sheet": "node tools/sheet.mjs",
+    "test": "node tools/test-forge.mjs && node tools/test-game.mjs && node tools/test-bard.mjs && node tools/test-scribe.mjs && node tools/test-artificer.mjs && node tools/test-spark.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

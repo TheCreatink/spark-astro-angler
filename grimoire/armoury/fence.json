@@ -1,0 +1,10 @@
+{
+  "name": "Fence (4.8 m)",
+  "tags": ["prop", "boundary"],
+  "colliders": [{ "pos": [-2.4, 0], "radius": 0.2 }, { "pos": [-1.2, 0], "radius": 0.2 }, { "pos": [0, 0], "radius": 0.2 }, { "pos": [1.2, 0], "radius": 0.2 }, { "pos": [2.4, 0], "radius": 0.2 }],
+  "parts": [
+    { "id": "post", "shape": "box", "size": [0.14, 1.0, 0.14], "pos": [-2.4, 0.5, 0], "color": "#8a6a45", "repeat": { "count": 5, "offset": [1.2, 0, 0] } },
+    { "id": "post-cap", "shape": "pyramid", "size": [0.2, 0.12], "pos": [-2.4, 1.06, 0], "color": "#6a4a32", "repeat": { "count": 5, "offset": [1.2, 0, 0] } },
+    { "id": "rail", "shape": "box", "size": [4.9, 0.1, 0.06], "pos": [0, 0.35, 0.1], "color": "#9a7a52", "repeat": { "count": 2, "offset": [0, 0.4, 0] } }
+  ]
+}

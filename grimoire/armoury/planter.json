@@ -1,0 +1,150 @@
+{
+  "name": "Planter",
+  "tags": [
+    "prop",
+    "garden"
+  ],
+  "colliders": [
+    {
+      "pos": [
+        0,
+        0
+      ],
+      "radius": 0.55
+    }
+  ],
+  "parts": [
+    {
+      "id": "box",
+      "shape": "box",
+      "size": [
+        1.2,
+        0.4,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "color": "#8a6a48"
+    },
+    {
+      "id": "soil",
+      "shape": "box",
+      "size": [
+        1.12,
+        0.06,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.41,
+        0
+      ],
+      "color": "#4a3626"
+    },
+    {
+      "id": "bush-a",
+      "shape": "icosahedron",
+      "size": [
+        0.24,
+        0
+      ],
+      "pos": [
+        -0.35,
+        0.58,
+        0
+      ],
+      "scale": [
+        1,
+        0.9,
+        1
+      ],
+      "color": "leaf"
+    },
+    {
+      "id": "bush-b",
+      "shape": "icosahedron",
+      "size": [
+        0.2,
+        0
+      ],
+      "pos": [
+        0.05,
+        0.55,
+        0.08
+      ],
+      "scale": [
+        1,
+        0.9,
+        1
+      ],
+      "color": "leafAlt"
+    },
+    {
+      "id": "bush-c",
+      "shape": "icosahedron",
+      "size": [
+        0.26,
+        0
+      ],
+      "pos": [
+        0.4,
+        0.6,
+        -0.04
+      ],
+      "scale": [
+        1,
+        0.9,
+        1
+      ],
+      "color": "leaf"
+    },
+    {
+      "id": "flower-a",
+      "shape": "sphere",
+      "size": [
+        0.05,
+        5,
+        4
+      ],
+      "pos": [
+        -0.3,
+        0.82,
+        0.1
+      ],
+      "color": "#e86a8a"
+    },
+    {
+      "id": "flower-b",
+      "shape": "sphere",
+      "size": [
+        0.05,
+        5,
+        4
+      ],
+      "pos": [
+        0.08,
+        0.74,
+        0.16
+      ],
+      "color": "#f2c94c"
+    },
+    {
+      "id": "fruit",
+      "shape": "sphere",
+      "size": [
+        0.06,
+        5,
+        4
+      ],
+      "pos": [
+        0.45,
+        0.84,
+        0.08
+      ],
+      "color": "#e8553a"
+    }
+  ]
+}

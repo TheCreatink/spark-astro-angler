@@ -1,0 +1,168 @@
+{
+  "_about": "Blacksmith materials: procedural textures. A part uses one with \"mat\": \"planks\". The texture is near white; the part's colour tints it. 'tile' is metres per repeat [across, up]. 'vary' adds a random shade per triangle. 'pixel' keeps the pixels crisp. Types: plaster, planks, grain, stone, shingle, moss, metal, bark, birch, foliage, needles, grass, sand, rockface, snow, noise. The ground-* materials are used by the terrain.",
+  "plaster": {
+    "type": "plaster",
+    "tile": [
+      1.6,
+      1.6
+    ],
+    "seed": 3,
+    "contrast": 0.18,
+    "vary": 0.03
+  },
+  "planks": {
+    "type": "planks",
+    "tile": [
+      1.0,
+      1.0
+    ],
+    "seed": 5,
+    "boards": 4,
+    "vary": 0.02
+  },
+  "boards": {
+    "type": "planks",
+    "tile": [
+      1.0,
+      1.0
+    ],
+    "seed": 6,
+    "boards": 4,
+    "dir": "u",
+    "nails": false,
+    "vary": 0.02
+  },
+  "beam": {
+    "type": "grain",
+    "tile": [
+      1.2,
+      0.5
+    ],
+    "seed": 8,
+    "vary": 0.03
+  },
+  "stone": {
+    "type": "stone",
+    "tile": [
+      1.4,
+      1.0
+    ],
+    "seed": 11,
+    "rows": 4,
+    "cols": 3,
+    "vary": 0.04
+  },
+  "shingle": {
+    "type": "shingle",
+    "tile": [
+      1.0,
+      1.0
+    ],
+    "seed": 14,
+    "rows": 6,
+    "cols": 5,
+    "vary": 0.03
+  },
+  "moss": {
+    "type": "moss",
+    "tile": [
+      1.0,
+      1.0
+    ],
+    "seed": 17
+  },
+  "iron": {
+    "type": "metal",
+    "tile": [
+      0.6,
+      0.6
+    ],
+    "seed": 19
+  },
+  "bark": {
+    "type": "bark",
+    "tile": [
+      0.9,
+      1.6
+    ],
+    "seed": 23,
+    "furrows": 10,
+    "vary": 0.05
+  },
+  "birch": {
+    "type": "birch",
+    "tile": [
+      0.7,
+      1.2
+    ],
+    "seed": 29,
+    "vary": 0.03
+  },
+  "foliage": {
+    "type": "foliage",
+    "tile": [
+      1.4,
+      1.4
+    ],
+    "seed": 31,
+    "vary": 0.1
+  },
+  "needles": {
+    "type": "needles",
+    "tile": [
+      1.0,
+      1.0
+    ],
+    "seed": 37,
+    "vary": 0.08
+  },
+  "ground-grass": {
+    "type": "grass",
+    "tile": [
+      3.5,
+      3.5
+    ],
+    "seed": 41,
+    "size": 256,
+    "blades": 900
+  },
+  "ground-sand": {
+    "type": "sand",
+    "tile": [
+      3.5,
+      3.5
+    ],
+    "seed": 43,
+    "size": 256
+  },
+  "ground-rock": {
+    "type": "rockface",
+    "tile": [
+      4,
+      4
+    ],
+    "seed": 47,
+    "bands": 10,
+    "cracks": 9,
+    "size": 256
+  },
+  "ground-snow": {
+    "type": "snow",
+    "tile": [
+      6,
+      6
+    ],
+    "seed": 53
+  },
+  "rockface": {
+    "type": "rockface",
+    "tile": [
+      1.6,
+      1.6
+    ],
+    "seed": 59,
+    "bands": 7,
+    "cracks": 6,
+    "vary": 0.05
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Campfire",
+  "tags": ["prop", "light", "interactable"],
+  "lights": [{ "pos": [0, 0.7, 0], "color": "ember", "intensity": 10, "distance": 14, "flicker": 0.25 }],
+  "parts": [
+    { "id": "stone", "shape": "icosahedron", "size": [0.14, 0], "pos": [0.55, 0.1, 0], "scale": [1, 0.8, 1.2], "color": "rock", "repeat": { "count": 8, "rotate": [0, 0.7854, 0] } },
+    { "id": "log", "shape": "cylinder", "size": [0.06, 0.06, 0.9, 6], "pos": [0.15, 0.22, 0], "rot": [0, 0, 1.22], "color": "trunk", "repeat": { "count": 5, "rotate": [0, 1.2566, 0] } },
+    { "id": "flame-outer", "shape": "cone", "size": [0.22, 0.6, 6], "pos": [0, 0.5, 0], "color": "ember", "emissive": true },
+    { "id": "flame-inner", "shape": "cone", "size": [0.12, 0.4, 6], "pos": [0, 0.42, 0], "color": "#ffd36a", "emissive": true }
+  ]
+}

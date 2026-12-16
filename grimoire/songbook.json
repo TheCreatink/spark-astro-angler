@@ -1,0 +1,1624 @@
+{
+ "_about": "The Bard's songbook: every sound the kit can make, as data. Sounds are built from noise and tones in the browser (no audio files). Format: docs/SOUND.md. Audition them at bard.html.",
+ "sounds": {
+  "step-grass": {
+   "pitchVar": 0.18,
+   "gainVar": 0.25,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "bandpass",
+      "freq": 650,
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.004,
+      "d": 0.09
+     },
+     "gain": 0.463
+    },
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "highpass",
+      "freq": 3500,
+      "q": 0.5
+     },
+     "env": {
+      "a": 0.003,
+      "d": 0.05
+     },
+     "gain": 0.067
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      110,
+      70
+     ],
+     "env": {
+      "a": 0.002,
+      "d": 0.07
+     },
+     "gain": 0.252
+    }
+   ]
+  },
+  "step-sand": {
+   "pitchVar": 0.15,
+   "gainVar": 0.25,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "white",
+     "filter": {
+      "type": "lowpass",
+      "freq": 1700,
+      "q": 0.6
+     },
+     "env": {
+      "a": 0.008,
+      "d": 0.14
+     },
+     "gain": 0.843
+    },
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "bandpass",
+      "freq": 400,
+      "q": 0.8
+     },
+     "env": {
+      "a": 0.005,
+      "d": 0.1
+     },
+     "gain": 0.922
+    }
+   ]
+  },
+  "step-rock": {
+   "pitchVar": 0.2,
+   "gainVar": 0.25,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "white",
+     "filter": {
+      "type": "bandpass",
+      "freq": 2200,
+      "q": 2.2
+     },
+     "env": {
+      "a": 0.002,
+      "d": 0.05
+     },
+     "gain": 0.485
+    },
+    {
+     "tone": "triangle",
+     "freq": [
+      190,
+      120
+     ],
+     "env": {
+      "a": 0.002,
+      "d": 0.06
+     },
+     "gain": 0.34
+    },
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": 500,
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.002,
+      "d": 0.07
+     },
+     "gain": 0.303
+    }
+   ]
+  },
+  "step-snow": {
+   "pitchVar": 0.15,
+   "gainVar": 0.25,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "white",
+     "filter": {
+      "type": "bandpass",
+      "freq": 3000,
+      "q": 0.8
+     },
+     "env": {
+      "a": 0.004,
+      "d": 0.06
+     },
+     "gain": 0.547
+    },
+    {
+     "noise": "white",
+     "filter": {
+      "type": "bandpass",
+      "freq": 2200,
+      "q": 0.8
+     },
+     "env": {
+      "a": 0.004,
+      "d": 0.07
+     },
+     "gain": 0.469,
+     "at": 0.035
+    },
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": 300,
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.005,
+      "d": 0.1
+     },
+     "gain": 0.391
+    }
+   ]
+  },
+  "step-wood": {
+   "pitchVar": 0.12,
+   "gainVar": 0.2,
+   "gain": 0.8,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      150,
+      85
+     ],
+     "env": {
+      "a": 0.002,
+      "d": 0.13
+     },
+     "gain": 0.28
+    },
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": 520,
+      "q": 1.2
+     },
+     "env": {
+      "a": 0.002,
+      "d": 0.06
+     },
+     "gain": 0.14
+    },
+    {
+     "tone": "triangle",
+     "freq": 320,
+     "env": {
+      "a": 0.001,
+      "d": 0.04
+     },
+     "gain": 0.067
+    }
+   ]
+  },
+  "step-shallows": {
+   "pitchVar": 0.15,
+   "gainVar": 0.25,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": 1100,
+      "q": 1.0
+     },
+     "env": {
+      "a": 0.008,
+      "d": 0.22
+     },
+     "gain": 1.108
+    },
+    {
+     "noise": "white",
+     "filter": {
+      "type": "highpass",
+      "freq": 3200,
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.004,
+      "d": 0.12
+     },
+     "gain": 0.332
+    }
+   ]
+  },
+  "swim": {
+   "pitchVar": 0.1,
+   "gainVar": 0.2,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "lowpass",
+      "freq": [
+       500,
+       1100
+      ],
+      "q": 0.8
+     },
+     "env": {
+      "a": 0.09,
+      "d": 0.4
+     },
+     "gain": 0.58
+    },
+    {
+     "noise": "white",
+     "filter": {
+      "type": "highpass",
+      "freq": 2500,
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.1,
+      "d": 0.25
+     },
+     "gain": 0.099
+    }
+   ]
+  },
+  "jump": {
+   "pitchVar": 0.1,
+   "gainVar": 0.15,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": [
+       400,
+       1100
+      ],
+      "q": 1.0
+     },
+     "env": {
+      "a": 0.02,
+      "d": 0.14
+     },
+     "gain": 0.889
+    }
+   ]
+  },
+  "land": {
+   "pitchVar": 0.1,
+   "gainVar": 0.15,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": 450,
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.002,
+      "d": 0.16
+     },
+     "gain": 0.578
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      85,
+      45
+     ],
+     "env": {
+      "a": 0.002,
+      "d": 0.14
+     },
+     "gain": 0.413
+    }
+   ]
+  },
+  "pickup": {
+   "pitchVar": 0.04,
+   "gain": 0.8,
+   "layers": [
+    {
+     "tone": "triangle",
+     "freq": 660,
+     "env": {
+      "a": 0.004,
+      "d": 0.2
+     },
+     "gain": 0.272
+    },
+    {
+     "tone": "triangle",
+     "freq": 990,
+     "env": {
+      "a": 0.004,
+      "d": 0.28
+     },
+     "gain": 0.272,
+     "at": 0.075
+    },
+    {
+     "tone": "sine",
+     "freq": 1980,
+     "env": {
+      "a": 0.004,
+      "d": 0.3
+     },
+     "gain": 0.054,
+     "at": 0.075
+    }
+   ]
+  },
+  "craft": {
+   "gain": 0.8,
+   "layers": [
+    {
+     "tone": "triangle",
+     "freq": 440,
+     "env": {
+      "a": 0.004,
+      "d": 0.18
+     },
+     "gain": 0.266
+    },
+    {
+     "tone": "triangle",
+     "freq": 554,
+     "env": {
+      "a": 0.004,
+      "d": 0.18
+     },
+     "gain": 0.266,
+     "at": 0.08
+    },
+    {
+     "tone": "triangle",
+     "freq": 659,
+     "env": {
+      "a": 0.004,
+      "d": 0.3
+     },
+     "gain": 0.266,
+     "at": 0.16
+    },
+    {
+     "tone": "sine",
+     "freq": 1318,
+     "env": {
+      "a": 0.004,
+      "d": 0.6
+     },
+     "gain": 0.074,
+     "at": 0.16
+    },
+    {
+     "noise": "white",
+     "filter": {
+      "type": "highpass",
+      "freq": 4000,
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.002,
+      "d": 0.03
+     },
+     "gain": 0.128
+    }
+   ]
+  },
+  "deny": {
+   "pitchVar": 0.03,
+   "gain": 0.8,
+   "layers": [
+    {
+     "tone": "sawtooth",
+     "freq": [
+      170,
+      110
+     ],
+     "env": {
+      "a": 0.004,
+      "d": 0.18
+     },
+     "gain": 0.286,
+     "filter": {
+      "type": "lowpass",
+      "freq": 650,
+      "q": 0.8
+     }
+    }
+   ]
+  },
+  "equip": {
+   "pitchVar": 0.05,
+   "gain": 0.8,
+   "layers": [
+    {
+     "tone": "triangle",
+     "freq": [
+      330,
+      260
+     ],
+     "env": {
+      "a": 0.002,
+      "d": 0.09
+     },
+     "gain": 0.254
+    },
+    {
+     "noise": "white",
+     "filter": {
+      "type": "bandpass",
+      "freq": 2500,
+      "q": 1.5
+     },
+     "env": {
+      "a": 0.001,
+      "d": 0.03
+     },
+     "gain": 0.169
+    }
+   ]
+  },
+  "ui-open": {
+   "gain": 0.7,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      520,
+      700
+     ],
+     "env": {
+      "a": 0.005,
+      "d": 0.12
+     },
+     "gain": 0.29
+    }
+   ]
+  },
+  "ui-close": {
+   "gain": 0.7,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      700,
+      480
+     ],
+     "env": {
+      "a": 0.005,
+      "d": 0.12
+     },
+     "gain": 0.292
+    }
+   ]
+  },
+  "ui-tick": {
+   "pitchVar": 0.03,
+   "gain": 0.7,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": 1250,
+     "env": {
+      "a": 0.001,
+      "d": 0.035
+     },
+     "gain": 0.23
+    }
+   ]
+  },
+  "unlock": {
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "white",
+     "filter": {
+      "type": "bandpass",
+      "freq": 2800,
+      "q": 2.0
+     },
+     "env": {
+      "a": 0.001,
+      "d": 0.03
+     },
+     "gain": 0.299
+    },
+    {
+     "noise": "white",
+     "filter": {
+      "type": "bandpass",
+      "freq": 2000,
+      "q": 2.0
+     },
+     "env": {
+      "a": 0.001,
+      "d": 0.03
+     },
+     "gain": 0.249,
+     "at": 0.09
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      110,
+      70
+     ],
+     "env": {
+      "a": 0.01,
+      "d": 0.5
+     },
+     "gain": 0.399,
+     "at": 0.2
+    },
+    {
+     "tone": "triangle",
+     "freq": 523,
+     "env": {
+      "a": 0.01,
+      "d": 0.5
+     },
+     "gain": 0.219,
+     "at": 0.35
+    },
+    {
+     "tone": "triangle",
+     "freq": 659,
+     "env": {
+      "a": 0.01,
+      "d": 0.5
+     },
+     "gain": 0.219,
+     "at": 0.45
+    },
+    {
+     "tone": "triangle",
+     "freq": 784,
+     "env": {
+      "a": 0.01,
+      "d": 0.9
+     },
+     "gain": 0.219,
+     "at": 0.55
+    }
+   ]
+  },
+  "shrine": {
+   "gain": 0.8,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": 220,
+     "env": {
+      "a": 0.25,
+      "d": 1.6
+     },
+     "gain": 0.19
+    },
+    {
+     "tone": "sine",
+     "freq": 330,
+     "env": {
+      "a": 0.3,
+      "d": 1.5
+     },
+     "gain": 0.152
+    },
+    {
+     "tone": "sine",
+     "freq": 440,
+     "env": {
+      "a": 0.35,
+      "d": 1.4
+     },
+     "gain": 0.114
+    },
+    {
+     "tone": "triangle",
+     "freq": 880,
+     "env": {
+      "a": 0.4,
+      "d": 1.2
+     },
+     "gain": 0.038
+    }
+   ]
+  },
+  "ability": {
+   "gain": 0.8,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      500,
+      700
+     ],
+     "env": {
+      "a": 0.01,
+      "d": 0.25
+     },
+     "gain": 0.318
+    }
+   ]
+  },
+  "ability-dash": {
+   "pitchVar": 0.05,
+   "gain": 0.85,
+   "layers": [
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": [
+       500,
+       2600
+      ],
+      "q": 1.0
+     },
+     "env": {
+      "a": 0.02,
+      "d": 0.3
+     },
+     "gain": 2.367
+    }
+   ]
+  },
+  "ability-launch": {
+   "gain": 0.85,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      120,
+      720
+     ],
+     "env": {
+      "a": 0.02,
+      "d": 0.38
+     },
+     "gain": 0.388
+    },
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "lowpass",
+      "freq": [
+       400,
+       2400
+      ],
+      "q": 0.8
+     },
+     "env": {
+      "a": 0.05,
+      "d": 0.5
+     },
+     "gain": 0.443
+    }
+   ]
+  },
+  "ability-slow": {
+   "gain": 0.85,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      420,
+      70
+     ],
+     "env": {
+      "a": 0.02,
+      "d": 1.0
+     },
+     "gain": 0.24
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      428,
+      72
+     ],
+     "env": {
+      "a": 0.02,
+      "d": 1.0
+     },
+     "gain": 0.192
+    },
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": [
+       900,
+       150
+      ],
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.05,
+      "d": 0.9
+     },
+     "gain": 0.24
+    }
+   ]
+  },
+  "ability-scan": {
+   "gain": 0.85,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      400,
+      1700
+     ],
+     "env": {
+      "a": 0.01,
+      "d": 0.25
+     },
+     "gain": 0.169
+    },
+    {
+     "tone": "sine",
+     "freq": 1568,
+     "env": {
+      "a": 0.01,
+      "d": 0.9
+     },
+     "gain": 0.232,
+     "at": 0.2
+    },
+    {
+     "tone": "sine",
+     "freq": 2352,
+     "env": {
+      "a": 0.01,
+      "d": 0.6
+     },
+     "gain": 0.105,
+     "at": 0.2
+    }
+   ]
+  },
+  "ability-place-lantern": {
+   "gain": 0.85,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      130,
+      80
+     ],
+     "env": {
+      "a": 0.005,
+      "d": 0.15
+     },
+     "gain": 0.388
+    },
+    {
+     "tone": "sine",
+     "freq": 880,
+     "env": {
+      "a": 0.005,
+      "d": 1.1
+     },
+     "gain": 0.194,
+     "at": 0.05
+    },
+    {
+     "tone": "sine",
+     "freq": 1320,
+     "env": {
+      "a": 0.005,
+      "d": 0.9
+     },
+     "gain": 0.116,
+     "at": 0.05
+    },
+    {
+     "tone": "sine",
+     "freq": 1760,
+     "env": {
+      "a": 0.005,
+      "d": 0.7
+     },
+     "gain": 0.049,
+     "at": 0.05
+    }
+   ]
+  },
+  "ability-drink-tonic": {
+   "gain": 0.85,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      210,
+      120
+     ],
+     "env": {
+      "a": 0.01,
+      "d": 0.12
+     },
+     "gain": 0.332
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      200,
+      110
+     ],
+     "env": {
+      "a": 0.01,
+      "d": 0.12
+     },
+     "gain": 0.332,
+     "at": 0.17
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      190,
+      100
+     ],
+     "env": {
+      "a": 0.01,
+      "d": 0.14
+     },
+     "gain": 0.332,
+     "at": 0.34
+    },
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": [
+       500,
+       900
+      ],
+      "q": 4.0
+     },
+     "env": {
+      "a": 0.01,
+      "d": 0.08
+     },
+     "gain": 0.221,
+     "at": 0.0
+    },
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": [
+       600,
+       1000
+      ],
+      "q": 4.0
+     },
+     "env": {
+      "a": 0.01,
+      "d": 0.08
+     },
+     "gain": 0.221,
+     "at": 0.2
+    }
+   ]
+  },
+  "bird-a": {
+   "pitchVar": 0.25,
+   "gain": 0.7,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      2600,
+      3500
+     ],
+     "env": {
+      "a": 0.005,
+      "d": 0.07
+     },
+     "gain": 0.146
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      2800,
+      3700
+     ],
+     "env": {
+      "a": 0.005,
+      "d": 0.07
+     },
+     "gain": 0.146,
+     "at": 0.11
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      2500,
+      3300
+     ],
+     "env": {
+      "a": 0.005,
+      "d": 0.09
+     },
+     "gain": 0.131,
+     "at": 0.22
+    }
+   ]
+  },
+  "bird-b": {
+   "pitchVar": 0.25,
+   "gain": 0.7,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": [
+      3900,
+      2900
+     ],
+     "env": {
+      "a": 0.004,
+      "d": 0.1
+     },
+     "gain": 0.144
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      3700,
+      2700
+     ],
+     "env": {
+      "a": 0.004,
+      "d": 0.1
+     },
+     "gain": 0.128,
+     "at": 0.15
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      3500,
+      2500
+     ],
+     "env": {
+      "a": 0.004,
+      "d": 0.14
+     },
+     "gain": 0.112,
+     "at": 0.3
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      3200,
+      2300
+     ],
+     "env": {
+      "a": 0.004,
+      "d": 0.18
+     },
+     "gain": 0.096,
+     "at": 0.48
+    }
+   ]
+  },
+  "cricket": {
+   "pitchVar": 0.1,
+   "gain": 0.7,
+   "layers": [
+    {
+     "tone": "sine",
+     "freq": 4300,
+     "env": {
+      "a": 0.003,
+      "d": 0.02
+     },
+     "gain": 0.073,
+     "at": 0.0
+    },
+    {
+     "tone": "sine",
+     "freq": 4300,
+     "env": {
+      "a": 0.003,
+      "d": 0.02
+     },
+     "gain": 0.073,
+     "at": 0.045
+    },
+    {
+     "tone": "sine",
+     "freq": 4300,
+     "env": {
+      "a": 0.003,
+      "d": 0.02
+     },
+     "gain": 0.073,
+     "at": 0.09
+    },
+    {
+     "tone": "sine",
+     "freq": 4300,
+     "env": {
+      "a": 0.003,
+      "d": 0.02
+     },
+     "gain": 0.073,
+     "at": 0.135
+    },
+    {
+     "tone": "sine",
+     "freq": 4300,
+     "env": {
+      "a": 0.003,
+      "d": 0.02
+     },
+     "gain": 0.073,
+     "at": 0.18
+    }
+   ]
+  },
+  "pop": {
+   "pitchVar": 0.3,
+   "gainVar": 0.4,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "white",
+     "filter": {
+      "type": "highpass",
+      "freq": 1800,
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.001,
+      "d": 0.02
+     },
+     "gain": 0.299
+    }
+   ]
+  },
+  "pop-low": {
+   "pitchVar": 0.3,
+   "gainVar": 0.4,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "white",
+     "filter": {
+      "type": "bandpass",
+      "freq": 900,
+      "q": 1.0
+     },
+     "env": {
+      "a": 0.001,
+      "d": 0.035
+     },
+     "gain": 1.473
+    }
+   ]
+  },
+  "plate-down": {
+   "pitchVar": 0.04,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": 420,
+      "q": 0.8
+     },
+     "env": {
+      "a": 0.004,
+      "d": 0.16
+     },
+     "gain": 0.84
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      95,
+      55
+     ],
+     "env": {
+      "a": 0.003,
+      "d": 0.2
+     },
+     "gain": 0.35
+    },
+    {
+     "tone": "triangle",
+     "freq": 520,
+     "env": {
+      "a": 0.003,
+      "d": 0.35
+     },
+     "gain": 0.049,
+     "at": 0.05
+    }
+   ]
+  },
+  "plate-up": {
+   "pitchVar": 0.04,
+   "gain": 0.7,
+   "layers": [
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": 520,
+      "q": 0.8
+     },
+     "env": {
+      "a": 0.004,
+      "d": 0.1
+     },
+     "gain": 0.675
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      70,
+      110
+     ],
+     "env": {
+      "a": 0.003,
+      "d": 0.12
+     },
+     "gain": 0.262
+    }
+   ]
+  },
+  "switch": {
+   "pitchVar": 0.03,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": 1800,
+      "q": 1.2
+     },
+     "env": {
+      "a": 0.002,
+      "d": 0.05
+     },
+     "gain": 0.9
+    },
+    {
+     "tone": "square",
+     "freq": [
+      300,
+      180
+     ],
+     "env": {
+      "a": 0.002,
+      "d": 0.06
+     },
+     "gain": 0.12,
+     "filter": {
+      "type": "lowpass",
+      "freq": 900,
+      "q": 0.7
+     }
+    },
+    {
+     "tone": "sine",
+     "freq": 440,
+     "env": {
+      "a": 0.01,
+      "d": 0.4
+     },
+     "gain": 0.2,
+     "at": 0.06
+    }
+   ]
+  },
+  "lock-click": {
+   "pitchVar": 0.02,
+   "gain": 0.8,
+   "layers": [
+    {
+     "noise": "white",
+     "filter": {
+      "type": "highpass",
+      "freq": 2500,
+      "q": 0.6
+     },
+     "env": {
+      "a": 0.001,
+      "d": 0.025
+     },
+     "gain": 0.35
+    },
+    {
+     "tone": "triangle",
+     "freq": [
+      1400,
+      900
+     ],
+     "env": {
+      "a": 0.002,
+      "d": 0.05
+     },
+     "gain": 0.2
+    },
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": 300,
+      "q": 0.7
+     },
+     "env": {
+      "a": 0.004,
+      "d": 0.2
+     },
+     "gain": 0.9,
+     "at": 0.12
+    }
+   ]
+  },
+  "solved": {
+   "gain": 0.8,
+   "layers": [
+    {
+     "tone": "triangle",
+     "freq": 392,
+     "env": {
+      "a": 0.005,
+      "d": 0.5
+     },
+     "gain": 0.25
+    },
+    {
+     "tone": "triangle",
+     "freq": 494,
+     "env": {
+      "a": 0.005,
+      "d": 0.5
+     },
+     "gain": 0.25,
+     "at": 0.1
+    },
+    {
+     "tone": "triangle",
+     "freq": 587,
+     "env": {
+      "a": 0.005,
+      "d": 0.7
+     },
+     "gain": 0.25,
+     "at": 0.2
+    },
+    {
+     "tone": "sine",
+     "freq": 1175,
+     "env": {
+      "a": 0.005,
+      "d": 0.8
+     },
+     "gain": 0.06,
+     "at": 0.2
+    }
+   ]
+  },
+  "gate-open": {
+   "gain": 0.9,
+   "layers": [
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": [
+       200,
+       420
+      ],
+      "q": 0.9
+     },
+     "env": {
+      "a": 0.15,
+      "d": 2.6
+     },
+     "gain": 0.84
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      60,
+      45
+     ],
+     "env": {
+      "a": 0.2,
+      "d": 2.4
+     },
+     "gain": 0.154
+    },
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": 900,
+      "q": 1.5
+     },
+     "env": {
+      "a": 0.4,
+      "d": 2.0
+     },
+     "gain": 0.14
+    }
+   ]
+  },
+  "gate-close": {
+   "gain": 0.9,
+   "layers": [
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": [
+       420,
+       200
+      ],
+      "q": 0.9
+     },
+     "env": {
+      "a": 0.1,
+      "d": 2.2
+     },
+     "gain": 0.936
+    },
+    {
+     "tone": "sine",
+     "freq": [
+      50,
+      38
+     ],
+     "env": {
+      "a": 0.01,
+      "d": 0.5
+     },
+     "gain": 0.252,
+     "at": 1.9
+    },
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": 200,
+      "q": 0.8
+     },
+     "env": {
+      "a": 0.004,
+      "d": 0.5
+     },
+     "gain": 0.72,
+     "at": 1.9
+    }
+   ]
+  }
+ },
+ "surfaces": {
+  "grass": "step-grass",
+  "sand": "step-sand",
+  "rock": "step-rock",
+  "snow": "step-snow",
+  "wood": "step-wood",
+  "shallows": "step-shallows",
+  "swim": "swim"
+ },
+ "events": {
+  "pickup": "pickup",
+  "craft": "craft",
+  "deny": "deny",
+  "equip": "equip",
+  "uiOpen": "ui-open",
+  "uiClose": "ui-close",
+  "uiTick": "ui-tick",
+  "unlock": "unlock",
+  "shrine": "shrine",
+  "jump": "jump",
+  "land": "land"
+ },
+ "ambience": {
+  "wind": {
+   "drive": "wind",
+   "level": 0.5,
+   "loop": [
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": 520,
+      "q": 0.5
+     },
+     "gain": 0.6,
+     "lfo": {
+      "rate": 0.11,
+      "depth": 0.6
+     }
+    },
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": 260,
+      "q": 0.7
+     },
+     "gain": 0.5,
+     "lfo": {
+      "rate": 0.07,
+      "depth": 0.5
+     }
+    }
+   ]
+  },
+  "sea": {
+   "drive": "sea",
+   "level": 0.55,
+   "loop": [
+    {
+     "noise": "brown",
+     "filter": {
+      "type": "lowpass",
+      "freq": 750,
+      "q": 0.7
+     },
+     "gain": 0.7,
+     "lfo": {
+      "rate": 0.13,
+      "depth": 0.8
+     }
+    },
+    {
+     "noise": "white",
+     "filter": {
+      "type": "highpass",
+      "freq": 2500,
+      "q": 0.6
+     },
+     "gain": 0.1,
+     "lfo": {
+      "rate": 0.13,
+      "depth": 0.9
+     }
+    }
+   ]
+  },
+  "birds": {
+   "drive": "day",
+   "level": 0.6,
+   "min": 0.35,
+   "scatter": [
+    "bird-a",
+    "bird-b"
+   ],
+   "every": [
+    2.5,
+    8
+   ]
+  },
+  "crickets": {
+   "drive": "night",
+   "level": 0.5,
+   "min": 0.3,
+   "scatter": [
+    "cricket"
+   ],
+   "every": [
+    0.5,
+    1.6
+   ]
+  }
+ },
+ "emitters": {
+  "ember-shrine": {
+   "level": 0.4,
+   "radius": 16,
+   "loop": [
+    {
+     "tone": "sine",
+     "freq": 110,
+     "gain": 0.35,
+     "lfo": {
+      "rate": 0.4,
+      "depth": 0.5
+     }
+    },
+    {
+     "tone": "sine",
+     "freq": 165.5,
+     "gain": 0.2,
+     "lfo": {
+      "rate": 0.3,
+      "depth": 0.6
+     }
+    },
+    {
+     "noise": "pink",
+     "filter": {
+      "type": "bandpass",
+      "freq": 900,
+      "q": 1.0
+     },
+     "gain": 0.12,
+     "lfo": {
+      "rate": 0.6,
+      "depth": 0.7
+     }
+    }
+   ]
+  },
+  "hamlet": {
+   "level": 0.6,
+   "radius": 18,
+   "scatter": [
+    "pop",
+    "pop-low"
+   ],
+   "every": [
+    0.12,
+    0.7
+   ]
+  },
+  "stones": {
+   "level": 0.35,
+   "radius": 22,
+   "loop": [
+    {
+     "tone": "sine",
+     "freq": 98,
+     "gain": 0.4,
+     "lfo": {
+      "rate": 0.18,
+      "depth": 0.6
+     }
+    },
+    {
+     "tone": "sine",
+     "freq": 147.5,
+     "gain": 0.18,
+     "lfo": {
+      "rate": 0.23,
+      "depth": 0.6
+     }
+    },
+    {
+     "tone": "triangle",
+     "freq": 392.3,
+     "gain": 0.03,
+     "lfo": {
+      "rate": 0.5,
+      "depth": 0.8
+     }
+    }
+   ]
+  }
+ }
+}

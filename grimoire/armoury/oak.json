@@ -1,0 +1,227 @@
+{
+ "name": "Oak tree",
+ "tags": [
+  "tree",
+  "nature",
+  "blacksmith"
+ ],
+ "budget": 500,
+ "grime": {
+  "height": 0.5,
+  "amount": 0.3
+ },
+ "parts": [
+  {
+   "id": "trunk",
+   "shape": "lathe",
+   "size": [
+    7
+   ],
+   "profile": [
+    [
+     0.55,
+     0
+    ],
+    [
+     0.4,
+     0.45
+    ],
+    [
+     0.32,
+     1.4
+    ],
+    [
+     0.27,
+     2.3
+    ]
+   ],
+   "color": "trunk",
+   "mat": "bark",
+   "jitter": 0.02
+  },
+  {
+   "id": "limb",
+   "shape": "cylinder",
+   "size": [
+    0.09,
+    0.16,
+    1.5,
+    5
+   ],
+   "pos": [
+    0.45,
+    2.75,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    -0.75
+   ],
+   "color": "trunk",
+   "mat": "bark",
+   "repeat": {
+    "count": 3,
+    "rotate": [
+     0,
+     2.0944,
+     0
+    ]
+   }
+  },
+  {
+   "id": "crown",
+   "shape": "icosahedron",
+   "size": [
+    1.5,
+    1
+   ],
+   "pos": [
+    0,
+    4.0,
+    0
+   ],
+   "scale": [
+    1.15,
+    0.85,
+    1.15
+   ],
+   "color": "leaf",
+   "mat": "foliage",
+   "jitter": 0.1,
+   "vary": 0.1
+  },
+  {
+   "id": "clump-0",
+   "shape": "icosahedron",
+   "size": [
+    1.0,
+    0
+   ],
+   "pos": [
+    1.35,
+    3.5,
+    0.3
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0
+   ],
+   "color": "leafAlt",
+   "mat": "foliage",
+   "jitter": 0.1,
+   "vary": 0.12
+  },
+  {
+   "id": "clump-1",
+   "shape": "icosahedron",
+   "size": [
+    1.1,
+    0
+   ],
+   "pos": [
+    -1.25,
+    3.6,
+    0.6
+   ],
+   "rot": [
+    0.3,
+    0.7,
+    0
+   ],
+   "color": "#86a84c",
+   "mat": "foliage",
+   "jitter": 0.1,
+   "vary": 0.12
+  },
+  {
+   "id": "clump-2",
+   "shape": "icosahedron",
+   "size": [
+    1.0,
+    0
+   ],
+   "pos": [
+    0.3,
+    3.4,
+    -1.35
+   ],
+   "rot": [
+    0.6,
+    1.4,
+    0
+   ],
+   "color": "leaf",
+   "mat": "foliage",
+   "jitter": 0.1,
+   "vary": 0.12
+  },
+  {
+   "id": "clump-3",
+   "shape": "icosahedron",
+   "size": [
+    0.95,
+    0
+   ],
+   "pos": [
+    0.1,
+    4.9,
+    0.2
+   ],
+   "rot": [
+    0.8999999999999999,
+    2.0999999999999996,
+    0
+   ],
+   "color": "#86a84c",
+   "mat": "foliage",
+   "jitter": 0.1,
+   "vary": 0.12
+  },
+  {
+   "id": "clump-4",
+   "shape": "icosahedron",
+   "size": [
+    0.9,
+    0
+   ],
+   "pos": [
+    -0.7,
+    4.5,
+    -0.95
+   ],
+   "rot": [
+    1.2,
+    2.8,
+    0
+   ],
+   "color": "leafAlt",
+   "mat": "foliage",
+   "jitter": 0.1,
+   "vary": 0.12
+  },
+  {
+   "id": "clump-5",
+   "shape": "icosahedron",
+   "size": [
+    0.95,
+    0
+   ],
+   "pos": [
+    0.95,
+    4.3,
+    1.0
+   ],
+   "rot": [
+    1.5,
+    3.5,
+    0
+   ],
+   "color": "leaf",
+   "mat": "foliage",
+   "jitter": 0.1,
+   "vary": 0.12
+  }
+ ]
+}

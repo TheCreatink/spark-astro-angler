@@ -1,0 +1,18 @@
+{
+  "name": "Market stall",
+  "tags": ["prop", "building"],
+  "colliders": [{ "pos": [-0.8, 0], "radius": 0.7 }, { "pos": [0, 0], "radius": 0.7 }, { "pos": [0.8, 0], "radius": 0.7 }],
+  "parts": [
+    { "id": "floor", "shape": "box", "size": [2.3, 0.08, 1.1], "pos": [0, 0.04, 0], "color": "#7a5c3e" },
+    { "id": "front-post", "shape": "box", "size": [0.1, 2.4, 0.1], "pos": [1.15, 1.2, 0.55], "mirror": "x", "color": "trunk" },
+    { "id": "back-post", "shape": "box", "size": [0.1, 2.0, 0.1], "pos": [1.15, 1.0, -0.55], "mirror": "x", "color": "trunk" },
+    { "id": "back-panel", "shape": "box", "size": [2.2, 1.8, 0.04], "pos": [0, 1.0, -0.57], "color": "#8a6a48" },
+    { "id": "shelf", "shape": "box", "size": [2.16, 0.05, 0.35], "pos": [0, 1.35, -0.4], "color": "#9a7a54" },
+    { "id": "counter-body", "shape": "box", "size": [2.1, 0.8, 0.6], "pos": [0, 0.4, 0.4], "color": "#6f5236" },
+    { "id": "counter-top", "shape": "box", "size": [2.3, 0.08, 0.74], "pos": [0, 0.84, 0.4], "color": "#a8845a" },
+    { "id": "awning-red", "shape": "box", "size": [0.42, 0.04, 1.4], "pos": [-1.05, 2.2, 0.05], "rot": [-0.2985, 0, 0], "color": "#b5493a", "repeat": { "count": 3, "offset": [0.84, 0, 0] } },
+    { "id": "awning-cream", "shape": "box", "size": [0.42, 0.04, 1.4], "pos": [-0.63, 2.2, 0.05], "rot": [-0.2985, 0, 0], "color": "#e6d6b0", "repeat": { "count": 3, "offset": [0.84, 0, 0] } },
+    { "id": "valance-red", "shape": "box", "size": [0.42, 0.14, 0.03], "pos": [-1.05, 2.34, 0.7], "color": "#b5493a", "repeat": { "count": 3, "offset": [0.84, 0, 0] } },
+    { "id": "valance-cream", "shape": "box", "size": [0.42, 0.14, 0.03], "pos": [-0.63, 2.34, 0.7], "color": "#e6d6b0", "repeat": { "count": 3, "offset": [0.84, 0, 0] } }
+  ]
+}

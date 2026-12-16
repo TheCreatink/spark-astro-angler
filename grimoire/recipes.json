@@ -1,0 +1,6 @@
+{
+  "_about": "Crafting recipes. 'in' = ingredients, 'out' = what you get. Craft them in the inventory panel (I).",
+  "lantern": { "name": "Lantern", "in": { "scrap": 3, "crystal": 1 }, "out": { "lantern": 1 } },
+  "tonic":   { "name": "Ember tonic", "in": { "herb": 2, "crystal": 1 }, "out": { "tonic": 1 } },
+  "scanner": { "name": "Sun scanner", "in": { "scrap": 2, "crystal": 2 }, "out": { "scanner": 1 } }
+}

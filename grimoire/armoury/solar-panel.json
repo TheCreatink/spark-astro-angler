@@ -1,0 +1,117 @@
+{
+  "name": "Solar panel",
+  "tags": [
+    "prop",
+    "solar"
+  ],
+  "parts": [
+    {
+      "id": "leg-back",
+      "shape": "box",
+      "size": [
+        0.06,
+        1.0,
+        0.06
+      ],
+      "pos": [
+        0.5,
+        0.5,
+        -0.41
+      ],
+      "mirror": "x",
+      "color": "#9aa1a8"
+    },
+    {
+      "id": "leg-front",
+      "shape": "box",
+      "size": [
+        0.06,
+        0.55,
+        0.06
+      ],
+      "pos": [
+        0.5,
+        0.275,
+        0.41
+      ],
+      "mirror": "x",
+      "color": "#9aa1a8"
+    },
+    {
+      "id": "tilt",
+      "pos": [
+        0,
+        0.8,
+        0
+      ],
+      "rot": [
+        0.5,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "id": "frame",
+          "shape": "box",
+          "size": [
+            1.44,
+            0.05,
+            0.94
+          ],
+          "color": "#c9ced4"
+        },
+        {
+          "id": "panel",
+          "shape": "box",
+          "size": [
+            1.36,
+            0.02,
+            0.86
+          ],
+          "pos": [
+            0,
+            0.03,
+            0
+          ],
+          "color": "#1d2f5c"
+        },
+        {
+          "id": "cells",
+          "repeat": {
+            "count": 2,
+            "offset": [
+              0,
+              0,
+              0.43
+            ]
+          },
+          "children": [
+            {
+              "id": "cell",
+              "shape": "box",
+              "size": [
+                0.42,
+                0.01,
+                0.4
+              ],
+              "pos": [
+                -0.45,
+                0.045,
+                -0.215
+              ],
+              "color": "#2f4d8f",
+              "repeat": {
+                "count": 3,
+                "offset": [
+                  0.45,
+                  0,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

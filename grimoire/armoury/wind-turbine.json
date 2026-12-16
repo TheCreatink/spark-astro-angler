@@ -1,0 +1,103 @@
+{
+  "name": "Wind turbine",
+  "tags": [
+    "prop",
+    "landmark",
+    "solar"
+  ],
+  "colliders": [
+    {
+      "pos": [
+        0,
+        0
+      ],
+      "radius": 0.25
+    }
+  ],
+  "parts": [
+    {
+      "id": "tower",
+      "shape": "cylinder",
+      "size": [
+        0.07,
+        0.16,
+        5.4,
+        8
+      ],
+      "pos": [
+        0,
+        2.7,
+        0
+      ],
+      "color": "#e8e6df"
+    },
+    {
+      "id": "nacelle",
+      "shape": "box",
+      "size": [
+        0.3,
+        0.3,
+        0.8
+      ],
+      "pos": [
+        0,
+        5.55,
+        0.05
+      ],
+      "color": "#d9dde0"
+    },
+    {
+      "id": "hub",
+      "shape": "sphere",
+      "size": [
+        0.16,
+        6,
+        4
+      ],
+      "pos": [
+        0,
+        5.55,
+        0.5
+      ],
+      "color": "#c9ced4"
+    },
+    {
+      "id": "rotor",
+      "pos": [
+        0,
+        5.55,
+        0.52
+      ],
+      "rot": [
+        0,
+        0,
+        0.35
+      ],
+      "children": [
+        {
+          "id": "blade",
+          "shape": "box",
+          "size": [
+            0.14,
+            1.7,
+            0.03
+          ],
+          "pos": [
+            0,
+            0.95,
+            0
+          ],
+          "color": "#f1f3f5",
+          "repeat": {
+            "count": 3,
+            "rotate": [
+              0,
+              0,
+              2.0944
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

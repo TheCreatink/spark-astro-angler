@@ -1,0 +1,155 @@
+{
+ "name": "Lock pedestal",
+ "tags": [
+  "artificer",
+  "blacksmith"
+ ],
+ "budget": 420,
+ "colliders": [
+  {
+   "pos": [
+    0,
+    0
+   ],
+   "radius": 0.42
+  }
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "shape": "chamfer",
+   "size": [
+    1.0,
+    0.3,
+    1.0,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "jitter": 0.012,
+   "color": "#a09a8b",
+   "mat": "rockface",
+   "vary": 0.08
+  },
+  {
+   "id": "column",
+   "shape": "chamfer",
+   "size": [
+    0.62,
+    0.55,
+    0.62,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.575,
+    0
+   ],
+   "rot": [
+    0,
+    0.3,
+    0
+   ],
+   "jitter": 0.01,
+   "color": "#b5ad9c",
+   "mat": "rockface",
+   "vary": 0.1
+  },
+  {
+   "id": "top",
+   "shape": "chamfer",
+   "size": [
+    0.84,
+    0.14,
+    0.84,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.92,
+    0
+   ],
+   "rot": [
+    0,
+    0.3,
+    0
+   ],
+   "jitter": 0.01,
+   "color": "#c4bcaa",
+   "mat": "rockface",
+   "vary": 0.08
+  },
+  {
+   "id": "socket",
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.2,
+    0.04,
+    8
+   ],
+   "pos": [
+    0,
+    0.995,
+    0
+   ],
+   "color": "#5c5547"
+  },
+  {
+   "id": "glow-socket",
+   "shape": "torus",
+   "size": [
+    0.2,
+    0.018,
+    4,
+    14
+   ],
+   "pos": [
+    0,
+    1.012,
+    0
+   ],
+   "rot": [
+    1.5708,
+    0,
+    0
+   ],
+   "color": "#ff8a3a",
+   "emissive": true
+  },
+  {
+   "id": "glow-front",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.2,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.58,
+    0.321
+   ],
+   "color": "#ff8a3a",
+   "emissive": true
+  },
+  {
+   "id": "groove-front",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.26,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.58,
+    0.315
+   ],
+   "color": "#5c5547"
+  }
+ ]
+}

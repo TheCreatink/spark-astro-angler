@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bard's Stage</title>
+<link rel="stylesheet" href="./src/bard/stage.css">
+</head>
+<body>
+<header>
+  <h1>Bard's Stage</h1>
+  <a href="./" class="back">Play the game</a>
+</header>
+<main>
+  <p class="lead">Every sound the kit can make, built from <code>grimoire/songbook.json</code>. Press a button to hear it. Peak and length are measured from the rendered sound.</p>
+  <div id="bar">
+    <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+    <button id="stop" type="button">Stop loops</button>
+  </div>
+  <div id="issues" hidden></div>
+  <div id="groups"></div>
+</main>
+<script type="module" src="./src/bard/stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "_about": "Abilities are data. 'effect' picks reusable behaviour from src/game/effects.js; other fields are its parameters. cost = { stamina: n }. cooldown in seconds. 'unlock' = null (always) | { item: id } (owned) | { equipped: id }. 'useFromItem' abilities are also triggered by using the item. 'consumes' removes one of the item when it is used.",
+  "dash":   { "name": "Dash",   "glyph": ">", "color": "ember", "effect": "dash",   "speed": 20, "time": 0.22, "cost": { "stamina": 25 }, "cooldown": 1.2, "unlock": null, "desc": "A short burst of speed." },
+  "launch": { "name": "Launch", "glyph": "^", "color": "leaf",  "effect": "launch", "height": 7,  "cost": { "stamina": 35 }, "cooldown": 2.0, "unlock": { "equipped": "spring-boots" }, "desc": "Spring high into the air." },
+  "slow":   { "name": "Slow time", "glyph": "~", "color": "water", "effect": "slowTime", "scale": 0.35, "time": 4, "cost": { "stamina": 30 }, "cooldown": 8, "unlock": null, "desc": "The world slows for a few seconds." },
+  "scan":   { "name": "Scan",   "glyph": "?", "color": "water", "effect": "scan",   "radius": 45, "time": 6, "cost": { "stamina": 10 }, "cooldown": 4, "unlock": { "item": "scanner" }, "desc": "Reveal pickups and landmarks nearby." },
+  "place-lantern": { "name": "Place lantern", "glyph": "L", "color": "ember", "effect": "place", "model": "lantern", "distance": 2.2, "consumes": "lantern", "cost": {}, "cooldown": 0.6, "unlock": null, "item": "lantern", "desc": "Set a lantern down ahead of you." },
+  "drink-tonic": { "name": "Drink tonic", "glyph": "T", "color": "ember", "effect": "restoreStamina", "amount": 100, "consumes": "tonic", "cost": {}, "cooldown": 1.0, "unlock": null, "item": "tonic", "desc": "Restore stamina." }
+}

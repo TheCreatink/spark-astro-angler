@@ -1,0 +1,158 @@
+{
+ "name": "Rune pillar",
+ "tags": [
+  "artificer",
+  "blacksmith"
+ ],
+ "budget": 420,
+ "colliders": [
+  {
+   "pos": [
+    0,
+    0
+   ],
+   "radius": 0.32
+  }
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "shape": "chamfer",
+   "size": [
+    0.8,
+    0.2,
+    0.8,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "jitter": 0.01,
+   "color": "#a09a8b",
+   "mat": "rockface",
+   "vary": 0.08
+  },
+  {
+   "id": "shaft",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.27,
+    0.85,
+    6
+   ],
+   "pos": [
+    0,
+    0.62,
+    0
+   ],
+   "jitter": 0.01,
+   "color": "#b5ad9c",
+   "mat": "rockface",
+   "vary": 0.1
+  },
+  {
+   "id": "cap",
+   "shape": "chamfer",
+   "size": [
+    0.6,
+    0.16,
+    0.6,
+    0.04
+   ],
+   "pos": [
+    0,
+    1.12,
+    0
+   ],
+   "rot": [
+    0,
+    0.4,
+    0
+   ],
+   "jitter": 0.01,
+   "color": "#c4bcaa",
+   "mat": "rockface",
+   "vary": 0.08
+  },
+  {
+   "id": "rune-groove",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.46,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.66,
+    0.23
+   ],
+   "color": "#5c5547"
+  },
+  {
+   "id": "rune-groove-b",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.1,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.74,
+    0.23
+   ],
+   "color": "#5c5547"
+  },
+  {
+   "id": "glow-bar",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.42,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.66,
+    0.245
+   ],
+   "color": "#ff8a3a",
+   "emissive": true
+  },
+  {
+   "id": "glow-arms",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.06,
+    0.02
+   ],
+   "pos": [
+    0,
+    0.74,
+    0.245
+   ],
+   "color": "#ff8a3a",
+   "emissive": true
+  },
+  {
+   "id": "glow-gem",
+   "shape": "icosahedron",
+   "size": [
+    0.085,
+    0
+   ],
+   "pos": [
+    0,
+    1.28,
+    0
+   ],
+   "color": "#ffd08a",
+   "emissive": true
+  }
+ ]
+}

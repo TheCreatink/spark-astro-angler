@@ -1,0 +1,19 @@
+{
+  "_about": "The Emberforge house style. Flat-shaded low-poly, warm light, cool shadows.",
+  "skyTop": "#4f86c6",
+  "skyHorizon": "#f2c9a0",
+  "fog": "#e9c9a6",
+  "sun": "#ffd9a0",
+  "ambientSky": "#9db8e0",
+  "ambientGround": "#8f7a62",
+  "water": "#3f8fb0",
+  "sand": "#d9c28f",
+  "grassLow": "#6fa04a",
+  "grassHigh": "#4f7f3a",
+  "rock": "#8a8478",
+  "snow": "#f1f3f5",
+  "trunk": "#6a4a32",
+  "leaf": "#3f7a3e",
+  "leafAlt": "#5a8f3a",
+  "ember": "#ff7a2f"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Barrel",
+  "tags": ["prop", "container"],
+  "colliders": [{ "pos": [0, 0], "radius": 0.5 }],
+  "parts": [
+    { "id": "belly-low", "shape": "cylinder", "size": [0.43, 0.38, 0.34, 10], "pos": [0, 0.17, 0], "color": "#8a5a36" },
+    { "id": "belly-mid", "shape": "cylinder", "size": [0.43, 0.43, 0.32, 10], "pos": [0, 0.5, 0], "color": "#8a5a36" },
+    { "id": "belly-high", "shape": "cylinder", "size": [0.38, 0.43, 0.34, 10], "pos": [0, 0.83, 0], "color": "#8a5a36" },
+    { "id": "hoop", "shape": "torus", "size": [0.425, 0.025, 4, 14], "pos": [0, 0.2, 0], "rot": [1.5708, 0, 0], "color": "#444444", "repeat": { "count": 2, "offset": [0, 0.6, 0] } },
+    { "id": "lid", "shape": "cylinder", "size": [0.36, 0.36, 0.04, 10], "pos": [0, 1.0, 0], "color": "#a87a4a" }
+  ]
+}

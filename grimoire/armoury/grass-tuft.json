@@ -1,0 +1,70 @@
+{
+ "name": "Grass tuft",
+ "tags": [
+  "plant",
+  "nature",
+  "blacksmith"
+ ],
+ "budget": 100,
+ "parts": [
+  {
+   "id": "blade",
+   "shape": "cone",
+   "size": [
+    0.034,
+    0.44,
+    3
+   ],
+   "pos": [
+    0,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0.42,
+    0,
+    0
+   ],
+   "color": "grassHigh",
+   "vary": 0.18,
+   "jitter": 0.006,
+   "repeat": {
+    "count": 8,
+    "rotate": [
+     0,
+     0.785,
+     0
+    ]
+   }
+  },
+  {
+   "id": "blade-short",
+   "shape": "cone",
+   "size": [
+    0.03,
+    0.28,
+    3
+   ],
+   "pos": [
+    0,
+    0.13,
+    0.04
+   ],
+   "rot": [
+    0.32,
+    0.4,
+    0
+   ],
+   "color": "grassLow",
+   "vary": 0.18,
+   "repeat": {
+    "count": 5,
+    "rotate": [
+     0,
+     1.2566,
+     0
+    ]
+   }
+  }
+ ]
+}

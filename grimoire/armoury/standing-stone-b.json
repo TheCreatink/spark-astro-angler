@@ -1,0 +1,92 @@
+{
+ "name": "Standing stone (short)",
+ "tags": [
+  "rock",
+  "landmark",
+  "blacksmith"
+ ],
+ "budget": 200,
+ "colliders": [
+  {
+   "pos": [
+    0,
+    0
+   ],
+   "radius": 0.4
+  }
+ ],
+ "parts": [
+  {
+   "id": "stone",
+   "shape": "extrude",
+   "size": [
+    0.55
+   ],
+   "outline": [
+    [
+     -0.5,
+     0
+    ],
+    [
+     -0.55,
+     0.855
+    ],
+    [
+     -0.425,
+     1.615
+    ],
+    [
+     -0.1,
+     1.9
+    ],
+    [
+     0.35,
+     1.767
+    ],
+    [
+     0.525,
+     0.95
+    ],
+    [
+     0.5,
+     0
+    ]
+   ],
+   "pos": [
+    0,
+    -0.1,
+    0
+   ],
+   "rot": [
+    -0.05,
+    0,
+    0
+   ],
+   "jitter": 0.05,
+   "color": "#a09a8b",
+   "mat": "rockface",
+   "vary": 0.1
+  },
+  {
+   "id": "cap-moss",
+   "shape": "icosahedron",
+   "size": [
+    0.3,
+    0
+   ],
+   "scale": [
+    1.2,
+    0.3,
+    0.8
+   ],
+   "pos": [
+    0.0,
+    1.82,
+    0
+   ],
+   "color": "#7a8f55",
+   "mat": "moss",
+   "jitter": 0.02
+  }
+ ]
+}

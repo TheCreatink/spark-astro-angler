@@ -1,0 +1,57 @@
+{
+  "_about": "Emberforge tuning values. The debug panel (press Tab) edits these live; use 'Copy as JSON' there and paste here to keep a tuning.",
+  "player": {
+    "walkSpeed": 5.5,
+    "sprintSpeed": 9.5,
+    "jumpHeight": 1.4,
+    "gravity": 24,
+    "airControl": 0.45,
+    "acceleration": 14,
+    "eyeHeight": 1.65,
+    "radius": 0.4,
+    "maxStamina": 100,
+    "sprintDrain": 18,
+    "staminaRegen": 24,
+    "mouseSensitivity": 1.0,
+    "swimSpeed": 3.2
+  },
+  "audio": {
+    "master": 0.8
+  },
+  "camera": {
+    "mode": "first",
+    "fov": 75,
+    "thirdDistance": 4.5,
+    "thirdHeight": 1.2,
+    "topHeight": 28,
+    "headBob": 0.5
+  },
+  "world": {
+    "seed": 7,
+    "size": 220,
+    "resolution": 160,
+    "heightScale": 22,
+    "waterLevel": 2.2,
+    "treeDensity": 0.8,
+    "rockDensity": 1.0,
+    "fogDensity": 0.0075,
+    "timeOfDay": 0.46,
+    "groundCover": 1.0
+  },
+  "inventory": {
+    "_about": "limitStyle: slots (grid, one stack per slot), weight (carry weight), pouches (a few slots per item type). wheelMode: wheel (hold F) or hotbar (keys 1-8).",
+    "limitStyle": "slots",
+    "slotCount": 16,
+    "maxWeight": 30,
+    "pouches": {
+      "resource": 8,
+      "tool": 4,
+      "consumable": 4,
+      "key": 4,
+      "gear": 4
+    },
+    "wheelMode": "wheel",
+    "wheelSlowScale": 0.15,
+    "wheelSlots": 8
+  }
+}

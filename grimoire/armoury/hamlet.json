@@ -1,0 +1,16 @@
+{
+  "name": "Hamlet",
+  "tags": ["scene"],
+  "lights": [{ "pos": [-2.4, 1.6, 3.2], "color": "#ffcf7a", "intensity": 4, "distance": 9, "flicker": 0.05 }],
+  "parts": [
+    { "use": "cottage", "pos": [0, 0, 0] },
+    { "use": "cottage", "pos": [-8, 0, 3], "rot": [0, 0.55, 0], "scale": 0.9 },
+    { "use": "well", "pos": [6.5, 0, 4] },
+    { "use": "campfire", "pos": [2.5, 0, 7] },
+    { "use": "fence", "pos": [-4.5, 0, 8.5], "rot": [0, 0.15, 0] },
+    { "use": "barrel", "pos": [2.7, 0, -0.9] },
+    { "use": "barrel", "pos": [3.3, 0, -0.1] },
+    { "use": "crate", "pos": [-2.8, 0, 1.4] },
+    { "use": "crate", "pos": [-2.8, 0.9, 1.4], "rot": [0, 0.5, 0] }
+  ]
+}

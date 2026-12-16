@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forge Bench</title>
+<link rel="stylesheet" href="./src/bench/bench.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<div id="app">
+  <aside id="models">
+    <header>
+      <h1>Forge Bench</h1>
+      <a href="./" class="back">Play the game</a>
+    </header>
+    <input id="filter" type="search" placeholder="Filter models" autocomplete="off">
+    <ul id="list"></ul>
+    <button id="new" type="button">New model</button>
+  </aside>
+
+  <main id="stage">
+    <canvas id="view"></canvas>
+    <div id="labels"></div>
+    <div id="toolbar">
+      <div class="views" role="group" aria-label="Camera views">
+        <button type="button" data-view="front">Front</button>
+        <button type="button" data-view="back">Back</button>
+        <button type="button" data-view="left">Left</button>
+        <button type="button" data-view="right">Right</button>
+        <button type="button" data-view="top">Top</button>
+        <button type="button" data-view="iso">Iso</button>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="t-scale" checked> Scale</label>
+        <label><input type="checkbox" id="t-grid" checked> Grid</label>
+        <label><input type="checkbox" id="t-wire"> Wireframe</label>
+        <label><input type="checkbox" id="t-bounds"> Bounds</label>
+        <label><input type="checkbox" id="t-colliders"> Colliders</label>
+        <label><input type="checkbox" id="t-lights" checked> Lights</label>
+        <label><input type="checkbox" id="t-turn"> Turntable</label>
+      </div>
+    </div>
+    <div id="readout"></div>
+  </main>
+
+  <section id="editor">
+    <div class="titlebar">
+      <label for="modelId">File</label>
+      <input id="modelId" type="text" spellcheck="false" autocomplete="off">
+      <span id="draft" hidden>edited</span>
+    </div>
+    <textarea id="json" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Model JSON"></textarea>
+    <div id="issues" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" id="copy">Copy JSON</button>
+      <button type="button" id="download">Download JSON</button>
+      <button type="button" id="glb">Export GLB</button>
+      <button type="button" id="obj">Export OBJ</button>
+      <button type="button" id="revert" hidden>Revert</button>
+    </div>
+    <p id="note"></p>
+  </section>
+</div>
+<script type="module" src="./src/bench/bench.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Signpost",
+  "tags": ["prop", "landmark"],
+  "colliders": [{ "pos": [0, 0], "radius": 0.3 }],
+  "parts": [
+    { "id": "footing", "shape": "box", "size": [0.5, 0.12, 0.5], "pos": [0, 0.06, 0], "color": "rock" },
+    { "id": "post", "shape": "box", "size": [0.14, 1.9, 0.14], "pos": [0, 1.05, 0], "color": "trunk" },
+    { "id": "cap", "shape": "pyramid", "size": [0.22, 0.1], "pos": [0, 2.05, 0], "color": "trunk" },
+    { "id": "board-right", "children": [
+      { "id": "plank", "shape": "box", "size": [0.8, 0.22, 0.05], "pos": [0.45, 0, 0], "color": "#a8845a" },
+      { "id": "tip", "shape": "wedge", "size": [0.22, 0.16, 0.05], "pos": [0.93, 0, 0], "rot": [0, 0, -1.5708], "color": "#a8845a" }
+    ], "pos": [0, 1.7, 0.09] },
+    { "id": "board-left", "children": [
+      { "id": "plank", "shape": "box", "size": [0.8, 0.22, 0.05], "pos": [0.45, 0, 0], "color": "#8a6a48" },
+      { "id": "tip", "shape": "wedge", "size": [0.22, 0.16, 0.05], "pos": [0.93, 0, 0], "rot": [0, 0, -1.5708], "color": "#8a6a48" }
+    ], "pos": [0, 1.35, 0.09], "scale": [-1, 1, 1] }
+  ]
+}
