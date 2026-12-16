@@ -177,4 +177,69 @@ t('the checker catches circuit mistakes', () => {
     [{ ...ok, start: undefined }, 'needs "start"'], [{ ...ok, solution: undefined }, 'needs "solution"'], [{ ...ok, start: ['01'] }, 'same shape'], [{ ...ok, solution: ['010'] }, 'does not power every sink'], [{ ...ok, start: ['000'] }, 'already solved'], [{ layout: ['SE'], start: ['00'], solution: ['00'] }, 'already solved'], [{ layout: ['S.E', 'S.E'].map((x) => x), start: ['000', '000'], solution: ['000', '000'] }, 'does not power every sink']];
   for (const [board, want] of cases) assert.ok(run(board).includes(want), `missing: ${want}\n${run(board)}`);
 });
+
+// ---- circuit v2: two cells, burned chips, a gate ----
+// The shape of the Astro-Angler board: cell A top left, cell B bottom left, burned chips, a merge tee, the core bus on the right.
+const twoCell = () => ({ layout: ['a-L#L-.', '.L-T-L.', '.#LT--E', '.L#-TL.', 'b--L#L.'], start: ['0000000', '0000000', '0000000', '0000000', '0000000'], solution: ['0020000', '0010000', '0002000', '0001000', '0003000'] });
+t('two sources are kept apart: the lamp needs both, and one cell on its own is not enough', () => {
+  const b = new Board({ layout: ['a-E', 'b..'], start: ['000', '000'], solution: ['000', '000'] });
+  assert.deepEqual(b.groups(), ['a', 'b']); assert.equal(b.solved, false);
+  const v = b.view(); assert.deepEqual(v.groups.map((g) => [g.id, g.label, g.linked]), [['a', 'CELL A', true], ['b', 'CELL B', false]]);
+  const c = new Board({ layout: ['a-E', 'b-.'], start: ['000', '000'], solution: ['000', '000'] });
+  assert.equal(c.solved, false);   // b has a wire but it does not reach the lamp
+  const d = new Board({ layout: ['a-T-E', '..|..'.replace('|', '-'), 'b-L..'], start: ['00000', '00000', '00000'], solution: ['00000', '00000', '00000'] });
+  assert.equal(d.groups().length, 2);
+});
+t('power from one cell does not run through the other cell\'s tile', () => {
+  const b = new Board({ layout: ['a-E', 'b..'], start: ['000', '000'], solution: ['000', '000'] });
+  assert.equal(b.powered().by.b.has('2,0'), false);
+});
+t('the Astro-Angler shape: the solution feeds the bus from both cells; the start does not; a burned chip carries nothing', () => {
+  const d = twoCell(), b = new Board(d);
+  assert.equal(b.solvedWith(b.turnsOf(d.solution)), true);
+  assert.equal(b.kind(3, 0), '#'); assert.equal(b.turn(3, 0), false); assert.equal(b.mask(3, 0), 0);
+  const sol = new Board(d); sol.solve(); const v = sol.view(); assert.ok(v.groups.every((g) => g.linked) && v.solved);
+  // a path through a chip is no path: break the first cell's route by putting a chip where its wire would pass
+  const blocked = new Board({ ...d, layout: ['a-#' + d.layout[0].slice(3), ...d.layout.slice(1)] });
+  assert.equal(blocked.solvedWith(blocked.turnsOf(d.solution)), false);
+});
+t('a tile lit by one cell shows which; once the cells meet, the shared network shows both', () => {
+  const d = twoCell(), b = new Board(d); b.solve(); b.locked = false; b.turn(1, 4);   // break cell B's first wire
+  const at = (c, r) => b.view().cells.find((x) => x.c === c && x.r === r);
+  assert.deepEqual(at(1, 0).by, ['a']); assert.deepEqual(at(5, 2).by, ['a']); assert.equal(at(1, 4).powered, false); assert.deepEqual(at(0, 4).by, ['b']);
+  assert.equal(b.solved, false); assert.deepEqual(b.view().groups.map((g) => g.linked), [true, false]);
+  b.turn(1, 4, -1); assert.equal(b.solved, true); assert.deepEqual(at(5, 2).by.sort(), ['a', 'b']); assert.deepEqual(at(1, 4).by, ['b', 'a'].sort());
+});
+t('the move counter counts turns, and a reset sets it back', () => {
+  const b = new Board(twoCell()); assert.equal(b.moves, 0); b.turn(1, 0); b.turn(1, 0, -1); b.turn(0, 2); assert.equal(b.moves, 2);
+  assert.equal(b.view().moves, 2); b.reset(); assert.equal(b.moves, 0);
+});
+t('the hint works on a two-cell board and following it solves it', () => {
+  const d = twoCell(); d.start = ['0111011', '0220202', '0000000', '0301230', '0121012'];
+  const b = new Board(d); assert.equal(b.solved, false);
+  let n = 0; for (let h = b.hint(); h && n < 40; h = b.hint(), n++) for (let k = 0; k < h.turns; k++) b.turn(h.c, h.r);
+  assert.equal(b.solved, true); assert.ok(n < 30, `took ${n} hints`);
+});
+t('a circuit can wait for other elements: pressing it says so until its "when" holds, then it opens', () => {
+  const def = { place: { anchor: 'x' }, elements: [
+    { id: 'slot-a', type: 'lock', at: [0, 0], needs: [{ has: 'cell' }], take: 'cell' }, { id: 'slot-b', type: 'lock', at: [1, 0], needs: [{ has: 'cell' }], take: 'cell' },
+    { id: 'bus', type: 'circuit', at: [2, 0], when: { all: ['slot-a', 'slot-b'] }, failText: 'Both cells first.', board: twoCell() },
+    { id: 'lamp', type: 'lamp', at: [3, 0], when: 'bus' }] };
+  const st = game({ have: { cell: 2 } }), c = new Contraption('m', def, st);
+  assert.deepEqual(c.press('bus'), { ok: false, msg: 'Both cells first.' });
+  assert.equal(c.press('slot-a').ok, true); assert.equal(c.press('bus').ok, false);
+  assert.equal(c.press('slot-b').ok, true); assert.deepEqual(c.press('bus'), { ok: true, msg: '', open: 'circuit', id: 'bus' });
+  const r = checkContraptions({ m: def }, { anchors: ['x'], items: { cell: {} } }); assert.deepEqual(r.errors, []); assert.deepEqual(r.warnings, []);
+});
+t('the checker: a "when" that points nowhere or at itself, "when" on a plate, only one of a and b, no source', () => {
+  const mk = (extra, board) => ({ m: { place: { anchor: 'x' }, elements: [{ id: 'c', type: 'circuit', at: [0, 0], ...extra, board }, { id: 'l', type: 'lamp', at: [1, 0], when: 'c' }] } });
+  const run = (extra, board) => { const r = checkContraptions(mk(extra, board), { anchors: ['x'] }); return [...r.errors, ...r.warnings].join('\n'); };
+  const ok = twoCell();
+  assert.equal(run({}, ok), '');
+  assert.ok(run({ when: 'ghost' }, ok).includes('not an element')); assert.ok(run({ when: 'c' }, ok).includes('depends on itself'));
+  assert.ok(run({}, { layout: ['a-E'], start: ['010'], solution: ['000'] }).includes('only one of "a" and "b"'));
+  assert.ok(run({}, { layout: ['.-E'], start: ['010'], solution: ['000'] }).includes('needs a source'));
+  const plate = { m: { place: { anchor: 'x' }, elements: [{ id: 'p', type: 'plate', at: [0, 0], when: 'q' }, { id: 'q', type: 'plate', at: [1, 0] }, { id: 'l', type: 'lamp', at: [2, 0], when: 'p' }] } };
+  assert.ok(checkContraptions(plate, { anchors: ['x'] }).errors.join('\n').includes('only a circuit can have "when"'));
+});
 console.log(`\n${n} tests passed`);
