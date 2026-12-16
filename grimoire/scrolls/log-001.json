@@ -1,0 +1,26 @@
+{
+ "id": "log-001",
+ "type": "note",
+ "style": "paper",
+ "at": "mainframe",
+ "prompt": "Read LOG-001",
+ "title": "LOG-001 // COMMAND MAINFRAME",
+ "text": [
+  "ORBITAL ESCAPE SCHEMATICS (Silt-9). EMERGENCY EVACUATION NOTICE: all municipal rockets have departed for Thalassa Minor. The Moon has liquid water. We could not stay. We could not carry everyone.",
+  "For stranded maintenance units we left improvised schematics for a twin-drum BOOSTER JETPACK. Parts: 28 Minerals, 5 Ancient Tech. It will not make orbit. It will get you off the ground, which is a start.",
+  "The sea has moved. Follow it. If any maintenance unit wakes up down here, look up."
+ ],
+ "if": [
+  {
+   "flag": "mainframe-live"
+  }
+ ],
+ "do": [
+  {
+   "set": "log001-read"
+  },
+  {
+   "toast": "Schematics logged: Booster Jetpack."
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "name": "Harbor gantry",
+ "tags": [
+  "astro-angler",
+  "city"
+ ],
+ "budget": 200,
+ "parts": [
+  {
+   "id": "leg",
+   "shape": "box",
+   "size": [
+    1.2,
+    13,
+    1.2
+   ],
+   "pos": [
+    -8,
+    6.5,
+    0
+   ],
+   "color": "rust",
+   "vary": 0.05,
+   "mirror": "x"
+  },
+  {
+   "id": "beam",
+   "shape": "box",
+   "size": [
+    18.4,
+    1.4,
+    1.4
+   ],
+   "pos": [
+    0,
+    13.4,
+    0
+   ],
+   "color": "rustDark",
+   "vary": 0.05
+  },
+  {
+   "id": "brace",
+   "shape": "box",
+   "size": [
+    0.3,
+    6.5,
+    0.3
+   ],
+   "pos": [
+    -6.4,
+    10.0,
+    0
+   ],
+   "color": "iron",
+   "rot": [
+    0,
+    0,
+    0.75
+   ]
+  },
+  {
+   "id": "hook",
+   "shape": "box",
+   "size": [
+    0.2,
+    3.2,
+    0.2
+   ],
+   "pos": [
+    3,
+    11.2,
+    0
+   ],
+   "color": "iron"
+  }
+ ],
+ "colliders": [
+  {
+   "pos": [
+    -8,
+    0
+   ],
+   "radius": 1.0
+  },
+  {
+   "pos": [
+    8,
+    0
+   ],
+   "radius": 1.0
+  }
+ ]
+}

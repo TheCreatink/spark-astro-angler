@@ -1,3 +1,500 @@
 {
- "_about": "Puzzles for this spark. See docs/ARTIFICER.md."
+ "story-depot": {
+  "name": "Leaving the depot",
+  "place": {
+   "anchor": "depot-door",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "left-depot",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 4
+   }
+  ],
+  "rules": [
+   {
+    "id": "out",
+    "when": "left-depot",
+    "once": true,
+    "do": [
+     {
+      "set": "aa-left-depot"
+     }
+    ]
+   }
+  ]
+ },
+ "story-sea-0": {
+  "name": "The dry sea",
+  "place": {
+   "anchor": "sea-0",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "z",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 20
+   }
+  ],
+  "rules": [
+   {
+    "id": "sea",
+    "when": "z",
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   }
+  ]
+ },
+ "story-sea-1": {
+  "name": "The dry sea",
+  "place": {
+   "anchor": "sea-1",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "z",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 20
+   }
+  ],
+  "rules": [
+   {
+    "id": "sea",
+    "when": "z",
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   }
+  ]
+ },
+ "story-sea-2": {
+  "name": "The dry sea",
+  "place": {
+   "anchor": "sea-2",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "z",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 20
+   }
+  ],
+  "rules": [
+   {
+    "id": "sea",
+    "when": "z",
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   }
+  ]
+ },
+ "story-sea-3": {
+  "name": "The dry sea",
+  "place": {
+   "anchor": "sea-3",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "z",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 20
+   }
+  ],
+  "rules": [
+   {
+    "id": "sea",
+    "when": "z",
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   }
+  ]
+ },
+ "story-sea-4": {
+  "name": "The dry sea",
+  "place": {
+   "anchor": "sea-4",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "z",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 20
+   }
+  ],
+  "rules": [
+   {
+    "id": "sea",
+    "when": "z",
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   }
+  ]
+ },
+ "story-sea-5": {
+  "name": "The dry sea",
+  "place": {
+   "anchor": "sea-5",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "z",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 20
+   }
+  ],
+  "rules": [
+   {
+    "id": "sea",
+    "when": "z",
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   }
+  ]
+ },
+ "story-sea-6": {
+  "name": "The dry sea",
+  "place": {
+   "anchor": "sea-6",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "z",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 20
+   }
+  ],
+  "rules": [
+   {
+    "id": "sea",
+    "when": "z",
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   }
+  ]
+ },
+ "story-sea-7": {
+  "name": "The dry sea",
+  "place": {
+   "anchor": "sea-7",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "z",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 20
+   }
+  ],
+  "rules": [
+   {
+    "id": "sea",
+    "when": "z",
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   }
+  ]
+ },
+ "story-sea-8": {
+  "name": "The dry sea",
+  "place": {
+   "anchor": "sea-8",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "z",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 20
+   }
+  ],
+  "rules": [
+   {
+    "id": "sea",
+    "when": "z",
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   }
+  ]
+ },
+ "story-command": {
+  "name": "Finding the Command Centre",
+  "place": {
+   "anchor": "command-front",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "near",
+    "type": "zone",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 14
+   }
+  ],
+  "rules": [
+   {
+    "id": "found",
+    "when": "near",
+    "once": true,
+    "do": [
+     {
+      "set": "command-found"
+     }
+    ]
+   }
+  ]
+ },
+ "mainframe": {
+  "name": "The harbor mainframe",
+  "place": {
+   "anchor": "mainframe",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "slot-a",
+    "type": "lock",
+    "model": "lock-pedestal",
+    "at": [
+     -3.4,
+     1.4
+    ],
+    "needs": [
+     {
+      "has": "power-cell"
+     }
+    ],
+    "take": "power-cell",
+    "prompt": "Fit a power cell",
+    "okText": "Cell seated. 240V DC.",
+    "failText": "Empty socket. It wants a power cell.",
+    "doneText": "The cell is seated and humming."
+   },
+   {
+    "id": "slot-b",
+    "type": "lock",
+    "model": "lock-pedestal",
+    "at": [
+     3.4,
+     1.4
+    ],
+    "needs": [
+     {
+      "has": "power-cell"
+     }
+    ],
+    "take": "power-cell",
+    "prompt": "Fit a power cell",
+    "okText": "Cell seated. 240V DC.",
+    "failText": "Empty socket. It wants a power cell.",
+    "doneText": "The cell is seated and humming."
+   },
+   {
+    "id": "matrix",
+    "type": "circuit",
+    "model": "circuit-console",
+    "at": [
+     -2.2,
+     3.0
+    ],
+    "title": "Harbor mainframe // power matrix",
+    "prompt": "Open the power matrix",
+    "doneText": "Matrix stable. The mainframe is awake.",
+    "when": {
+     "all": [
+      "slot-a",
+      "slot-b"
+     ]
+    },
+    "failText": "Dead. Two sockets are empty.",
+    "sounds": {
+     "on": "solved"
+    },
+    "board": {
+     "layout": [
+      "a-L#L-.",
+      ".L-T-L.",
+      ".#LT--E",
+      ".L#-TL.",
+      "b--L#L."
+     ],
+     "start": [
+      "0111011",
+      "0220202",
+      "0000000",
+      "0301230",
+      "0121012"
+     ],
+     "solution": [
+      "0020000",
+      "0010000",
+      "0002000",
+      "0001000",
+      "0003000"
+     ],
+     "labels": {
+      "a": "CELL A (240V DC)",
+      "b": "CELL B (240V DC)",
+      "sink": "CORE BUS"
+     }
+    }
+   },
+   {
+    "id": "mainframe",
+    "type": "lamp",
+    "model": "mainframe",
+    "at": [
+     0,
+     0
+    ],
+    "when": "matrix",
+    "publish": "mainframe-live"
+   }
+  ],
+  "rules": [
+   {
+    "id": "fitted",
+    "when": {
+     "all": [
+      "slot-a",
+      "slot-b"
+     ]
+    },
+    "once": true,
+    "do": [
+     {
+      "set": "slots-fitted"
+     },
+     {
+      "directive": "slot"
+     },
+     {
+      "toast": "Both sockets are live. The matrix will take a signal."
+     }
+    ]
+   },
+   {
+    "id": "awake",
+    "when": "matrix",
+    "once": true,
+    "do": [
+     {
+      "cutscene": "mainframe_boot"
+     }
+    ]
+   }
+  ]
+ }
 }

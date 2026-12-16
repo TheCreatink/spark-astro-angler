@@ -2,12 +2,13 @@
 // Run: node tools/test-scribe.mjs
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { worldIds } from './world-ids.mjs';
 import { check, preflight, apply, Dialogue, Scribe, checkScrolls } from '../src/scribe/scribe.js';
 
 const j = (f) => JSON.parse(readFileSync(new URL(`../grimoire/${f}.json`, import.meta.url)));
 const index = j('scrolls/index'), scrolls = index.scrolls.map((id) => j(`scrolls/${id}`));
 const items = j('items'), abilities = j('abilities');
-const POIS = ['hamlet', 'ruin', 'ember-shrine', 'watchtower', 'stones'];
+const POIS = worldIds().pois;
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok  ', name); };
 // Tests of the kit's example conversation. A spark that has written its own scrolls (or none) skips them.
 const kitScroll = scrolls.some((s) => s.id === 'stones-listener');

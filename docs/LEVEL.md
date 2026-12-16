@@ -37,4 +37,6 @@ Use a level by adding `"level": "<name>"` to `spark.json`, or for a quick look o
 
 ## Checking
 
+In a spark with a `level`, the Artificer and Scribe checkers take their anchors and points of interest from that level (`tools/world-ids.mjs`), so a contraption can anchor to `anchors` and a scroll can sit at a `pois` id. In the kit itself they use the procedural island's.
+
 `node tools/test-level.mjs` checks every file in `grimoire/levels/`: shapes, unknown models and items, duplicate ids, positions outside the world, and bad `choose` counts. It also tests the ground rules. It cannot tell you whether the level is good to walk through: play it, and from the edges too. Not measured: the cost of a very large `size` on a real GPU (the demo is 260 m across).

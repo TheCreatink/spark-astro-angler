@@ -1,0 +1,12 @@
+{
+ "id": "avenue-notice",
+ "type": "note",
+ "style": "sign",
+ "at": "avenue-note",
+ "prompt": "Read the street notice",
+ "title": "Grand Harbor Avenue // Notice",
+ "text": [
+  "HARBOR AUTHORITY NOTICE. By order of the Council, the Grand Harbor Avenue is closed to non-essential traffic for the evacuation. Municipal vehicles have right of way. Keep to the marked lanes.",
+  "The sedans stopped in the lanes have not been moved. Neither have their owners' coats, still on the seats. Nobody is about to explain this to you."
+ ]
+}

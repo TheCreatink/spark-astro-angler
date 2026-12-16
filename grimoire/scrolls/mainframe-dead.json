@@ -1,0 +1,26 @@
+{
+ "id": "mainframe-dead",
+ "type": "note",
+ "style": "paper",
+ "at": "mainframe",
+ "prompt": "Inspect the mainframe",
+ "title": "Harbor mainframe // dead",
+ "text": [
+  "The cabinet is cold. The screen shows a single line of grey static and, under it, two empty power sockets. A plate reads: CELL A. A second plate reads: CELL B. Below them, a smaller plate: 240V DC EACH. NO SUBSTITUTES.",
+  "A diagnostic chip blinks once somewhere deep inside, then stops. Nothing here will talk until it has power. Cells are the sort of thing that were left in wrecks along the old harbor roads.",
+  "Proximity radar relinked to your optics. It is not much, but it is something to point at."
+ ],
+ "if": [
+  {
+   "noFlag": "mainframe-live"
+  }
+ ],
+ "do": [
+  {
+   "set": "radar-online"
+  },
+  {
+   "directive": "power"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "id": "log-skiff",
+ "type": "note",
+ "style": "paper",
+ "at": "log-skiff",
+ "prompt": "Check the skiff's log",
+ "title": "Patrol skiff // Log",
+ "text": [
+  "Logged 3 days before the last high tide: 'Berth 14 is on dry land. Berth 14 was on water on Tuesday. Reported to Command. No reply.'",
+  "Underneath, in another hand: 'Took the spare cell for the lamp. Sorry. Lamp is not worth it.'"
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "name": "Harbor mainframe",
+ "tags": [
+  "astro-angler",
+  "artificer"
+ ],
+ "budget": 900,
+ "parts": [
+  {
+   "id": "plinth",
+   "shape": "box",
+   "size": [
+    3.6,
+    0.25,
+    1.4
+   ],
+   "pos": [
+    0,
+    0.125,
+    0
+   ],
+   "color": "concreteDark"
+  },
+  {
+   "id": "cabinet",
+   "shape": "box",
+   "size": [
+    3.2,
+    2.5,
+    1.0
+   ],
+   "pos": [
+    0,
+    1.5,
+    0
+   ],
+   "color": "iron",
+   "vary": 0.05
+  },
+  {
+   "id": "top",
+   "shape": "box",
+   "size": [
+    3.3,
+    0.12,
+    1.1
+   ],
+   "pos": [
+    0,
+    2.81,
+    0
+   ],
+   "color": "concreteDark"
+  },
+  {
+   "id": "vent",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.6,
+    0.05
+   ],
+   "pos": [
+    -1.2,
+    1.3,
+    0.52
+   ],
+   "color": "rustDark",
+   "repeat": {
+    "count": 1,
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "vent2",
+   "shape": "box",
+   "size": [
+    0.5,
+    1.6,
+    0.05
+   ],
+   "pos": [
+    1.2,
+    1.3,
+    0.52
+   ],
+   "color": "rustDark"
+  },
+  {
+   "id": "screen-frame",
+   "shape": "box",
+   "size": [
+    2.0,
+    1.3,
+    0.12
+   ],
+   "pos": [
+    0,
+    1.95,
+    0.52
+   ],
+   "color": "concreteDark"
+  },
+  {
+   "id": "screen",
+   "shape": "box",
+   "size": [
+    1.8,
+    1.1,
+    0.05
+   ],
+   "pos": [
+    0,
+    1.95,
+    0.58
+   ],
+   "color": "#0b1c1f"
+  },
+  {
+   "id": "glow-screen",
+   "shape": "box",
+   "size": [
+    1.7,
+    1.0,
+    0.02
+   ],
+   "pos": [
+    0,
+    1.95,
+    0.61
+   ],
+   "color": "cyan",
+   "emissive": true
+  },
+  {
+   "id": "glow-bar",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.1,
+    0.02
+   ],
+   "pos": [
+    0,
+    1.1,
+    0.54
+   ],
+   "color": "emerald",
+   "emissive": true
+  },
+  {
+   "id": "glow-led",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.1,
+    0.02
+   ],
+   "pos": [
+    -0.4,
+    0.75,
+    0.54
+   ],
+   "color": "amber",
+   "emissive": true
+  },
+  {
+   "id": "glow-led",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.1,
+    0.02
+   ],
+   "pos": [
+    0.0,
+    0.75,
+    0.54
+   ],
+   "color": "amber",
+   "emissive": true
+  },
+  {
+   "id": "glow-led",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.1,
+    0.02
+   ],
+   "pos": [
+    0.4,
+    0.75,
+    0.54
+   ],
+   "color": "amber",
+   "emissive": true
+  },
+  {
+   "id": "tape-reel",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.5,
+    0.1
+   ],
+   "pos": [
+    1.2,
+    2.2,
+    0.55
+   ],
+   "color": "brass",
+   "rot": [
+    0,
+    0,
+    0.4
+   ]
+  },
+  {
+   "id": "cable",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    0.06,
+    1.6,
+    6
+   ],
+   "pos": [
+    -1.7,
+    0.8,
+    0.1
+   ],
+   "color": "iron",
+   "rot": [
+    0,
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "cable2",
+   "shape": "cylinder",
+   "size": [
+    0.06,
+    0.06,
+    2.0,
+    6
+   ],
+   "pos": [
+    1.8,
+    0.7,
+    0.2
+   ],
+   "color": "iron",
+   "rot": [
+    0,
+    0,
+    -0.4
+   ]
+  }
+ ],
+ "colliders": [
+  {
+   "pos": [
+    -1.1,
+    0
+   ],
+   "radius": 0.65
+  },
+  {
+   "pos": [
+    0,
+    0
+   ],
+   "radius": 0.65
+  },
+  {
+   "pos": [
+    1.1,
+    0
+   ],
+   "radius": 0.65
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    2.0,
+    1.4
+   ],
+   "color": "cyan",
+   "intensity": 3,
+   "distance": 9
+  }
+ ]
+}

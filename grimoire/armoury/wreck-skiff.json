@@ -1,0 +1,162 @@
+{
+ "name": "Patrol skiff wreck",
+ "tags": [
+  "astro-angler",
+  "wreck"
+ ],
+ "budget": 400,
+ "parts": [
+  {
+   "id": "hull",
+   "shape": "box",
+   "size": [
+    2.6,
+    1.2,
+    7
+   ],
+   "pos": [
+    0,
+    0.75,
+    0
+   ],
+   "color": "concrete",
+   "vary": 0.05,
+   "rot": [
+    0,
+    0,
+    0.12
+   ]
+  },
+  {
+   "id": "prow",
+   "shape": "box",
+   "size": [
+    1.7,
+    1.0,
+    2.4
+   ],
+   "pos": [
+    0,
+    0.95,
+    3.7
+   ],
+   "color": "terracotta",
+   "rot": [
+    0,
+    0,
+    0.12
+   ]
+  },
+  {
+   "id": "cabin",
+   "shape": "box",
+   "size": [
+    1.8,
+    1.0,
+    2.0
+   ],
+   "pos": [
+    0,
+    1.85,
+    -0.8
+   ],
+   "color": "rustDark",
+   "rot": [
+    0,
+    0,
+    0.12
+   ]
+  },
+  {
+   "id": "glass",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.4,
+    0.1
+   ],
+   "pos": [
+    0.02,
+    2.0,
+    0.25
+   ],
+   "color": "glass",
+   "rot": [
+    0,
+    0,
+    0.12
+   ]
+  },
+  {
+   "id": "rib1",
+   "shape": "box",
+   "size": [
+    2.7,
+    0.1,
+    0.15
+   ],
+   "pos": [
+    0,
+    1.45,
+    1.2
+   ],
+   "color": "iron",
+   "rot": [
+    0,
+    0,
+    0.12
+   ],
+   "repeat": {
+    "count": 3,
+    "offset": [
+     0,
+     0,
+     0.9
+    ]
+   }
+  },
+  {
+   "id": "drift",
+   "shape": "box",
+   "size": [
+    4,
+    0.6,
+    3
+   ],
+   "pos": [
+    0,
+    0.25,
+    0.5
+   ],
+   "color": "sand",
+   "rot": [
+    0,
+    0.2,
+    0
+   ]
+  }
+ ],
+ "colliders": [
+  {
+   "pos": [
+    0,
+    -2
+   ],
+   "radius": 1.5
+  },
+  {
+   "pos": [
+    0,
+    0.2
+   ],
+   "radius": 1.5
+  },
+  {
+   "pos": [
+    0,
+    2.4
+   ],
+   "radius": 1.3
+  }
+ ]
+}

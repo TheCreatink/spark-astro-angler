@@ -1,0 +1,51 @@
+{
+ "name": "Bollard",
+ "tags": [
+  "astro-angler",
+  "city"
+ ],
+ "budget": 100,
+ "parts": [
+  {
+   "id": "b",
+   "shape": "cylinder",
+   "size": [
+    0.22,
+    0.22,
+    0.9,
+    8
+   ],
+   "pos": [
+    0,
+    0.45,
+    0
+   ],
+   "color": "ochre"
+  },
+  {
+   "id": "cap",
+   "shape": "cylinder",
+   "size": [
+    0.24,
+    0.24,
+    0.1,
+    8
+   ],
+   "pos": [
+    0,
+    0.92,
+    0
+   ],
+   "color": "ochreDark"
+  }
+ ],
+ "colliders": [
+  {
+   "pos": [
+    0,
+    0
+   ],
+   "radius": 0.3
+  }
+ ]
+}

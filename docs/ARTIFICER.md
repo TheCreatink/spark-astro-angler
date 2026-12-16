@@ -44,9 +44,13 @@ Expressions: an element id, `{ "all": [...] }`, `{ "any": [...] }` or `{ "not": 
   } }
 ```
 
-`layout` is 2 to 8 rows of 2 to 8 characters: `S` source (powers all four sides), `E` lamp (takes power from any side, passes none on), `.` empty, `+` a fixed crossing, and the tiles the player turns: `-` straight, `L` corner, `T` tee. `start` is the turn of each tile when the player finds it, `solution` is one answer; each is a grid of digits 0 to 3, a digit being quarter turns clockwise from the shape as written (`-` sideways, `L` open north and east, `T` open north, east and west). The digit for a tile that cannot turn is ignored.
+`layout` is 2 to 8 rows of 2 to 8 characters: `S` source (powers all four sides), `E` lamp (takes power from any side, passes none on), `.` empty, `+` a fixed crossing, `#` a burned chip (fixed, carries nothing: a blocker to route around), and the tiles the player turns: `-` straight, `L` corner, `T` tee. `start` is the turn of each tile when the player finds it, `solution` is one answer; each is a grid of digits 0 to 3, a digit being quarter turns clockwise from the shape as written (`-` sideways, `L` open north and east, `T` open north, east and west). The digit for a tile that cannot turn is ignored.
 
 Power runs from every `S` through openings that meet: a tile passes power to a neighbour only if the neighbour opens back towards it. The board is solved when every `E` has power. Any arrangement that does so counts, not only `solution`.
+
+**Two cells.** Use `a` and `b` instead of `S` for two separate sources (two cells, two colours). A source is a dead end for the other one's power. With both on the board a lamp only counts once **both** reach it (they must meet and feed the same bus). The screen colours wire cyan from `a`, amber from `b` and emerald where they are joined or once the board is solved, and shows a badge per source (`CELL A: LINKED` or `OPEN`) and a move counter. Name them with `labels`: `"labels": { "a": "CELL A (240V DC)", "b": "CELL B (240V DC)", "sink": "CORE BUS" }`. Mixing `S` with `a` and `b` is allowed but `S` then counts as a third source that must also reach every lamp, so the checker warns.
+
+**Waiting for other parts.** A circuit may have `when` (the same expressions as doors) and `failText`: pressing E says `failText` until it holds. Use two `lock` elements that take a cell each, then `"when": { "all": ["slot-a", "slot-b"] }`, for a console that needs both cells fitted before its board opens. Once solved it always opens.
 
 At the screen: arrow keys or WASD move the cursor, Enter, Space or E turn the tile clockwise (Shift+Enter or Q the other way), **H** marks the next tile that is wrong along the solution's path and says how to turn it, **R** puts the board back as found, Esc closes. The mouse works as well: click turns right, right-click turns left. A solved board locks and its element stays on; opening it again only shows it.
 

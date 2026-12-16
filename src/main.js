@@ -301,6 +301,7 @@ async function boot() {
     const wdt = dt * game.timeScale();     // slow time and the open wheel slow the world
     time += wdt;
     if (started && !storyStarted) beginStory(); // autostart
+    if (cutscenes.active && scrollOpen) closeScroll(); // a scene takes the whole screen: a board or note left open would swallow Space (and the skip)
     const scene = cutscenes.active;               // a scene freezes the player and takes the camera
     if (scene && input.wasPressed('Space')) cutscenes.skip();
     cutscenes.update(dt);

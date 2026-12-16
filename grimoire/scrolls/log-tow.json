@@ -1,0 +1,12 @@
+{
+ "id": "log-tow",
+ "type": "note",
+ "style": "paper",
+ "at": "log-tow",
+ "prompt": "Read the tow truck's job card",
+ "title": "Tow truck // Job card",
+ "text": [
+  "Job: collect SEDAN 41 from Avenue (north end). Customer note: it will not start, I think it is the cell.",
+  "Status: cancelled. Reason: customer left on a rocket."
+ ]
+}

@@ -54,6 +54,14 @@ export function choosePickups(level, seed) {
 /** The yaw that faces point [fx, fz] from [x, z] (the convention Player uses). */
 export const yawToward = (x, z, fx, fz) => Math.atan2(-(fx - x), -(fz - z));
 
+/** The anchor and point-of-interest ids a level defines, for checkers that cannot see the world. `spawn` is always an anchor; a prop with an `id` is one too. */
+export function levelIds(L) {
+  return {
+    anchors: ['spawn', ...Object.keys(L.anchors ?? {}), ...(L.props ?? []).filter((p) => p.id).map((p) => p.id)],
+    pois: (L.pois ?? []).map((p) => p.id),
+  };
+}
+
 /**
  * Checks a level. `ctx`: { models, items, scrolls } as arrays of ids (each optional). Returns { errors, warnings }.
  */

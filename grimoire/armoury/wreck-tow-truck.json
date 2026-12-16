@@ -1,0 +1,171 @@
+{
+ "name": "Coastal tow truck wreck",
+ "tags": [
+  "astro-angler",
+  "wreck"
+ ],
+ "budget": 400,
+ "parts": [
+  {
+   "id": "cab",
+   "shape": "box",
+   "size": [
+    2.3,
+    1.6,
+    2.2
+   ],
+   "pos": [
+    0,
+    1.6,
+    2.8
+   ],
+   "color": "terracotta",
+   "vary": 0.05
+  },
+  {
+   "id": "glass",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.7,
+    0.1
+   ],
+   "pos": [
+    0,
+    2.0,
+    3.92
+   ],
+   "color": "glass"
+  },
+  {
+   "id": "chassis",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.35,
+    6
+   ],
+   "pos": [
+    0,
+    0.8,
+    -0.5
+   ],
+   "color": "iron"
+  },
+  {
+   "id": "boom",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.4,
+    5.2
+   ],
+   "pos": [
+    0.2,
+    1.9,
+    -1.0
+   ],
+   "color": "ochreDark",
+   "rot": [
+    0.3,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "hook",
+   "shape": "box",
+   "size": [
+    0.12,
+    1.2,
+    0.12
+   ],
+   "pos": [
+    0.2,
+    1.55,
+    -3.4
+   ],
+   "color": "iron"
+  },
+  {
+   "id": "w1",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    0.5,
+    0.35,
+    8
+   ],
+   "pos": [
+    1.0,
+    0.5,
+    2.8
+   ],
+   "color": "tyre",
+   "rot": [
+    0,
+    0,
+    1.5708
+   ]
+  },
+  {
+   "id": "w2",
+   "shape": "cylinder",
+   "size": [
+    0.5,
+    0.5,
+    0.35,
+    8
+   ],
+   "pos": [
+    -1.0,
+    0.5,
+    -1.6
+   ],
+   "color": "tyre",
+   "rot": [
+    0,
+    0,
+    1.5708
+   ]
+  },
+  {
+   "id": "drift",
+   "shape": "box",
+   "size": [
+    3,
+    0.7,
+    2.4
+   ],
+   "pos": [
+    -1.4,
+    0.35,
+    1
+   ],
+   "color": "sand"
+  }
+ ],
+ "colliders": [
+  {
+   "pos": [
+    0,
+    2.8
+   ],
+   "radius": 1.4
+  },
+  {
+   "pos": [
+    0,
+    0.2
+   ],
+   "radius": 1.2
+  },
+  {
+   "pos": [
+    0,
+    -2.4
+   ],
+   "radius": 1.2
+  }
+ ]
+}

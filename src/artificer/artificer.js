@@ -67,7 +67,10 @@ export class Contraption {
       e.out = !e.out; this.st.setFlag(this.flag(id), e.out); this.#note(e, e.out);
       return { ok: true, msg: (e.out ? d.onText : d.offText) ?? '' };
     }
-    if (e.type === 'circuit') return { ok: true, msg: '', open: 'circuit', id };   // the game shows the board; turning tiles needs no press
+    if (e.type === 'circuit') {
+      if (d.when !== undefined && !e.out && !evalExpr(d.when, (x) => this.el[x]?.out)) return { ok: false, msg: d.failText ?? 'It has no power.' }; // not wired up yet
+      return { ok: true, msg: '', open: 'circuit', id };
+    }   // the game shows the board; turning tiles needs no press
     if (e.type === 'lock') {
       if (e.out) return { ok: false, msg: d.doneText ?? 'It is already done.' };
       if (!check(d.needs, this.st)) return { ok: false, msg: d.failText ?? 'Something is missing.' };
@@ -168,6 +171,7 @@ export function checkContraptions(defs, ctx = {}) {
       if (e.type === 'switch' && e.mode === 'pulse' && e.time !== undefined && !(num(e.time) && e.time > 0 && e.time <= 120)) errors.push(`${ew}: time must be above 0 and at most 120 seconds`);
       if (e.type === 'lock') { if (!e.needs) errors.push(`${ew}: a lock needs "needs" (a condition list)`); else checkConds(e.needs, ew, ctx, errors); if (e.take && ctx.items && !ctx.items[e.take]) errors.push(`${ew}: no item called "${e.take}"`); }
       if (e.type === 'circuit') checkCircuit(e, ew, errors, warnings);
+      if (e.when !== undefined && e.type !== 'circuit' && INPUTS.includes(e.type)) errors.push(`${ew}: only a circuit can have "when" (outputs use it too, inputs do not)`);
       if (e.type === 'zone' && !(num(e.radius) && e.radius > 0 && e.radius <= 20)) errors.push(`${ew}: a zone needs a radius of 0 to 20 metres`);
       if (OUTPUTS.includes(e.type) && e.when === undefined) errors.push(`${ew}: needs "when" (an expression)`);
       if (e.type === 'door') { if (!(Array.isArray(e.move) && e.move.length === 3 && e.move.every(num))) errors.push(`${ew}: a door needs "move" [x, y, z] (how far it travels when open)`); }
@@ -181,7 +185,8 @@ export function checkContraptions(defs, ctx = {}) {
     const stack = new Set(), done = new Set();
     const visit = (id) => { if (done.has(id)) return; if (stack.has(id)) { errors.push(`${w}: "${id}" depends on itself`); return; } stack.add(id); const e = byId[id]; if (e && OUTPUTS.includes(e.type) && e.when !== undefined) for (const r of exprRefs(e.when)) if (byId[r]) visit(r); stack.delete(id); done.add(id); };
     Object.keys(byId).forEach(visit);
-    const used = new Set(def.elements.flatMap((e) => (OUTPUTS.includes(e.type) && e.when !== undefined ? exprRefs(e.when) : [])));
+    for (const e of def.elements) if (e.type === 'circuit' && e.when !== undefined) { refCheck(e.when, `${w} element "${e.id}" when`); if (exprRefs(e.when).includes(e.id)) errors.push(`${w}: "${e.id}" depends on itself`); }
+    const used = new Set(def.elements.flatMap((e) => ((OUTPUTS.includes(e.type) || e.type === 'circuit') && e.when !== undefined ? exprRefs(e.when) : [])));
     const rules = def.rules ?? [], rids = new Set();
     rules.forEach((r, i) => {
       const rw = `${w} rule ${r.id ?? i + 1}`;

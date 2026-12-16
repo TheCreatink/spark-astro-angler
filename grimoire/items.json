@@ -1,12 +1,101 @@
 {
-  "_about": "Items are data. type: resource | tool | consumable | key | gear. stack = max per slot. weight = per unit (weight style). 'ability' = what using it does (an id from abilities.json). 'equip' = gear slot. 'grants' = abilities unlocked while it is owned (key/gear) or equipped (gear). 'color' is a palette key or hex. 'model' = armoury model placed by a place-object ability.",
-  "scrap":      { "name": "Scrap metal", "glyph": "S", "color": "rock",    "type": "resource",   "stack": 20, "weight": 0.5, "desc": "Bent panels and old fittings. Good for building." },
-  "crystal":    { "name": "Sun crystal", "glyph": "C", "color": "sun",     "type": "resource",   "stack": 10, "weight": 0.3, "desc": "Holds a little daylight." },
-  "herb":       { "name": "Ember herb",  "glyph": "H", "color": "leafAlt", "type": "resource",   "stack": 20, "weight": 0.1, "desc": "Bitter, warm, and good for tonics." },
-  "plank":      { "name": "Plank",       "glyph": "P", "color": "trunk",   "type": "resource",   "stack": 20, "weight": 1.0, "desc": "Planed timber from the hamlet." },
-  "lantern":    { "name": "Lantern",     "glyph": "L", "color": "ember",   "type": "tool",       "stack": 4,  "weight": 1.5, "ability": "place-lantern", "model": "lantern", "desc": "Set it down and it keeps burning." },
-  "tonic":      { "name": "Ember tonic", "glyph": "T", "color": "ember",   "type": "consumable", "stack": 5,  "weight": 0.4, "ability": "drink-tonic", "desc": "Restores stamina in a rush." },
-  "scanner":    { "name": "Sun scanner", "glyph": "?", "color": "water",   "type": "tool",       "stack": 1,  "weight": 0.5, "ability": "scan", "desc": "Pings the area and shows what can be picked up." },
-  "tower-key":  { "name": "Tower key",   "glyph": "K", "color": "sun",     "type": "key",        "stack": 1,  "weight": 0.1, "desc": "Heavy and cold. It fits the watchtower door." },
-  "spring-boots": { "name": "Spring boots", "glyph": "B", "color": "leaf", "type": "gear",       "stack": 1,  "weight": 1.0, "equip": "feet", "grants": ["launch"], "desc": "Coiled soles that launch you skyward." }
+ "_about": "Items are data. type: resource | tool | consumable | key | gear. stack = max per slot. weight = per unit (weight style). 'ability' = what using it does (an id from abilities.json). 'equip' = gear slot. 'grants' = abilities unlocked while it is owned (key/gear) or equipped (gear). 'color' is a palette key or hex. 'model' = armoury model placed by a place-object ability.",
+ "scrap": {
+  "name": "Scrap metal",
+  "glyph": "S",
+  "color": "rock",
+  "type": "resource",
+  "stack": 20,
+  "weight": 0.5,
+  "desc": "Bent panels and old fittings. Good for building."
+ },
+ "crystal": {
+  "name": "Sun crystal",
+  "glyph": "C",
+  "color": "sun",
+  "type": "resource",
+  "stack": 10,
+  "weight": 0.3,
+  "desc": "Holds a little daylight."
+ },
+ "herb": {
+  "name": "Ember herb",
+  "glyph": "H",
+  "color": "leafAlt",
+  "type": "resource",
+  "stack": 20,
+  "weight": 0.1,
+  "desc": "Bitter, warm, and good for tonics."
+ },
+ "plank": {
+  "name": "Plank",
+  "glyph": "P",
+  "color": "trunk",
+  "type": "resource",
+  "stack": 20,
+  "weight": 1,
+  "desc": "Planed timber from the hamlet."
+ },
+ "lantern": {
+  "name": "Lantern",
+  "glyph": "L",
+  "color": "ember",
+  "type": "tool",
+  "stack": 4,
+  "weight": 1.5,
+  "ability": "place-lantern",
+  "model": "lantern",
+  "desc": "Set it down and it keeps burning."
+ },
+ "tonic": {
+  "name": "Ember tonic",
+  "glyph": "T",
+  "color": "ember",
+  "type": "consumable",
+  "stack": 5,
+  "weight": 0.4,
+  "ability": "drink-tonic",
+  "desc": "Restores stamina in a rush."
+ },
+ "scanner": {
+  "name": "Sun scanner",
+  "glyph": "?",
+  "color": "water",
+  "type": "tool",
+  "stack": 1,
+  "weight": 0.5,
+  "ability": "scan",
+  "desc": "Pings the area and shows what can be picked up."
+ },
+ "tower-key": {
+  "name": "Tower key",
+  "glyph": "K",
+  "color": "sun",
+  "type": "key",
+  "stack": 1,
+  "weight": 0.1,
+  "desc": "Heavy and cold. It fits the watchtower door."
+ },
+ "spring-boots": {
+  "name": "Spring boots",
+  "glyph": "B",
+  "color": "leaf",
+  "type": "gear",
+  "stack": 1,
+  "weight": 1,
+  "equip": "feet",
+  "grants": [
+   "launch"
+  ],
+  "desc": "Coiled soles that launch you skyward."
+ },
+ "power-cell": {
+  "name": "Power cell",
+  "glyph": "P",
+  "color": "emerald",
+  "type": "key",
+  "stack": 2,
+  "weight": 2,
+  "desc": "A fat emerald core in a brass ring. Still warm, 240V DC."
+ }
 }

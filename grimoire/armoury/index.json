@@ -44,6 +44,23 @@
   "lock-pedestal",
   "stone-gate",
   "brazier",
-  "circuit-console"
+  "circuit-console",
+  "depot-04",
+  "command-centre",
+  "mainframe",
+  "tower-a",
+  "tower-b",
+  "block-low",
+  "lamp-post",
+  "sedan",
+  "rail",
+  "bollard",
+  "tide-gauge",
+  "gantry",
+  "wreck-van",
+  "wreck-skiff",
+  "wreck-generator",
+  "wreck-tow-truck",
+  "blue-moon"
  ]
 }

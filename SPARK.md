@@ -18,6 +18,18 @@ You are a stubborn, sarcastic fishing droid waking up in a sand-filled depot aft
 6. **Fix the mainframe**: the wire-track circuit puzzle (5×5 board, two cells, one core bus).
 7. **Mainframe boots.** LOG-001 decrypts, the jetpack schematics download, directive v1.4: `FIND COMMAND → POWER DATA → BUILD JETPACK → REACH MOON`. The slice ends here.
 
+### Status: playable draft (director has not played it)
+
+Everything above runs end to end, headless, with real key presses: cold boot, walk, sea scene, Command Centre, radar, cells, sockets, board, boot scene, LOG-001. Where things are:
+
+- Level: `grimoire/levels/city.json` (300 m world; terrace at 2.4 m, seawall cliff at z = -64 into a dry basin, Depot 04 at (-24, 84), Command Centre at (79.5, -4), four wreck sites, tide gauge at the Overlook).
+- Story data: `directives.json` (v1.0 `fish`, v1.1 `rewritten`, v1.2 `power`, `slot`, v1.4 `launch`), `cutscenes.json` (`intro_boot`, `sea_discovery`, `mainframe_boot`), `radar.json` (offline until the mainframe has been inspected), `scrolls/` (10 notes, the writing is a first draft).
+- Puzzle: `contraptions.json` (`mainframe`: two cell sockets, then the 7 x 5 board with two cells and a core bus; `story-*` zones set the flags that move the story).
+- Models: 15 new Bench-level blockouts (depot, command centre, mainframe, towers, low block, lamp, sedan, rail, bollard, tide gauge, gantry, four wrecks, blue moon). Flat colours, no textures yet. The Blacksmith pass (windows with glass, door detail, plaster and concrete textures) is not done.
+- Choices made: directive card only, no spoken subtitles (the scenes use short captions); wreck sites picked by world seed (2 of 4); the mainframe stands 2.5 m deeper in the hall than the GDD's (74, -4) because the console and sockets need a clear doorway; the board is 7 wide (two source columns, five matrix columns, one bus column) rather than a strict 5 x 5 matrix; extra directive stage v1.3 (`slot`) between fitting the cells and solving the board.
+
+**Not tested:** how it feels at a real frame rate, the sun-and-sky look on a real GPU (everything was seen through a software renderer), real mouse clicks and pointer lock, any sound (the spark has no sounds of its own yet: only the kit's), timing of the scenes at full speed.
+
 **Not in this slice:** fishing, the moon, crafting, cassettes, the mini-biome, the space RV, the jetpack build and launch. They stay in the GDD for later sparks or for stoking this one.
 
 ## What the kit has and what it lacks
@@ -40,12 +52,12 @@ The four gaps (level data, directive, cutscenes, objective radar) and the circui
 
 ## Order of work
 
-1. Kit: **level data** (a hand-laid layout replaces the procedural island when a spark supplies one).
-2. Kit: **directive** and **cutscene** systems.
-3. Kit: **objective radar** and the **circuit board** element.
-4. Spark: palette and sky; blockout of the city with the Bench; the depot and command centre in Blacksmith.
-5. Spark: writing, directive chain, logs, sounds; wire the sequence together.
-6. Play it through, cut what does not earn its place.
+1. Kit: **level data** (done).
+2. Kit: **directive** and **cutscene** systems (done).
+3. Kit: **objective radar** and the **circuit board** element (done).
+4. Spark: palette and sky; blockout of the city with the Bench (done); the depot and command centre in Blacksmith (not yet).
+5. Spark: writing, directive chain, logs, wiring (done, draft); the spark's own sounds (not yet).
+6. Play it through, cut what does not earn its place (the director's turn).
 
 ## Success and burn-out
 
@@ -54,5 +66,5 @@ The four gaps (level data, directive, cutscenes, objective radar) and the circui
 
 ## Open questions
 
-- Handedness of tone: how much of the droid's voice is subtitled monologue versus the directive card alone?
+- Handedness of tone: the slice uses the directive card plus a few scene captions. Is that enough voice for the droid, or does it want spoken lines?
 - Randomised wreck sites (2 of 4 each run) add replay but make the story beat less authored. Keep for the slice, or fix the sites?

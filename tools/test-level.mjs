@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { makeNoise2D } from '../src/core/noise.js';
-import { sdf, levelHeight, levelPaint, choosePickups, yawToward, checkLevel } from '../src/world/level.js';
+import { sdf, levelHeight, levelPaint, choosePickups, yawToward, checkLevel, levelIds } from '../src/world/level.js';
 
 const j = (f) => JSON.parse(readFileSync(new URL(`../grimoire/${f}`, import.meta.url)));
 const items = Object.keys(j('items.json')).filter((k) => !k.startsWith('_')), models = j('armoury/index.json').models;
@@ -45,6 +45,11 @@ t('choosing pickups: the right count per group, stable for a seed, different see
 });
 t('facing a point gives the yaw the player uses', () => {
   assert.ok(Math.abs(yawToward(0, 0, 5, 3) - Math.atan2(-5, -3)) < 1e-12);
+});
+t('levelIds lists anchors (spawn, named anchors, props with an id) and points of interest', () => {
+  const r = levelIds({ anchors: { city: { x: 0, z: 0 } }, props: [{ model: 'crate', at: [0, 0] }, { id: 'depot', model: 'crate', at: [1, 1] }], pois: [{ id: 'overlook' }] });
+  assert.deepEqual(r.anchors, ['spawn', 'city', 'depot']); assert.deepEqual(r.pois, ['overlook']);
+  assert.deepEqual(levelIds({}), { anchors: ['spawn'], pois: [] });
 });
 t('the checker catches mistakes', () => {
   const bad = { world: { size: 100 }, terrain: { features: [{ shape: 'blob' }, { shape: 'rect', x: 0, z: 0, w: 5, d: 5 }], paint: [{ shape: 'circle', x: 0, z: 0, r: 1, kind: 'lava' }] },

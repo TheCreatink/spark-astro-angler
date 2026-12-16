@@ -1,0 +1,1190 @@
+{
+ "world": {
+  "size": 300,
+  "resolution": 150,
+  "waterLevel": -40,
+  "fogDensity": 0.0016,
+  "timeOfDay": 0.9
+ },
+ "terrain": {
+  "base": 2.4,
+  "relief": 0.12,
+  "kind": "sand",
+  "features": [
+   {
+    "shape": "rect",
+    "x": -24,
+    "z": 84,
+    "w": 18,
+    "d": 20,
+    "h": 2.4,
+    "fall": 2
+   },
+   {
+    "shape": "rect",
+    "x": 79.5,
+    "z": -4,
+    "w": 30,
+    "d": 28,
+    "h": 2.4,
+    "fall": 2
+   },
+   {
+    "shape": "rect",
+    "x": 0,
+    "z": -110,
+    "w": 320,
+    "d": 92,
+    "h": -5.2,
+    "fall": 0
+   }
+  ],
+  "paint": [
+   {
+    "shape": "rect",
+    "x": 0,
+    "z": -110,
+    "w": 320,
+    "d": 92,
+    "kind": "sand",
+    "color": "sand"
+   },
+   {
+    "shape": "rect",
+    "x": 8,
+    "z": 24,
+    "w": 14,
+    "d": 172,
+    "kind": "rock",
+    "color": "concrete"
+   },
+   {
+    "shape": "rect",
+    "x": 0,
+    "z": 20,
+    "w": 300,
+    "d": 14,
+    "kind": "rock",
+    "color": "concrete"
+   },
+   {
+    "shape": "rect",
+    "x": -2,
+    "z": 84,
+    "w": 30,
+    "d": 12,
+    "kind": "rock",
+    "color": "concrete"
+   },
+   {
+    "shape": "rect",
+    "x": 62,
+    "z": -4,
+    "w": 34,
+    "d": 24,
+    "kind": "rock",
+    "color": "concrete"
+   },
+   {
+    "shape": "rect",
+    "x": 0,
+    "z": -58,
+    "w": 300,
+    "d": 10,
+    "kind": "rock",
+    "color": "concrete"
+   }
+  ]
+ },
+ "spawn": {
+  "x": -28.5,
+  "z": 84,
+  "yaw": -1.5707963267948966
+ },
+ "anchors": {
+  "depot-door": {
+   "x": -12,
+   "z": 84,
+   "rot": 0
+  },
+  "sea-0": {
+   "x": -120,
+   "z": -70,
+   "rot": 0
+  },
+  "sea-1": {
+   "x": -90,
+   "z": -70,
+   "rot": 0
+  },
+  "sea-2": {
+   "x": -60,
+   "z": -70,
+   "rot": 0
+  },
+  "sea-3": {
+   "x": -30,
+   "z": -70,
+   "rot": 0
+  },
+  "sea-4": {
+   "x": 0,
+   "z": -70,
+   "rot": 0
+  },
+  "sea-5": {
+   "x": 30,
+   "z": -70,
+   "rot": 0
+  },
+  "sea-6": {
+   "x": 60,
+   "z": -70,
+   "rot": 0
+  },
+  "sea-7": {
+   "x": 90,
+   "z": -70,
+   "rot": 0
+  },
+  "sea-8": {
+   "x": 120,
+   "z": -70,
+   "rot": 0
+  },
+  "command-front": {
+   "x": 58,
+   "z": -4,
+   "rot": 0
+  },
+  "mainframe": {
+   "x": 76.5,
+   "z": -4,
+   "rot": -1.5707963267948966
+  }
+ },
+ "props": [
+  {
+   "model": "depot-04",
+   "at": [
+    -24,
+    84
+   ],
+   "rot": 1.571,
+   "id": "depot"
+  },
+  {
+   "model": "command-centre",
+   "at": [
+    79.5,
+    -4
+   ],
+   "rot": -1.571,
+   "id": "command"
+  },
+  {
+   "model": "rail",
+   "at": [
+    -132,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -126,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -120,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -114,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -108,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -102,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -96,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -90,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -84,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -78,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -72,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -66,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -60,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -54,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -48,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -42,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -36,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -30,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -24,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -18,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -12,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    -6,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    0,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    6,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    12,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    18,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    24,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    30,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    36,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    42,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    48,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    54,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    60,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    66,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    72,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    78,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    84,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    90,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    96,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    102,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    108,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    114,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    120,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    126,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "rail",
+   "at": [
+    132,
+    -62.6
+   ],
+   "rot": 0
+  },
+  {
+   "model": "bollard",
+   "at": [
+    -5,
+    -61.2
+   ],
+   "rot": 0
+  },
+  {
+   "model": "bollard",
+   "at": [
+    -2,
+    -61.2
+   ],
+   "rot": 0
+  },
+  {
+   "model": "bollard",
+   "at": [
+    2,
+    -61.2
+   ],
+   "rot": 0
+  },
+  {
+   "model": "bollard",
+   "at": [
+    5,
+    -61.2
+   ],
+   "rot": 0
+  },
+  {
+   "model": "tide-gauge",
+   "at": [
+    0,
+    -60.4
+   ],
+   "rot": 0,
+   "id": "overlook-gauge"
+  },
+  {
+   "model": "gantry",
+   "at": [
+    -40,
+    -56
+   ],
+   "rot": 0
+  },
+  {
+   "model": "gantry",
+   "at": [
+    48,
+    -55
+   ],
+   "rot": 0
+  },
+  {
+   "model": "tower-a",
+   "at": [
+    -16,
+    28
+   ],
+   "rot": 1.571
+  },
+  {
+   "model": "tower-b",
+   "at": [
+    34,
+    60
+   ],
+   "rot": -1.571
+  },
+  {
+   "model": "tower-a",
+   "at": [
+    36,
+    -30
+   ],
+   "rot": -1.571
+  },
+  {
+   "model": "tower-b",
+   "at": [
+    -30,
+    -24
+   ],
+   "rot": 1.571
+  },
+  {
+   "model": "tower-a",
+   "at": [
+    -92,
+    30
+   ],
+   "rot": 1.571
+  },
+  {
+   "model": "tower-b",
+   "at": [
+    96,
+    70
+   ],
+   "rot": -1.571
+  },
+  {
+   "model": "tower-a",
+   "at": [
+    -70,
+    -30
+   ],
+   "rot": 0
+  },
+  {
+   "model": "tower-b",
+   "at": [
+    104,
+    -30
+   ],
+   "rot": -1.571
+  },
+  {
+   "model": "tower-a",
+   "at": [
+    -100,
+    90
+   ],
+   "rot": 1.571
+  },
+  {
+   "model": "block-low",
+   "at": [
+    -60,
+    72
+   ],
+   "rot": 0
+  },
+  {
+   "model": "block-low",
+   "at": [
+    60,
+    96
+   ],
+   "rot": 3.142
+  },
+  {
+   "model": "block-low",
+   "at": [
+    100,
+    22
+   ],
+   "rot": -1.571
+  },
+  {
+   "model": "block-low",
+   "at": [
+    -98,
+    -6
+   ],
+   "rot": 1.571
+  },
+  {
+   "model": "block-low",
+   "at": [
+    30,
+    45
+   ],
+   "rot": -1.571
+  },
+  {
+   "model": "block-low",
+   "at": [
+    -70,
+    100
+   ],
+   "rot": 0
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    1.5,
+    -50
+   ],
+   "rot": 0.0
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    15,
+    -38
+   ],
+   "rot": 3.142
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    1.5,
+    -25
+   ],
+   "rot": 0.942
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    15,
+    -13
+   ],
+   "rot": 3.342
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    1.5,
+    0
+   ],
+   "rot": 1.885
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    15,
+    12
+   ],
+   "rot": 3.542
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    1.5,
+    25
+   ],
+   "rot": 0.0
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    15,
+    37
+   ],
+   "rot": 3.742
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    1.5,
+    50
+   ],
+   "rot": 0.942
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    15,
+    62
+   ],
+   "rot": 3.942
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    1.5,
+    75
+   ],
+   "rot": 1.885
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    15,
+    87
+   ],
+   "rot": 4.142
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    1.5,
+    100
+   ],
+   "rot": 0.0
+  },
+  {
+   "model": "lamp-post",
+   "at": [
+    15,
+    112
+   ],
+   "rot": 4.342
+  },
+  {
+   "model": "sedan",
+   "at": [
+    6,
+    40
+   ],
+   "rot": 0.3
+  },
+  {
+   "model": "sedan",
+   "at": [
+    11,
+    10
+   ],
+   "rot": 3.0
+  },
+  {
+   "model": "sedan",
+   "at": [
+    4,
+    -20
+   ],
+   "rot": 1.7
+  },
+  {
+   "model": "sedan",
+   "at": [
+    0,
+    70
+   ],
+   "rot": 0.1
+  },
+  {
+   "model": "sedan",
+   "at": [
+    -3,
+    92
+   ],
+   "rot": 2.0
+  },
+  {
+   "model": "sedan",
+   "at": [
+    55,
+    20
+   ],
+   "rot": 1.4
+  },
+  {
+   "model": "sedan",
+   "at": [
+    -40,
+    20
+   ],
+   "rot": -0.2
+  },
+  {
+   "model": "sedan",
+   "at": [
+    70,
+    -30
+   ],
+   "rot": 2.6
+  },
+  {
+   "model": "crate",
+   "at": [
+    -14,
+    80
+   ],
+   "rot": 0.3
+  },
+  {
+   "model": "barrel",
+   "at": [
+    -14.4,
+    88
+   ],
+   "rot": 0
+  },
+  {
+   "model": "crate",
+   "at": [
+    -13.2,
+    81.1
+   ],
+   "rot": 1.1
+  },
+  {
+   "model": "rubble",
+   "at": [
+    -12,
+    90
+   ],
+   "rot": 0.5
+  },
+  {
+   "model": "rubble",
+   "at": [
+    24,
+    74
+   ],
+   "rot": 1.1
+  },
+  {
+   "model": "rubble",
+   "at": [
+    -50,
+    10
+   ],
+   "rot": 0.2
+  },
+  {
+   "model": "rubble",
+   "at": [
+    64,
+    44
+   ],
+   "rot": 2.0
+  },
+  {
+   "model": "barrel",
+   "at": [
+    66,
+    -14
+   ],
+   "rot": 0
+  },
+  {
+   "model": "wreck-van",
+   "at": [
+    -66,
+    -10
+   ],
+   "rot": 1.0
+  },
+  {
+   "model": "wreck-skiff",
+   "at": [
+    -58,
+    -51
+   ],
+   "rot": 0.3
+  },
+  {
+   "model": "wreck-generator",
+   "at": [
+    -54,
+    42
+   ],
+   "rot": 2.2
+  },
+  {
+   "model": "wreck-tow-truck",
+   "at": [
+    48,
+    -46
+   ],
+   "rot": -0.7
+  },
+  {
+   "model": "boulder-a",
+   "at": [
+    -90,
+    -100
+   ],
+   "rot": -9.0
+  },
+  {
+   "model": "boulder-b",
+   "at": [
+    -30,
+    -120
+   ],
+   "rot": -3.0
+  },
+  {
+   "model": "boulder-a",
+   "at": [
+    70,
+    -110
+   ],
+   "rot": 7.0
+  },
+  {
+   "model": "boulder-b",
+   "at": [
+    110,
+    -90
+   ],
+   "rot": 11.0
+  },
+  {
+   "model": "boulder-a",
+   "at": [
+    10,
+    -90
+   ],
+   "rot": 1.0
+  },
+  {
+   "model": "boulder-b",
+   "at": [
+    -120,
+    -70
+   ],
+   "rot": -12.0
+  },
+  {
+   "model": "blue-moon",
+   "at": [
+    28,
+    -138
+   ],
+   "rot": 0,
+   "id": "moon",
+   "y": 27.5
+  }
+ ],
+ "pois": [
+  {
+   "id": "depot-manifest",
+   "at": [
+    -26.8,
+    78.4
+   ],
+   "radius": 2.2,
+   "prompt": "Read the manifest board",
+   "height": 1.4
+  },
+  {
+   "id": "avenue-note",
+   "at": [
+    9,
+    62
+   ],
+   "radius": 2.5,
+   "prompt": "Read the street notice",
+   "height": 1.2
+  },
+  {
+   "id": "overlook",
+   "at": [
+    0,
+    -59.5
+   ],
+   "radius": 4,
+   "prompt": "Read the tide gauge",
+   "height": 1.2
+  },
+  {
+   "id": "command-desk",
+   "at": [
+    80.4,
+    -10.0
+   ],
+   "radius": 2.6,
+   "prompt": "Read the harbor archive",
+   "height": 1.2
+  },
+  {
+   "id": "mainframe",
+   "at": [
+    75.0,
+    -4
+   ],
+   "radius": 2.2,
+   "prompt": "Inspect the mainframe",
+   "height": 1.4
+  },
+  {
+   "id": "log-van",
+   "at": [
+    -63.6,
+    -9
+   ],
+   "radius": 3,
+   "prompt": "Check the van's dash recorder",
+   "height": 1
+  },
+  {
+   "id": "log-skiff",
+   "at": [
+    -58,
+    -47
+   ],
+   "radius": 3.2,
+   "prompt": "Check the skiff's log",
+   "height": 1
+  },
+  {
+   "id": "log-generator",
+   "at": [
+    -51.5,
+    42
+   ],
+   "radius": 3,
+   "prompt": "Read the rig's service plate",
+   "height": 1
+  },
+  {
+   "id": "log-tow",
+   "at": [
+    46.5,
+    -43
+   ],
+   "radius": 3.2,
+   "prompt": "Read the tow truck's job card",
+   "height": 1
+  }
+ ],
+ "pickups": [
+  {
+   "id": "cell-van",
+   "item": "power-cell",
+   "at": [
+    -63.2,
+    -11.8
+   ],
+   "group": "cells"
+  },
+  {
+   "id": "cell-skiff",
+   "item": "power-cell",
+   "at": [
+    -55.5,
+    -52.5
+   ],
+   "group": "cells"
+  },
+  {
+   "id": "cell-generator",
+   "item": "power-cell",
+   "at": [
+    -56.2,
+    40.4
+   ],
+   "group": "cells"
+  },
+  {
+   "id": "cell-tow",
+   "item": "power-cell",
+   "at": [
+    45.6,
+    -47.4
+   ],
+   "group": "cells"
+  }
+ ],
+ "choose": [
+  {
+   "group": "cells",
+   "count": 2
+  }
+ ],
+ "nature": false
+}
