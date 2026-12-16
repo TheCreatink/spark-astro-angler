@@ -79,6 +79,7 @@ export class ArtificerRuntime {
 
   press(k, it) {
     const r = k.c.press(it.e.id);
+    if (r.open === 'circuit') this.hooks.openCircuit?.({ board: k.c.board(it.e.id), title: it.e.title ?? 'Circuit', done: it.e.doneText ?? 'Power restored.', at: { x: it.x, y: it.y + 1, z: it.z } });
     if (r.msg) this.hooks.toast(r.msg);
     if (!r.ok && it.e.type === 'lock') this.hooks.sound('deny');
     return r;

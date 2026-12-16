@@ -103,6 +103,9 @@ function cmdNew() {
     for (const p of grim.filter((f) => f.startsWith('grimoire/scrolls/') && !f.endsWith('index.json'))) rmSync(path.join(dir, p));
     put(dir, 'grimoire/scrolls/index.json', fmt({ scrolls: [] }));
     put(dir, 'grimoire/contraptions.json', fmt({ _about: 'Puzzles for this spark. See docs/ARTIFICER.md.' }));
+    put(dir, 'grimoire/directives.json', fmt({ _about: 'Directive stages for the corner card. See docs/CHRONICLER.md.', stages: {} }));
+    put(dir, 'grimoire/cutscenes.json', fmt({ _about: 'Cutscenes. See docs/CHRONICLER.md.', scenes: {} }));
+    put(dir, 'grimoire/radar.json', fmt({ _about: 'Objective radar targets. See docs/RADAR.md.', range: 100, targets: [] }));
   }
   put(dir, 'spark.json', fmt({ id, title, tagline: 'A spark built on Emberforge.', code: false }));
   put(dir, 'SPARK.md', SPARK_MD(id, title));

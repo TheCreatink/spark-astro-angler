@@ -17,6 +17,7 @@ export class Game {
     this.scan = null;             // { radius, left }
     this.wheelOpen = false;
     this.flags = {};              // world state: collected pickups, opened doors
+    this.directive = null;        // the stage of the directive card (src/directive); saved
     this.placed = [];             // objects the player has placed
     const n = settings.inventory.wheelSlots;
     this.loadout = Array.from({ length: n }, () => null);
@@ -110,7 +111,7 @@ export class Game {
   }
 
   // ---- save / load ----
-  toJSON() { return { v: 1, inventory: this.inventory.toJSON(), loadout: this.loadout, active: this.active, flags: this.flags, placed: this.placed }; }
+  toJSON() { return { v: 1, inventory: this.inventory.toJSON(), loadout: this.loadout, active: this.active, flags: this.flags, placed: this.placed, directive: this.directive }; }
   fromJSON(d) {
     if (!d || d.v !== 1) return false;
     this.inventory.fromJSON(d.inventory);
@@ -118,6 +119,7 @@ export class Game {
     this.active = Math.min(d.active ?? 0, this.loadout.length - 1);
     this.flags = { ...(d.flags ?? {}) };
     this.placed = Array.isArray(d.placed) ? d.placed : [];
+    this.directive = typeof d.directive === 'string' ? d.directive : null;
     return true;
   }
   save() { try { this.storage?.setItem(this.saveKey, JSON.stringify(this.toJSON())); return true; } catch { return false; } }

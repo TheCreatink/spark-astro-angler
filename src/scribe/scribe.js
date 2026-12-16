@@ -4,9 +4,10 @@
 // ---- conditions ("if") and effects ("do") ----
 // A condition list means ALL of them must hold. State comes from an adapter `st`:
 //   flag(id) setFlag(id, bool) has(item, n) fits(item, n) give(item, n) take(item, n) ability(id) toast(text) sound(name)
+// Optional, for the story: currentDirective() setDirective(id) playCutscene(id) count(item)
 
-const COND_KEYS = ['flag', 'noFlag', 'has', 'lacks', 'ability', 'not', 'any'];
-const EFFECT_KEYS = ['set', 'clear', 'give', 'take', 'toast', 'sound'];
+const COND_KEYS = ['flag', 'noFlag', 'has', 'lacks', 'ability', 'directive', 'not', 'any'];
+const EFFECT_KEYS = ['set', 'clear', 'give', 'take', 'toast', 'sound', 'directive', 'cutscene'];
 
 export function check(cond, st) {
   return [].concat(cond ?? []).every((c) => {
@@ -15,6 +16,7 @@ export function check(cond, st) {
     if ('has' in c) return st.has(c.has, c.n ?? 1);
     if ('lacks' in c) return !st.has(c.lacks, c.n ?? 1);
     if ('ability' in c) return !!st.ability(c.ability);
+    if ('directive' in c) return st.currentDirective?.() === c.directive; // the stage the card is on now
     if ('not' in c) return !check(c.not, st);
     if ('any' in c) return c.any.some((x) => check(x, st));
     throw new Error(`Unknown condition ${JSON.stringify(c)}`);
@@ -39,6 +41,8 @@ export function apply(effects, st) {
     else if ('take' in e) st.take(e.take, e.n ?? 1);
     else if ('toast' in e) st.toast(e.toast);
     else if ('sound' in e) st.sound(e.sound);
+    else if ('directive' in e) st.setDirective?.(e.directive);   // rewrite the directive card
+    else if ('cutscene' in e) st.playCutscene?.(e.cutscene);      // play a scene (queued if one is running)
   }
 }
 
@@ -126,6 +130,7 @@ export function checkConds(c, where, ctx = {}, errors = []) {
     const k = keys[0];
     if ((k === 'has' || k === 'lacks') && ctx.items && !items.has(x[k])) errors.push(`${where}: no item called "${x[k]}"`);
     if (k === 'ability' && ctx.abilities && !abilities.has(x.ability)) errors.push(`${where}: no ability called "${x.ability}"`);
+    if (k === 'directive' && ctx.directives && !ctx.directives.includes(x.directive)) errors.push(`${where}: no directive stage called "${x.directive}"`);
     if (k === 'not') checkConds(x.not, where, ctx, errors);
     if (k === 'any') checkConds(x.any, where, ctx, errors);
   }
@@ -140,6 +145,8 @@ export function checkEffects(e, where, ctx = {}, errors = []) {
     if (keys.length !== 1 || Object.keys(x).some((k) => !EFFECT_KEYS.includes(k) && k !== 'n')) { errors.push(`${where}: an effect needs exactly one of ${EFFECT_KEYS.join(', ')} (got ${JSON.stringify(x)})`); continue; }
     const k = keys[0];
     if ((k === 'give' || k === 'take') && ctx.items && !items.has(x[k])) errors.push(`${where}: no item called "${x[k]}"`);
+    if (k === 'directive' && ctx.directives && !ctx.directives.includes(x.directive)) errors.push(`${where}: no directive stage called "${x.directive}"`);
+    if (k === 'cutscene' && ctx.cutscenes && !ctx.cutscenes.includes(x.cutscene)) errors.push(`${where}: no cutscene called "${x.cutscene}"`);
   }
   return errors;
 }

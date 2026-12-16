@@ -1,6 +1,7 @@
 // The Artificer: switches, plates, locks, doors and the wiring between them. Pure logic with no browser in it,
 // so it is tested in plain Node. Format: docs/ARTIFICER.md. The puzzles live in grimoire/contraptions.json.
 import { check, preflight, apply, checkConds, checkEffects } from '../scribe/scribe.js';
+import { Board, checkCircuit } from './circuit.js';
 
 /** A point [x, z] in an anchor's own frame ({ x, z, rot }) as a world point. Same turn as World.placeModel uses. */
 export function anchorPoint(a, at) {
@@ -8,7 +9,7 @@ export function anchorPoint(a, at) {
   return { x: a.x + at[0] * c + at[1] * s, z: a.z - at[0] * s + at[1] * c };
 }
 
-export const INPUTS = ['plate', 'switch', 'lock', 'zone'];
+export const INPUTS = ['plate', 'switch', 'lock', 'zone', 'circuit'];
 export const OUTPUTS = ['door', 'lamp'];
 export const TYPES = [...INPUTS, ...OUTPUTS];
 
@@ -35,7 +36,7 @@ export class Contraption {
   constructor(id, def, st) {
     this.id = id; this.def = def; this.st = st;
     this.el = {}; this.events = []; this.first = true;
-    for (const e of def.elements) this.el[e.id] = { def: e, type: e.type, out: false, timer: 0 };
+    for (const e of def.elements) this.el[e.id] = { def: e, type: e.type, out: false, timer: 0, board: e.type === 'circuit' && e.board ? new Board(e.board) : null };
     this.order = this.#outputOrder();
     this.rules = (def.rules ?? []).map((r, i) => ({ ...r, key: r.id ?? `rule${i}`, prev: false, retry: 0, told: false }));
     for (const e of Object.values(this.el)) this.#load(e);
@@ -45,6 +46,7 @@ export class Contraption {
     const d = e.def;
     if (e.type === 'switch' && d.mode !== 'pulse') e.out = !!this.st.flag(this.flag(d.id));
     if (e.type === 'lock') e.out = !!this.st.flag(this.flag(d.id));
+    if (e.type === 'circuit' && this.st.flag(this.flag(d.id))) { e.board.solve(); e.out = true; } // a solved board stays solved
     if (e.type === 'plate' && d.latch) e.out = !!this.st.flag(this.flag(d.id));
   }
   #outputOrder() {
@@ -65,6 +67,7 @@ export class Contraption {
       e.out = !e.out; this.st.setFlag(this.flag(id), e.out); this.#note(e, e.out);
       return { ok: true, msg: (e.out ? d.onText : d.offText) ?? '' };
     }
+    if (e.type === 'circuit') return { ok: true, msg: '', open: 'circuit', id };   // the game shows the board; turning tiles needs no press
     if (e.type === 'lock') {
       if (e.out) return { ok: false, msg: d.doneText ?? 'It is already done.' };
       if (!check(d.needs, this.st)) return { ok: false, msg: d.failText ?? 'Something is missing.' };
@@ -76,7 +79,9 @@ export class Contraption {
     }
     return { ok: false, msg: '' };
   }
-  isInteractive(id) { const t = this.el[id]?.type; return t === 'switch' || t === 'lock'; }
+  isInteractive(id) { const t = this.el[id]?.type; return t === 'switch' || t === 'lock' || t === 'circuit'; }
+  /** The Board of a circuit element (for the screen that shows it), or null. */
+  board(id) { return this.el[id]?.board ?? null; }
   #note(e, on) { this.events.push({ id: e.def.id, type: e.type, on }); }
 
   update(dt, sense = {}) {
@@ -90,6 +95,10 @@ export class Contraption {
         const latched = d.latch && this.st.flag(this.flag(d.id));
         e.out = raw || e.timer > 0 || !!latched;
         if (d.latch && e.out && !latched) this.st.setFlag(this.flag(d.id), true);
+      } else if (e.type === 'circuit') {
+        const solved = e.board.solved;
+        if (solved && !e.board.locked) { e.board.lock(); this.st.setFlag(this.flag(d.id), true); } // solved for good: the flag is the save
+        e.out = solved;
       } else if (e.type === 'zone') {
         e.out = !!sense.near?.(d.id);
       } else if (e.type === 'switch' && d.mode === 'pulse') {
@@ -158,6 +167,7 @@ export function checkContraptions(defs, ctx = {}) {
       if (e.type === 'switch' && e.mode !== undefined && !['toggle', 'pulse'].includes(e.mode)) errors.push(`${ew}: mode must be "toggle" or "pulse"`);
       if (e.type === 'switch' && e.mode === 'pulse' && e.time !== undefined && !(num(e.time) && e.time > 0 && e.time <= 120)) errors.push(`${ew}: time must be above 0 and at most 120 seconds`);
       if (e.type === 'lock') { if (!e.needs) errors.push(`${ew}: a lock needs "needs" (a condition list)`); else checkConds(e.needs, ew, ctx, errors); if (e.take && ctx.items && !ctx.items[e.take]) errors.push(`${ew}: no item called "${e.take}"`); }
+      if (e.type === 'circuit') checkCircuit(e, ew, errors, warnings);
       if (e.type === 'zone' && !(num(e.radius) && e.radius > 0 && e.radius <= 20)) errors.push(`${ew}: a zone needs a radius of 0 to 20 metres`);
       if (OUTPUTS.includes(e.type) && e.when === undefined) errors.push(`${ew}: needs "when" (an expression)`);
       if (e.type === 'door') { if (!(Array.isArray(e.move) && e.move.length === 3 && e.move.every(num))) errors.push(`${ew}: a door needs "move" [x, y, z] (how far it travels when open)`); }

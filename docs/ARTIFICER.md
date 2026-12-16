@@ -25,10 +25,34 @@ Every element has `id`, `type`, `at`, and usually `model` (an armoury id). Optio
 | `switch` | input | Press **E**. `mode`: `toggle` (default, saved) or `pulse` (on for `time` seconds). `prompt`, `onText`, `offText`, `text`. |
 | `lock` | input | Press **E**. `needs` is a Scribe condition list. `take` / `takeN` is the price. Opens once, for good (saved). `prompt`, `okText`, `failText`, `doneText`. |
 | `zone` | input | No model. On while you are within `radius` metres. |
+| `circuit` | input | Press **E** to open a board of wire tiles. The player turns tiles until power runs from the source to every lamp; then the element is on, for good (saved). See "The circuit board" below. `title`, `prompt`, `doneText`. |
 | `door` | output | `when` is an expression. `move: [x, y, z]` is how far it travels when open (in metres, world axes: a gate sinks with `[0, -2.7, 0]`). `speed` m/s. While open, its colliders stop blocking. `snap: "anchor"` takes its height from the anchor instead of the terrain (use it for something that fills a gap in another model). |
 | `lamp` | output | `when` is an expression. Its glow and lights come on. |
 
 Expressions: an element id, `{ "all": [...] }`, `{ "any": [...] }` or `{ "not": x }`. A door or lamp may use another door or lamp.
+
+## The circuit board
+
+```json
+{ "id": "board", "type": "circuit", "model": "circuit-console", "at": [0, -3.3],
+  "title": "Standing stones relay", "prompt": "Reroute the power", "doneText": "Both lamps are lit.",
+  "sounds": { "on": "solved" },
+  "board": {
+    "layout":   ["..E..", "..-..", "S-T-L", "....-", "....E"],
+    "start":    ["00000", "00000", "01210", "00000", "00000"],
+    "solution": ["00000", "00100", "00002", "00001", "00000"]
+  } }
+```
+
+`layout` is 2 to 8 rows of 2 to 8 characters: `S` source (powers all four sides), `E` lamp (takes power from any side, passes none on), `.` empty, `+` a fixed crossing, and the tiles the player turns: `-` straight, `L` corner, `T` tee. `start` is the turn of each tile when the player finds it, `solution` is one answer; each is a grid of digits 0 to 3, a digit being quarter turns clockwise from the shape as written (`-` sideways, `L` open north and east, `T` open north, east and west). The digit for a tile that cannot turn is ignored.
+
+Power runs from every `S` through openings that meet: a tile passes power to a neighbour only if the neighbour opens back towards it. The board is solved when every `E` has power. Any arrangement that does so counts, not only `solution`.
+
+At the screen: arrow keys or WASD move the cursor, Enter, Space or E turn the tile clockwise (Shift+Enter or Q the other way), **H** marks the next tile that is wrong along the solution's path and says how to turn it, **R** puts the board back as found, Esc closes. The mouse works as well: click turns right, right-click turns left. A solved board locks and its element stays on; opening it again only shows it.
+
+What is saved: only that the board is solved (`puz:<contraption>:<element>`). Half-turned tiles are not kept, so a board closed unsolved and reloaded starts from `start` again. Wire a `lamp`, a `door` or a rule to the circuit like any other input. The checker rejects a board with no source or lamp, odd shapes, a `solution` that does not power every lamp, and a `start` that is already solved.
+
+Model: `circuit-console` (a screen on a stone stem; its bars glow while the board is solved). The Bard plays `circuit-turn` for each turn and reset.
 
 ## Rules
 
@@ -40,7 +64,7 @@ When the expression turns true, the effects run. They are the Scribe's effects (
 
 ## Models
 
-Armoury models for puzzles: `rune-plate`, `rune-pillar` (switch), `lock-pedestal`, `stone-gate` (fills the rock arch), `brazier`. Anything in a model's emissive parts shows only while the element is on: the glow is hidden when it is off, and lights fade in and out. A new model for a puzzle follows the usual loop; name its glowing parts `emissive: true` and nothing else.
+Armoury models for puzzles: `rune-plate`, `rune-pillar` (switch), `lock-pedestal`, `stone-gate` (fills the rock arch), `brazier`, `circuit-console`. Anything in a model's emissive parts shows only while the element is on: the glow is hidden when it is off, and lights fade in and out. A new model for a puzzle follows the usual loop; name its glowing parts `emissive: true` and nothing else.
 
 ## Saving
 
@@ -52,4 +76,4 @@ State lives in the game flags as `puz:<contraption>:<element>` (switches, locks,
 
 ## Sounds
 
-`plate-down`, `plate-up`, `switch`, `lock-click`, `solved`, `gate-open`, `gate-close` (listed on the Bard's Stage under Puzzles). Levels were measured, not listened to.
+`plate-down`, `plate-up`, `switch`, `lock-click`, `solved`, `gate-open`, `gate-close`, `circuit-turn` (listed on the Bard's Stage under Puzzles). Levels were measured, not listened to.

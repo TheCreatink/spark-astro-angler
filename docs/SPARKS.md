@@ -22,7 +22,7 @@ node tools/spark.mjs new driftwood --title "Driftwood" --blank --git
 ```
 
 - `--dir path` where to create it (default `spark-<id>`).
-- `--blank` starts with no notes and no puzzles. Without it the spark starts with the kit's example island, notes and puzzles to edit or delete.
+- `--blank` starts with no notes, puzzles, directives, cutscenes or radar targets. Without it the spark starts with the kit's example island, notes and puzzles to edit or delete.
 - `--git` makes the first commit. Commit the kit first, or the spark has no earlier kit version to compare against.
 
 Then create an empty repository (`TheCreatink/spark-driftwood`), push, and turn on GitHub Pages (branch `main`, root). The playable link goes in the spark's README Links table.
@@ -30,10 +30,10 @@ Then create an empty repository (`TheCreatink/spark-driftwood`), push, and turn 
 ## The spark's identity: `spark.json`
 
 ```json
-{ "id": "driftwood", "title": "Driftwood", "tagline": "...", "code": false }
+{ "id": "driftwood", "title": "Driftwood", "tagline": "...", "code": false, "level": "city" }
 ```
 
-`id` keys the **save**: sparks on one GitHub Pages site share browser storage, so each spark saves under `emberforge.<id>.save` (the kit's own id, `emberforge`, keeps the original key). Player options (mouse sensitivity, volume) are shared between all sparks on purpose. `title` and `tagline` are the start card and the tab title.
+`id` keys the **save**: sparks on one GitHub Pages site share browser storage, so each spark saves under `emberforge.<id>.save` (the kit's own id, `emberforge`, keeps the original key). `level` (optional) names a hand-laid level in `grimoire/levels/` that replaces the procedural island (`docs/LEVEL.md`). Player options (mouse sensitivity, volume) are shared between all sparks on purpose. `title` and `tagline` are the start card and the tab title.
 
 ## The spark's own code
 

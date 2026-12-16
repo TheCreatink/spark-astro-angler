@@ -1,5 +1,6 @@
 // Builds a whole playable island: terrain, sky, light, props, landmarks, colliders.
 import { anchorPoint } from '../artificer/artificer.js';
+import { choosePickups, yawToward } from './level.js';
 import * as THREE from '../../vendor/three.module.js';
 import { Terrain } from './terrain.js';
 import { mulberry32, smoothstep } from '../core/noise.js';
@@ -23,7 +24,8 @@ void main(){
 }`;
 
 export class World {
-  constructor({ settings, palette, armoury, items = {}, scrolls = [], contraptions = {} }) {
+  constructor({ settings, palette, armoury, items = {}, scrolls = [], contraptions = {}, level = null }) {
+    this.level = level; // a hand-laid level (grimoire/levels/*.json), or null for the procedural island
     this.contraptions = contraptions; // puzzles (grimoire/contraptions.json): their spots are kept clear of trees and rocks
     this.scrolls = scrolls; // notes that may lie around the island (their `found` field)
     this.settings = settings;
@@ -109,11 +111,12 @@ export class World {
 
     const w = this.settings.world;
     this.scene.fog.density = w.fogDensity;
-    this.terrain = new Terrain(w, this.palette, this.armoury.lib);
+    this.terrain = new Terrain(w, this.palette, this.armoury.lib, this.level);
     this.terrainGroup = this.terrain.group;
     this.scene.add(this.terrainGroup);
     this.updateTimeOfDay();
 
+    if (this.level) { this.generateLevel(); return; }
     const rand = mulberry32(w.seed * 31 + 5);
     this.spawn = this.findSpawn();
     this.anchors.spawn = { x: this.spawn.x, z: this.spawn.z, y: this.terrain?.heightAt?.(this.spawn.x, this.spawn.z) ?? 0, rot: 0 };
@@ -136,6 +139,38 @@ export class World {
     this.placeOutcrops();
     this.placeGroundCover();
     this.placePickups();
+    this.placeFoundNotes();
+  }
+
+  /** Builds a hand-laid level (see level.js, docs/LEVEL.md) instead of the procedural island. */
+  generateLevel() {
+    const L = this.level, t = this.terrain, w = this.settings.world;
+    this.sites = []; this.keepOut = [];
+    const sp = L.spawn, y0 = t.heightAt(sp.x, sp.z);
+    this.spawn = new THREE.Vector3(sp.x, y0, sp.z);
+    this.spawnYaw = sp.face ? yawToward(sp.x, sp.z, sp.face[0], sp.face[1]) : (sp.yaw ?? 0);
+    this.anchors.spawn = { x: sp.x, z: sp.z, y: y0, rot: 0 };
+    for (const [id, a] of Object.entries(L.anchors ?? {})) this.anchors[id] = { x: a.x, z: a.z, y: a.y ?? t.heightAt(a.x, a.z), rot: a.rot ?? 0 };
+    t.build();
+    for (const p of L.props ?? []) {
+      if (!this.armoury.has(p.model)) { console.warn(`Level: no model "${p.model}"`); continue; }
+      const [x, z] = p.at, y = p.y ?? t.heightAt(x, z), rot = p.rot ?? 0;
+      this.placeModel(p.model, x, z, rot, y);
+      if (p.id) this.anchors[p.id] = { x, z, y, rot };
+    }
+    for (const p of L.pois ?? []) {
+      const [x, z] = p.at;
+      this.pois.push({ id: p.id, name: p.name ?? p.id, pos: new THREE.Vector3(x, (p.y ?? this.groundAt(x, z)) + (p.height ?? 1), z), radius: p.radius, prompt: p.prompt ?? '' });
+    }
+    this.reserveContraptions();
+    if (L.nature) { this.placeNature(mulberry32(w.seed * 31 + 5)); this.placeGroundCover(); }
+    const skip = choosePickups(L, w.seed);
+    for (const p of L.pickups ?? []) {
+      if (skip.has(p.id)) continue;
+      const [x, z] = p.at;
+      const pk = this.addPickup(`${w.seed}:level:${p.id}`, p.item, p.n ?? 1, x, (p.y ?? this.groundAt(x, z)) + (p.height ?? 0.85), z, !!p.special);
+      pk.id = p.id; pk.group = p.group; // so the radar can ask for "the cells" by name
+    }
     this.placeFoundNotes();
   }
 
