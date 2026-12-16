@@ -165,3 +165,60 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 7px; margin-right: 3p
 #scroll kbd { display: inline-block; min-width: 1.5em; margin-right: 10px; padding: 0 5px; text-align: center; border-radius: 4px; border: 1px solid var(--panel-edge); font: 12px ui-monospace, monospace; color: var(--ember-soft); }
 #scroll .talk .primary { margin-top: 12px; }
 @media (max-width: 560px) { #scroll .jcols { grid-template-columns: 1fr; } #scroll .sheet { padding: 20px 18px 16px; } }
+
+/* The directive card and scenes (the Chronicler) */
+#directive { position: absolute; left: 16px; top: 16px; max-width: min(380px, 80vw); padding: 10px 14px 12px; background: rgba(10, 28, 30, 0.74); border: 1px solid rgba(77, 245, 225, 0.4); border-left-width: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #bff7ee; text-shadow: 0 0 6px rgba(77, 245, 225, 0.35); }
+#directive .dr-label { font-size: 11px; letter-spacing: 0.14em; color: #4df5e1; margin-bottom: 6px; }
+#directive .dr-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+#directive .dr-chain li + li::before { content: '\2192'; margin: 0 7px; color: rgba(77, 245, 225, 0.55); font-weight: 400; }
+#directive .dr-chain li.fresh { color: #ffc857; text-shadow: 0 0 8px rgba(255, 200, 87, 0.6); }
+#directive .dr-tasks { list-style: none; margin: 8px 0 0; padding: 7px 0 0; border-top: 1px dashed rgba(77, 245, 225, 0.3); font-size: 12px; color: #9fd8d0; }
+#directive .dr-tasks li::before { content: '[ ] '; color: rgba(77, 245, 225, 0.7); }
+#directive .dr-tasks li.done { color: #6cf599; text-decoration: line-through; text-decoration-color: rgba(108, 245, 153, 0.5); }
+#directive .dr-tasks li.done::before { content: '[x] '; text-decoration: none; }
+#directive.glitch { animation: dr-glitch 1.4s steps(2, end); }
+@keyframes dr-glitch {
+  0% { transform: translate(0, 0); filter: none; }
+  8% { transform: translate(-5px, 1px); filter: hue-rotate(60deg) contrast(1.6); clip-path: inset(10% 0 55% 0); }
+  16% { transform: translate(6px, -2px); clip-path: inset(50% 0 10% 0); }
+  24% { transform: translate(-3px, 0); clip-path: none; filter: brightness(1.8); }
+  40% { transform: translate(4px, 1px); clip-path: inset(30% 0 30% 0); }
+  56% { transform: translate(0, 0); clip-path: none; filter: none; }
+  70% { transform: translate(-2px, 0); filter: brightness(1.4); }
+  100% { transform: translate(0, 0); filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { #directive.glitch { animation: none; outline: 2px solid #ffc857; } }
+#hud.in-cutscene > *:not(#cs):not(#toast) { visibility: hidden; }
+#cs { position: absolute; inset: 0; pointer-events: none; }
+#cs .cs-crt { position: absolute; inset: 0; background: #05181c; padding: 6vh 6vw; overflow: hidden; }
+#cs .cs-crt::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px); pointer-events: none; }
+#cs .cs-crt pre { margin: 0; font: 600 clamp(12px, 1.9vw, 19px)/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: #4df5e1; text-shadow: 0 0 8px rgba(77, 245, 225, 0.6); white-space: pre-wrap; }
+#cs .cs-fade { position: absolute; inset: 0; opacity: 0; }
+#cs .cs-caption { position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); max-width: min(720px, 90vw); padding: 8px 16px; background: rgba(10, 8, 6, 0.65); font-size: clamp(15px, 2vw, 20px); text-align: center; border-radius: 4px; }
+#cs .cs-skip { position: absolute; right: 18px; bottom: 14px; font: 600 12px ui-monospace, monospace; letter-spacing: 0.1em; color: rgba(255, 244, 230, 0.7); text-shadow: 0 1px 3px #000; }
+
+/* The circuit board screen (src/ui/circuit.js) */
+#circuit { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(4, 12, 14, 0.78); pointer-events: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #bff7ee; }
+#circuit[hidden] { display: none; }
+#circuit .cb { width: min(92vw, 520px, calc(100vh - 170px)); min-width: min(92vw, 300px); padding: 16px 18px 14px; background: #06191c; border: 1px solid rgba(77, 245, 225, 0.45); border-left-width: 4px; box-shadow: 0 0 28px rgba(77, 245, 225, 0.12); }
+#circuit h2 { margin: 0 0 12px; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+#circuit h2 small { font-size: 11px; color: #ff9a6a; letter-spacing: 0.12em; }
+#circuit .cb.solved h2 small { color: #6cf599; }
+#circuit .cb-grid { display: grid; gap: 4px; padding: 6px; background: #020b0c; }
+#circuit .cb-tile { aspect-ratio: 1; padding: 0; border: 1px solid rgba(77, 245, 225, 0.14); background: #0b2326; cursor: default; display: block; min-width: 0; }
+#circuit .cb-tile.turn { cursor: pointer; background: #0e2c30; }
+#circuit .cb-tile.live { background: #0c3236; }
+#circuit .cb-tile svg { width: 100%; height: 100%; display: block; }
+#circuit .cb-tile.cur { outline: 2px solid #bff7ee; outline-offset: -2px; }
+#circuit .cb-tile.hint { outline: 2px solid #ffbe5a; outline-offset: -2px; animation: cb-hint 0.9s ease-in-out infinite alternate; }
+@keyframes cb-hint { from { background: #3a2a0c; } to { background: #0e2c30; } }
+#circuit .cb-note { min-height: 2.6em; margin: 10px 0 8px; font-size: 13px; line-height: 1.35; }
+#circuit footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+#circuit .cb-keys { flex: 1 1 100%; font-size: 10.5px; letter-spacing: 0.04em; color: rgba(191, 247, 238, 0.6); }
+#circuit footer button { font: 600 12px ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; background: transparent; color: #bff7ee; border: 1px solid rgba(77, 245, 225, 0.5); cursor: pointer; }
+#circuit footer button.primary { background: rgba(77, 245, 225, 0.16); }
+#circuit footer button:focus-visible { outline: 2px solid #bff7ee; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #circuit .cb-tile.hint { animation: none; background: #3a2a0c; } }
+/* The objective radar (src/ui/radar.js) */
+#radar { position: absolute; right: 16px; top: 16px; width: 132px; display: flex; flex-direction: column; align-items: center; gap: 4px; filter: drop-shadow(0 0 6px rgba(77, 245, 225, 0.25)); }
+#radar .rd-read { max-width: 190px; text-align: center; font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #bff7ee; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

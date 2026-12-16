@@ -93,9 +93,9 @@ t('pickups collect once; full pack does not burn the flag', () => {
 });
 t('save and load round-trip', () => {
   const a = mk(); a.inventory.add('spring-boots'); a.inventory.equip('spring-boots'); a.inventory.add('scrap', 4);
-  a.assign(7, { kind: 'item', id: 'scrap' }); a.flags.k = true; a.active = 3; a.placed.push({ model: 'lantern', x: 1, z: 2, y: 3, rotY: 0 }); a.save();
+  a.assign(7, { kind: 'item', id: 'scrap' }); a.flags.k = true; a.directive = 'two'; a.active = 3; a.placed.push({ model: 'lantern', x: 1, z: 2, y: 3, rotY: 0 }); a.save();
   const b = mk({}, a.storage.mem); assert.equal(b.load(), true);
-  assert.deepEqual(b.toJSON(), a.toJSON()); assert.equal(b.hasAbility('launch'), true);
+  assert.deepEqual(b.toJSON(), a.toJSON()); assert.equal(b.hasAbility('launch'), true); assert.equal(b.directive, 'two');
   assert.equal(mk().load(), false);
 });
 

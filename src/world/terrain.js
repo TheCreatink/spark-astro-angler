@@ -3,11 +3,13 @@ import { groundKind } from './ground.js';
 import * as THREE from '../../vendor/three.module.js';
 import { makeNoise2D, fbm, mulberry32, smoothstep, clamp } from '../core/noise.js';
 import { assignUV } from '../forge/smith.js';
+import { levelHeight, levelPaint } from './level.js';
 
 export class Terrain {
   /** `lib` (optional, from the armoury) supplies the textured ground-* materials. Without it the ground is plain vertex colour. */
-  constructor(world, palette, lib) {
+  constructor(world, palette, lib, level = null) {
     this.lib = lib;
+    this.level = level?.terrain ? level.terrain : null; // a hand-laid level's ground (see level.js); null = the procedural island
     this.world = world;
     this.palette = palette;
     this.noise = makeNoise2D(world.seed);
@@ -21,6 +23,7 @@ export class Terrain {
 
   /** Terrain height in world units at (x, z). */
   heightAt(x, z) {
+    if (this.level) return levelHeight(this.level, this.noise, x, z);
     const { heightScale } = this.world;
     const n = this.noise;
     const d = Math.hypot(x, z) / this.half;
@@ -48,8 +51,11 @@ export class Terrain {
   faceColor(cx, cz, h, up, rand) {
     const P = this.palette, wl = this.world.waterLevel, hs = this.world.heightScale;
     const c = new THREE.Color();
-    const kind = groundKind(h, up, wl, hs);
-    if (kind === 'sand') c.set(P.sand);
+    const paint = this.level ? levelPaint(this.level, cx, cz) : null;
+    let kind = paint?.kind ?? groundKind(h, up, wl, hs);
+    if (this.level && up < 0.75 && this.level.cliff !== false) kind = 'rock'; // a seawall or cliff face reads as rock whatever is painted on top
+    if (paint?.color && kind === paint.kind) c.set(this.palette[paint.color] ?? paint.color);
+    else if (kind === 'sand') c.set(P.sand);
     else if (kind === 'rock') c.set(P.rock);
     else if (kind === 'snow') c.set(P.snow);
     else {
@@ -117,7 +123,7 @@ export class Terrain {
 
   /** Scatter spawn points that satisfy a filter, using a jittered grid. */
   /** Ground kind at a point, from the same rule the mesh colours use. */
-  kindAt(x, z) { return groundKind(this.heightAt(x, z), this.normalAt(x, z).y, this.world.waterLevel, this.world.heightScale); }
+  kindAt(x, z) { const p = this.level ? levelPaint(this.level, x, z) : null; return p?.kind ?? groundKind(this.heightAt(x, z), this.normalAt(x, z).y, this.world.waterLevel, this.world.heightScale); }
 
   scatter(count, rand, accept, margin = 4) {
     const out = [];

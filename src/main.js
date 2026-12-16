@@ -15,6 +15,12 @@ import { Bard } from './bard/bard.js';
 import { Scribe } from './scribe/scribe.js';
 import { ArtificerRuntime } from './artificer/runtime.js';
 import { ScrollUI } from './ui/scroll.js';
+import { CircuitUI } from './ui/circuit.js';
+import { Directives } from './directive/directive.js';
+import { Cutscenes } from './cutscene/cutscene.js';
+import { DirectiveCard, CutsceneView } from './ui/directive.js';
+import { radar as readRadar } from './radar/radar.js';
+import { RadarScope } from './ui/radar.js';
 import { defaultPrefs, loadPrefs, savePrefs, applyPrefs } from './core/prefs.js';
 
 const params = new URLSearchParams(location.search);
@@ -41,11 +47,16 @@ async function boot() {
   const scrollIndex = await loadJSON('grimoire/scrolls/index.json');
   const scrollList = await Promise.all(scrollIndex.scrolls.map((id) => loadJSON(`grimoire/scrolls/${id}.json`)));
   const contraptions = await loadJSON('grimoire/contraptions.json');
+  const [directiveDefs, cutsceneDefs, radarDefs] = await Promise.all([loadJSON('grimoire/directives.json'), loadJSON('grimoire/cutscenes.json'), loadJSON('grimoire/radar.json')]);
+  // A hand-laid level replaces the procedural island: ?level=<name> or "level" in spark.json, from grimoire/levels/<name>.json.
+  const levelName = params.get('level') ?? spark.level;
+  const level = levelName ? await loadJSON(`grimoire/levels/${levelName}.json`) : null;
   const [settings, palette, items, recipes, abilities, songbook] = await Promise.all(
     ['settings', 'palette', 'items', 'recipes', 'abilities', 'songbook'].map((n) => loadJSON(`./grimoire/${n}.json`)));
   const itemDefs = clean(items), recipeDefs = clean(recipes), abilityDefs = clean(abilities);
   if (params.get('camera')) settings.camera.mode = params.get('camera');
   if (params.get('seed')) settings.world.seed = Number(params.get('seed'));
+  if (level?.world) Object.assign(settings.world, level.world); // a level sets its own size, water, light and fog
   const armoury = await new Armoury(palette).load('./grimoire/armoury/');
 
   const canvas = document.getElementById('game');
@@ -70,7 +81,7 @@ async function boot() {
   for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, wake, { capture: true });
   document.addEventListener('visibilitychange', () => (document.hidden ? bard.suspend() : bard.resume()));
   const hud = new Hud(document.getElementById('hud'), { title: spark.title, tagline: spark.tagline });
-  const world = new World({ settings, palette, armoury, items: itemDefs, scrolls: scrollList, contraptions });
+  const world = new World({ settings, palette, armoury, items: itemDefs, scrolls: scrollList, contraptions, level });
   const player = new Player(settings);
   const rig = new CameraRig(camera, settings);
   const avatar = armoury.build('wanderer');
@@ -151,7 +162,7 @@ async function boot() {
   }
   addEventListener('keydown', (e) => {
     if (paused) { if (e.code === 'Escape' && !e.repeat) setPause(false); return; }
-    if (scrollOpen) return;
+    if (scrollOpen || cutscenes.active) return;
     if (e.code === 'Tab') { e.preventDefault(); if (!invOpen) setPanel(!panelOpen); }
     else if (e.code === 'KeyI' && !e.repeat && !panelOpen) setInventory(!invOpen);
     else if (e.code === 'KeyJ' && !e.repeat && !panelOpen && !invOpen) openJournal();
@@ -161,7 +172,7 @@ async function boot() {
   hud.overlay.addEventListener('click', () => { input.lock(); if (!autostart) hud.showOverlay(false); });
   canvas.addEventListener('click', () => { if (!input.locked && !panelOpen && !invOpen && !paused && !scrollOpen) input.lock(); });
   input.onLockChange = (locked) => {
-    if (locked) { started = true; hud.showOverlay(false); if (paused) setPause(false); return; }
+    if (locked) { started = true; beginStory(); hud.showOverlay(false); if (paused) setPause(false); return; }
     if (panelOpen || invOpen || paused || scrollOpen) return;
     if (started && !autostart) setPause(true); else hud.showOverlay(!autostart);
   };
@@ -192,14 +203,35 @@ async function boot() {
     give: (id, n = 1) => game.inventory.add(id, n), take: (id, n = 1) => game.inventory.remove(id, n),
     ability: (id) => game.hasAbility(id), toast: (t) => hud.toast(t, 2200), sound: (name) => (bard.book.events[name] ? bard.event(name) : bard.play(name)),
     itemName: (id) => itemDefs[id]?.name ?? id,
+    count: (id) => game.inventory.count(id),
+    currentDirective: () => directives.id, setDirective: (id) => rewriteDirective(id), playCutscene: (id) => cutscenes.play(id),
   };
   const scribe = new Scribe(scrollList, scribeState);
+  // The Chronicler: the directive card and scenes. The card is the story's thread; a scene takes the camera and the screen.
+  const hudRoot = document.getElementById('hud');
+  const directives = new Directives(directiveDefs, { get: () => game.directive, set: (v) => { game.directive = v; } }, scribeState);
+  const card = new DirectiveCard(hudRoot), csView = new CutsceneView(hudRoot);
+  let freshSteps = [];
+  function rewriteDirective(id) {
+    const r = directives.set(id);
+    if (!r.changed) return;
+    freshSteps = r.fresh; card.render(directives.view(freshSteps)); card.glitch(); bard.play('directive-glitch');
+  }
+  const scope = new RadarScope(hudRoot); let radarWasOn = null;
+  const cutscenes = new Cutscenes(cutsceneDefs, scribeState);
+  let storyStarted = false, lastShot = null;
+  function beginStory() { // the opening scene waits until the player has taken the mouse, so it is not played behind the start card
+    if (storyStarted) return; storyStarted = true;
+    if (params.get('cutscene')) cutscenes.play(params.get('cutscene'), { force: true });
+    else if (!params.has('nostory')) cutscenes.startup();
+  }
   // The Artificer: plates, switches, locks and gates. Rebuilt whenever the island is.
   let artificer = null;
   const buildArtificer = () => {
     artificer = new ArtificerRuntime({ world, defs: contraptions, st: scribeState, hooks: {
       sound: (name, at) => (bard.book.events[name] ? bard.event(name, at ? { pos: at } : undefined) : bard.play(name, at ? { pos: at } : undefined)),
-      toast: (t) => hud.toast(t, 2600) } });
+      toast: (t) => hud.toast(t, 2600),
+      openCircuit: (spec) => openCircuit(spec) } });
   };
   buildArtificer();
   let scrollOpen = false;
@@ -211,10 +243,12 @@ async function boot() {
     beginScroll();
     if (r.kind === 'note') scrollUi.showNote(r.scroll, { firstRead: r.firstRead }); else scrollUi.showDialogue(r.dialogue);
   }
+  const circuitUi = new CircuitUI(document.getElementById('hud'), { onClose: () => closeScroll(), sound: (name) => bard.play(name) });
+  function openCircuit(spec) { if (scrollOpen || paused || panelOpen || invOpen) return; beginScroll(); circuitUi.show(spec); }
   function openJournal() { if (scrollOpen || paused || panelOpen || invOpen) return; beginScroll(); scrollUi.showJournal(scribe.journal()); }
   function closeScroll() {
     if (!scrollOpen) return;
-    scrollUi.hide(); scrollOpen = false; input.enabled = true; bard.event('uiClose');
+    scrollUi.hide(); circuitUi.hide(); scrollOpen = false; input.enabled = true; bard.event('uiClose');
     if (!autostart) input.lock();
     save();
   }
@@ -266,8 +300,14 @@ async function boot() {
     game.update(dt);                       // cooldowns and effect timers run on real time
     const wdt = dt * game.timeScale();     // slow time and the open wheel slow the world
     time += wdt;
+    if (started && !storyStarted) beginStory(); // autostart
+    const scene = cutscenes.active;               // a scene freezes the player and takes the camera
+    if (scene && input.wasPressed('Space')) cutscenes.skip();
+    cutscenes.update(dt);
+    if (lastShot && !cutscenes.active) { player.yaw = lastShot.yaw; player.pitch = lastShot.pitch; lastShot = null; } // the player keeps the way the scene left them facing
+    const frozen = !!cutscenes.active;
 
-    if (input.enabled) {
+    if (input.enabled && !frozen) {
       const hotbar = settings.inventory.wheelMode === 'hotbar', n = game.loadout.length;
       if (input.wasPressed('KeyV')) { hud.setMode(rig.cycle()); }
       for (let i = 0; i < Math.min(n, 8); i++) if (input.wasPressed('Digit' + (i + 1))) game.active = i;
@@ -283,10 +323,9 @@ async function boot() {
       if (!game.wheelOpen && input.wasPressed('Mouse0')) useActive();
     }
     ui.refresh();
-    player.update(game.wheelOpen ? wdt : dt, input, world, rig.mode);
-    collectNearby();
+    if (!frozen) { player.update(game.wheelOpen ? wdt : dt, input, world, rig.mode); collectNearby(); }
     artificer.update(wdt, player);
-    const poi = nearestPoi(), puz = input.enabled ? artificer.nearest(player.pos) : null;
+    const poi = frozen ? null : nearestPoi(), puz = input.enabled && !frozen ? artificer.nearest(player.pos) : null;
     hud.setPrompt(puz ? puz.prompt : poi && input.enabled ? (scribe.at(poi.id)?.prompt ?? poi.prompt) : '');
     if (puz && input.wasPressed('KeyE')) puz.press();
     else if (poi && input.wasPressed('KeyE')) { const s = scribe.at(poi.id); if (s) openScroll(s.id); else interactions[poi.id]?.(); }
@@ -295,6 +334,20 @@ async function boot() {
     world.update(time);
     world.followSun(player.pos);
     rig.update(dt, player, input, world, avatar);
+    if (cutscenes.active) {
+      const eye = player.eye(), shot = cutscenes.active.sample({ pos: player.pos, yaw: player.yaw, pitch: player.pitch, eye: eye.y - player.pos.y });
+      if (shot) {
+        const sh = cutscenes.active.view().shake;
+        camera.position.set(shot.pos[0] + sh[0], shot.pos[1] + sh[1], shot.pos[2] + sh[2]);
+        camera.rotation.set(shot.pitch, shot.yaw, 0, 'YXZ');
+        lastShot = { yaw: shot.yaw, pitch: shot.pitch }; avatar.visible = false;
+      }
+    }
+    csView.render(cutscenes.active?.view() ?? null);
+    card.render(directives.view(freshSteps));
+    const rd = readRadar(radarDefs, scribeState, { pois: world.pois, pickups: world.pickups, anchors: world.anchors }, { x: player.pos.x, z: player.pos.z, yaw: player.yaw }, (f) => game.flags[f]);
+    if (radarWasOn === false && rd.on) { hud.toast('Proximity radar online', 2200); bard.event('uiOpen'); }
+    radarWasOn = rd.on; scope.render(rd, now / 1000);
     scanLayer.update(game, world, camera, player);
     if (game.active !== lastActive) { lastActive = game.active; bard.event('uiTick'); }
     camera.getWorldDirection(fwd);
@@ -319,7 +372,7 @@ async function boot() {
   requestAnimationFrame(frame);
 
   // Handy for tinkering in the browser console, and used by tests.
-  window.emberforge = { get artificer() { return artificer; }, scribe, openScroll, bard, settings, palette, armoury, world, player, rig, camera, renderer, input, hud, game, ui, useActive };
+  window.emberforge = { get artificer() { return artificer; }, scope, radarDefs, cutscenes, directives, scribe, openScroll, bard, settings, palette, armoury, world, player, rig, camera, renderer, input, hud, game, ui, useActive };
   document.getElementById('loading')?.remove();
 
   // A spark's own code: spark.json says "code": true, and spark/index.js exports a default function. It gets the same

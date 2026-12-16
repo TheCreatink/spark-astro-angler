@@ -24,7 +24,7 @@ export class Player {
   respawn(world) {
     this.pos.copy(world.spawn);
     this.vel.set(0, 0, 0);
-    this.yaw = Math.atan2(-5, -3); // face the shrine, which sits at spawn + (5, 0, 3)
+    this.yaw = world.spawnYaw ?? Math.atan2(-5, -3); // a level says which way to face; the island faces the shrine at spawn + (5, 0, 3)
     this.pitch = -0.05;
     this.stamina = this.s.player.maxStamina;
   }

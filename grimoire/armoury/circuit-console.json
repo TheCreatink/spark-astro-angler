@@ -1,0 +1,183 @@
+{
+ "name": "Circuit console",
+ "tags": [
+  "artificer",
+  "blacksmith"
+ ],
+ "budget": 520,
+ "colliders": [
+  {
+   "pos": [
+    0,
+    0
+   ],
+   "radius": 0.5
+  }
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "shape": "chamfer",
+   "size": [
+    1.0,
+    0.22,
+    0.8,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.11,
+    0
+   ],
+   "jitter": 0.012,
+   "color": "#a09a8b",
+   "mat": "rockface",
+   "vary": 0.08
+  },
+  {
+   "id": "stem",
+   "shape": "chamfer",
+   "size": [
+    0.34,
+    0.62,
+    0.3,
+    0.04
+   ],
+   "pos": [
+    0,
+    0.53,
+    -0.02
+   ],
+   "jitter": 0.01,
+   "color": "#b5ad9c",
+   "mat": "rockface",
+   "vary": 0.1
+  },
+  {
+   "id": "housing",
+   "shape": "chamfer",
+   "size": [
+    0.98,
+    0.62,
+    0.14,
+    0.04
+   ],
+   "pos": [
+    0,
+    1.05,
+    0
+   ],
+   "rot": [
+    -0.5,
+    0,
+    0
+   ],
+   "color": "#6f7a76",
+   "vary": 0.04
+  },
+  {
+   "id": "screen",
+   "shape": "box",
+   "size": [
+    0.82,
+    0.46,
+    0.02
+   ],
+   "pos": [
+    0,
+    1.0845,
+    0.0632
+   ],
+   "rot": [
+    -0.5,
+    0,
+    0
+   ],
+   "color": "#0d2124"
+  },
+  {
+   "id": "glow-bar-a",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.045,
+    0.01
+   ],
+   "pos": [
+    0,
+    1.2053,
+    0.0131
+   ],
+   "rot": [
+    -0.5,
+    0,
+    0
+   ],
+   "color": "#4df5e1",
+   "emissive": true
+  },
+  {
+   "id": "glow-bar-b",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.045,
+    0.01
+   ],
+   "pos": [
+    0,
+    1.0912,
+    0.0755
+   ],
+   "rot": [
+    -0.5,
+    0,
+    0
+   ],
+   "color": "#4df5e1",
+   "emissive": true
+  },
+  {
+   "id": "glow-bar-c",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.045,
+    0.01
+   ],
+   "pos": [
+    0,
+    0.9771,
+    0.1378
+   ],
+   "rot": [
+    -0.5,
+    0,
+    0
+   ],
+   "color": "#4df5e1",
+   "emissive": true
+  },
+  {
+   "id": "dial",
+   "shape": "cylinder",
+   "size": [
+    0.07,
+    0.07,
+    0.06,
+    8
+   ],
+   "pos": [
+    0.0,
+    0.42,
+    0.145
+   ],
+   "rot": [
+    1.5708,
+    0,
+    0
+   ],
+   "color": "#ffbe5a"
+  }
+ ]
+}

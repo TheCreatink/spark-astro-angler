@@ -11,7 +11,7 @@ This repository is a browser-based kit for building small 3D first-person explor
 - **Grimoire**: the folder of data definitions (`grimoire/`).
 - **Armoury**: the library of approved models (`grimoire/armoury/`).
 - **Bench** and **Blacksmith**: the quick-blockout and the detailed model builders.
-- **Hearth**: the pause and settings menu. **Bard**: sound. **Scribe**: notes, dialogue and the journal. **Artificer**: plates, switches, locks, doors and puzzles.
+- **Hearth**: the pause and settings menu. **Bard**: sound. **Scribe**: notes, dialogue and the journal. **Artificer**: plates, switches, locks, doors and puzzles. **Surveyor**: hand-laid levels. **Chronicler**: the directive card, cutscenes and the objective radar.
 
 ## Rules of the house
 
@@ -82,7 +82,17 @@ Format: `docs/SCRIBE.md`. Scrolls are data in `grimoire/scrolls/` (list the id i
 
 ## Puzzles (the Artificer)
 
-Format: `docs/ARTIFICER.md`. A puzzle is data in `grimoire/contraptions.json`: elements (plate, switch, lock, zone, door, lamp) wired with expressions, plus rules that run Scribe effects. Run `node tools/test-artificer.mjs` after any change: it validates the data. Puzzle ground is reserved in `World.reserveContraptions()` before trees are placed, so a puzzle's anchor must be known by then (`World.anchors`). A door's colliders are switched off while it is open (`collider.off`), and the player's collision loop skips them. **Play every puzzle** headless (teleport, stand on plates, press E through `emberforge.artificer.nearest(pos).press()`), including the failure paths, and say what you could not test (real keys, real timing at full frame rate, how it feels).
+Format: `docs/ARTIFICER.md`. A puzzle is data in `grimoire/contraptions.json`: elements (plate, switch, lock, zone, circuit, door, lamp) wired with expressions, plus rules that run Scribe effects. Run `node tools/test-artificer.mjs` after any change: it validates the data. Puzzle ground is reserved in `World.reserveContraptions()` before trees are placed, so a puzzle's anchor must be known by then (`World.anchors`). A door's colliders are switched off while it is open (`collider.off`), and the player's collision loop skips them. A circuit board (`circuit` element, `src/artificer/circuit.js`) needs a `solution` in its data and is checked for it. **Play every puzzle** headless (teleport, stand on plates, press E through `emberforge.artificer.nearest(pos).press()`), including the failure paths, and say what you could not test (real keys, real timing at full frame rate, how it feels).
+
+## Levels (the Surveyor)
+
+Format: `docs/LEVEL.md`. A level in `grimoire/levels/<name>.json` replaces the procedural island (`"level"` in `spark.json`, or `?level=<name>`). Run `node tools/test-level.mjs` after any change. **Walk every level**: from the spawn to each place, along the edges, and off any drop (headless: teleport, hold `KeyW`, read `emberforge.player.pos`). Look at screenshots from first person at the places the camera will rest. Hand-laid ground is flat inside features, so buildings sit level; a prop with no flat feature under it sits on the base ground.
+
+## Story (the Chronicler)
+
+Format: `docs/CHRONICLER.md`. The directive card and cutscenes are data in `grimoire/directives.json` and `grimoire/cutscenes.json`; the story rewrites the card with the Scribe effect `{directive}` and starts a scene with `{cutscene}`. Run `node tools/test-cutscene.mjs` after any change. **Play every scene** headless (`?autostart&fresh&cutscene=<id>`): read the scene clock, check the player stays frozen, skip it with Space, and screenshot the screen at the points that matter (wait on `emberforge.cutscenes.active.t`, not wall time: headless frames are slow). Skipping a scene cuts the show but still runs every `do` and `then` once, so state never depends on watching. A task on the card that reads a flag the Artificer publishes (`altar-lit`) cannot be faked from the console, because the puzzle rewrites it every frame. Say what you could not see: motion at real speed, timing feel, and sound.
+
+The objective radar (`docs/RADAR.md`, `grimoire/radar.json`) belongs to the same story: its targets are switched by the same conditions. Run `node tools/test-radar.mjs` after any change, and check by playing that the blip is where the thing really is (face the target: the blip is at the top; turn left: it moves right). A new blank spark starts with empty directives, cutscenes and radar data.
 
 ## Sparks
 
