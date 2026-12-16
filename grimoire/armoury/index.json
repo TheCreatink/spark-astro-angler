@@ -44,6 +44,9 @@
   "lock-pedestal",
   "stone-gate",
   "brazier",
-  "circuit-console"
+  "circuit-console",
+  "depot-04",
+  "command-centre",
+  "mainframe"
  ]
 }
