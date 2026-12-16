@@ -1,0 +1,54 @@
+{
+ "name": "Thalassa Minor",
+ "tags": [
+  "astro-angler",
+  "sky"
+ ],
+ "budget": 400,
+ "parts": [
+  {
+   "id": "moon",
+   "shape": "sphere",
+   "size": [
+    5.5,
+    10,
+    7
+   ],
+   "pos": [
+    0,
+    5.5,
+    0
+   ],
+   "color": "#7fb8ff",
+   "emissive": true
+  },
+  {
+   "id": "shade",
+   "shape": "sphere",
+   "size": [
+    5.05,
+    10,
+    7
+   ],
+   "pos": [
+    0.8,
+    5.3,
+    0.4
+   ],
+   "color": "#4f7fc4",
+   "emissive": true
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    0,
+    5.5,
+    0
+   ],
+   "color": "#7fb8ff",
+   "intensity": 1.2,
+   "distance": 80
+  }
+ ]
+}

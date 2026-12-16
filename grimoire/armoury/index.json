@@ -47,6 +47,20 @@
   "circuit-console",
   "depot-04",
   "command-centre",
-  "mainframe"
+  "mainframe",
+  "tower-a",
+  "tower-b",
+  "block-low",
+  "lamp-post",
+  "sedan",
+  "rail",
+  "bollard",
+  "tide-gauge",
+  "gantry",
+  "wreck-van",
+  "wreck-skiff",
+  "wreck-generator",
+  "wreck-tow-truck",
+  "blue-moon"
  ]
 }

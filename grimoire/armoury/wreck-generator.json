@@ -1,0 +1,182 @@
+{
+ "name": "Port generator rig wreck",
+ "tags": [
+  "astro-angler",
+  "wreck"
+ ],
+ "budget": 400,
+ "parts": [
+  {
+   "id": "frame",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.3,
+    2.2
+   ],
+   "pos": [
+    0,
+    0.6,
+    0
+   ],
+   "color": "iron"
+  },
+  {
+   "id": "housing",
+   "shape": "box",
+   "size": [
+    2.8,
+    1.8,
+    1.8
+   ],
+   "pos": [
+    0,
+    1.65,
+    0
+   ],
+   "color": "ochre",
+   "vary": 0.05,
+   "rot": [
+    0,
+    0.08,
+    0.1
+   ]
+  },
+  {
+   "id": "tank",
+   "shape": "box",
+   "size": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pos": [
+    1.6,
+    1.3,
+    0.2
+   ],
+   "color": "rust"
+  },
+  {
+   "id": "stack",
+   "shape": "cylinder",
+   "size": [
+    0.18,
+    0.18,
+    1.8,
+    6
+   ],
+   "pos": [
+    -1.1,
+    3.0,
+    0.3
+   ],
+   "color": "ochreDark",
+   "rot": [
+    0,
+    0,
+    0.5
+   ]
+  },
+  {
+   "id": "panel",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.9,
+    0.1
+   ],
+   "pos": [
+    0,
+    1.5,
+    0.95
+   ],
+   "color": "rustDark"
+  },
+  {
+   "id": "drift",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.6,
+    2.4
+   ],
+   "pos": [
+    0.4,
+    0.25,
+    0.2
+   ],
+   "color": "sand"
+  },
+  {
+   "id": "cell-core",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "pos": [
+    -0.4,
+    2.6,
+    0.0
+   ],
+   "color": "emerald",
+   "emissive": true,
+   "rot": [
+    0.4,
+    0.6,
+    0
+   ]
+  },
+  {
+   "id": "cell-ring",
+   "shape": "torus",
+   "size": [
+    0.38,
+    0.05,
+    5,
+    18
+   ],
+   "pos": [
+    -0.4,
+    2.6,
+    0.0
+   ],
+   "color": "brass",
+   "rot": [
+    1.57,
+    0,
+    0.4
+   ]
+  }
+ ],
+ "colliders": [
+  {
+   "pos": [
+    -0.8,
+    0
+   ],
+   "radius": 1.1
+  },
+  {
+   "pos": [
+    0.8,
+    0
+   ],
+   "radius": 1.1
+  }
+ ],
+ "lights": [
+  {
+   "pos": [
+    -0.4,
+    2.6,
+    0
+   ],
+   "color": "emerald",
+   "intensity": 2.5,
+   "distance": 9
+  }
+ ]
+}
