@@ -70,6 +70,7 @@ A scene takes the camera and the screen for a few seconds. The player is frozen 
 - `then`: Scribe effects run when the scene ends or is skipped. Skipping cuts only the show (captions, fades, camera, shakes). Every `do` effect that has not run yet still runs, once, and so does `then`, so a skipped scene leaves the same game state as a watched one.
 - `repeat: true` lets a scene play every time it is asked for. Otherwise the flag `cutscene:<id>` is set when it ends (or is skipped) and it never plays again in that save.
 - `hideHud: false` keeps the HUD up.
+- A scene closes any note, conversation or circuit board that is open when it starts, so a puzzle's `{ "cutscene" }` rule can fire the moment the board is solved. Do not start a scene from the `do` of the note being read: the note would close before the player sees it.
 
 Playing a scene: the effect `{ "cutscene": "<id>" }` from any Scribe, contraption or scene `do`. Scenes asked for during a scene wait in a queue. When a scene ends the player keeps facing the way the last camera frame did.
 

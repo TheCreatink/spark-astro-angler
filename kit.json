@@ -1,15 +1,15 @@
 {
  "kit": {
   "repo": "TheCreatink/emberforge",
-  "commit": "7ea007c4d931284a34ab14f806a0af28504e3e8f",
-  "syncedAt": "2026-12-16T12:33:14.022Z"
+  "commit": "61f8d4b6bd1ddfb440211a63334ce792116261bf",
+  "syncedAt": "2026-12-16T12:44:48.825Z"
  },
  "owned": {
   ".gitignore": "431c304a5444170ded6cbc14583de239111bc111",
   "CLAUDE.md": "1e12e44899773fb5178aeeedf3a0abd25192d8e5",
   "bard.html": "d532050fcf4730531cea62627f03cae8e086c8a3",
   "docs/ARTIFICER.md": "a6350b8d6f2ecb93bf486a4d13ac15e6e9d671a7",
-  "docs/CHRONICLER.md": "a26e88f378473f9ea25ce2b36431623281cb50db",
+  "docs/CHRONICLER.md": "d5482587f32606d7b381270a5f29e81fac5dfc3c",
   "docs/INVENTORY.md": "5fa02f22acfd9df5602dfa159ab384e20adf35ca",
   "docs/LEVEL.md": "88cbc8246affc3541978ebb504f8d4a87f67a53a",
   "docs/MODEL-FORMAT.md": "c7b9f7465b52420b097fdb0bf5c279817bca37d0",
@@ -42,7 +42,7 @@
   "src/game/effects.js": "7e05643816cadf2b7114dd7fdecd8421f53e8704",
   "src/game/game.js": "fb64b143fded650594e940994c2eaf1a9396b4f5",
   "src/game/inventory.js": "f66d8917277847eb01895e86e8694eae77504cea",
-  "src/main.js": "a36a8936d520bd07b39004ec836005b622a8ff36",
+  "src/main.js": "c157e9c84fb7797f8648047a8245048cba71a7b3",
   "src/player/cameras.js": "592d13779fd49955300b162b54f1686307b2ab7c",
   "src/player/player.js": "de8c7c20ad72aca8b04aa750005cfd937a73890e",
   "src/radar/radar.js": "ed07d76acf5721b05a04644624bc6ac4a8826e7b",
