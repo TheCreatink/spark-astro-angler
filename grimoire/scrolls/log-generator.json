@@ -1,0 +1,12 @@
+{
+ "id": "log-generator",
+ "type": "note",
+ "style": "paper",
+ "at": "log-generator",
+ "prompt": "Read the rig's service plate",
+ "title": "Port generator // Service plate",
+ "text": [
+  "Service interval: every 4,000 hours. Last service: Silt-9, day 200. Technician initials: MV.",
+  "Scratched in the housing: 'Two cells. Two! One alone will not hold the matrix steady.'"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "depot-manifest",
+ "type": "note",
+ "style": "sign",
+ "at": "depot-manifest",
+ "prompt": "Read the manifest board",
+ "title": "Depot 04 // Unit manifest",
+ "text": [
+  "STORAGE DEPOT 04, NEW PELAGIA HARBOR AUTHORITY. Unit bays 1 to 12. Occupied: 1 (ANGLER-DROID MK-IV, hibernating, awaiting recall).",
+  "Recall notice pinned over the bay number: UNITS IN HIBERNATION WILL BE WOKEN WHEN THE TIDE RETURNS. Someone has written underneath, in marker: when, not if.",
+  "Fishing rig: serviced. Fuel: none. Fish: not listed. Last inventory signed Silt-9, day 214."
+ ]
+}

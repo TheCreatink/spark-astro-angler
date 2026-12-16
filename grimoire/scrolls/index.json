@@ -1,3 +1,15 @@
 {
- "scrolls": []
+ "_about": "Astro-Angler's Scribe library. Order is the journal's order. Writing is a DRAFT for the director.",
+ "scrolls": [
+  "depot-manifest",
+  "avenue-notice",
+  "tide-gauge",
+  "harbor-archive",
+  "mainframe-dead",
+  "log-001",
+  "log-van",
+  "log-skiff",
+  "log-generator",
+  "log-tow"
+ ]
 }

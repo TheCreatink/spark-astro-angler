@@ -1,0 +1,12 @@
+{
+ "id": "log-van",
+ "type": "note",
+ "style": "paper",
+ "at": "log-van",
+ "prompt": "Check the van's dash recorder",
+ "title": "Dash recorder // Utility van",
+ "text": [
+  "Last entry: 'Radio says go north to the Command Centre. Radio says a lot of things. Left the keys in it for whoever.'",
+  "The glovebox holds a thermos, an ID badge and a note: Cells go in the back. Mind your fingers."
+ ]
+}

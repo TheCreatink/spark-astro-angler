@@ -143,48 +143,6 @@
     0.4,
     0
    ]
-  },
-  {
-   "id": "cell-core",
-   "shape": "box",
-   "size": [
-    0.45,
-    0.45,
-    0.45
-   ],
-   "pos": [
-    0.0,
-    2.6,
-    -1.2
-   ],
-   "color": "emerald",
-   "emissive": true,
-   "rot": [
-    0.4,
-    0.6,
-    0
-   ]
-  },
-  {
-   "id": "cell-ring",
-   "shape": "torus",
-   "size": [
-    0.38,
-    0.05,
-    5,
-    18
-   ],
-   "pos": [
-    0.0,
-    2.6,
-    -1.2
-   ],
-   "color": "brass",
-   "rot": [
-    1.57,
-    0,
-    0.4
-   ]
   }
  ],
  "colliders": [
@@ -208,18 +166,6 @@
     2.9
    ],
    "radius": 1.2
-  }
- ],
- "lights": [
-  {
-   "pos": [
-    0,
-    2.6,
-    -1.2
-   ],
-   "color": "emerald",
-   "intensity": 2.5,
-   "distance": 9
   }
  ]
 }

@@ -1,4 +1,296 @@
 {
- "_about": "Cutscenes. See docs/CHRONICLER.md.",
- "scenes": {}
+ "_about": "Astro-Angler scenes. intro_boot is the startup scene; sea_discovery fires at the seawall; mainframe_boot when the matrix is solved.",
+ "startup": "intro_boot",
+ "scenes": {
+  "intro_boot": {
+   "duration": 20.5,
+   "fadeStart": 1,
+   "skippable": true,
+   "crt": {
+    "until": 14.8,
+    "fade": 1.2,
+    "lines": [
+     {
+      "at": 0.4,
+      "text": "ANGLER-DROID MK-IV // COLD START"
+     },
+     {
+      "at": 1.4,
+      "text": "EXTERNAL WIND GUST DETECTED"
+     },
+     {
+      "at": 2.4,
+      "text": "SILT DRIFT CLEARED FROM SENSORS"
+     },
+     {
+      "at": 3.6,
+      "text": "SOLAR ARRAY RECHARGING ....... 14%"
+     },
+     {
+      "at": 5.0,
+      "text": "NETWORK UPLINK FAILED [TIMEOUT]"
+     },
+     {
+      "at": 6.4,
+      "text": "SERVOS ........... OK"
+     },
+     {
+      "at": 7.4,
+      "text": "FISHING RIG ....... OK"
+     },
+     {
+      "at": 8.4,
+      "text": "PROXIMITY RADAR ... NO RESPONSE"
+     },
+     {
+      "at": 10.0,
+      "text": "OPTICAL CORTEX WARMING ..."
+     },
+     {
+      "at": 12.6,
+      "text": "ERROR: NETWORK OFFLINE"
+     },
+     {
+      "at": 13.8,
+      "text": "DEFAULTING TO PRIMARY DIRECTIVE... FISHING..."
+     }
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "eye": 0.45,
+     "yaw": -1.5707963267948966,
+     "pitch": 0.15
+    },
+    {
+     "t": 8,
+     "eye": 0.5,
+     "yaw": -1.5707963267948966,
+     "pitch": 0.15
+    },
+    {
+     "t": 10,
+     "eye": 1.0,
+     "yaw": -1.3707963267948966,
+     "pitch": 0.3,
+     "ease": "inOut"
+    },
+    {
+     "t": 12.5,
+     "eye": 1.7,
+     "yaw": 1.1707963267948966,
+     "pitch": 0.2,
+     "ease": "inOut"
+    },
+    {
+     "t": 15.5,
+     "eye": 1.7,
+     "yaw": 1.8707963267948966,
+     "pitch": 0.25,
+     "ease": "inOut"
+    },
+    {
+     "t": 18.2,
+     "eye": 1.7,
+     "yaw": -1.5707963267948966,
+     "pitch": 0.0,
+     "ease": "inOut"
+    },
+    {
+     "t": 20.5,
+     "eye": 1.65,
+     "yaw": -1.5707963267948966,
+     "pitch": 0.0
+    }
+   ],
+   "events": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "sound": "uiOpen"
+      }
+     ]
+    },
+    {
+     "at": 13.2,
+     "fade": {
+      "to": 0,
+      "over": 2.2
+     }
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "sound": "solved"
+      }
+     ]
+    }
+   ],
+   "then": [
+    {
+     "directive": "fish"
+    }
+   ]
+  },
+  "sea_discovery": {
+   "duration": 15.5,
+   "fadeStart": 0,
+   "skippable": true,
+   "camera": [
+    {
+     "t": 0,
+     "eye": 1.65,
+     "yaw": 0.0,
+     "pitch": 0.0
+    },
+    {
+     "t": 2.5,
+     "eye": 1.65,
+     "yaw": 0.0,
+     "pitch": -0.25,
+     "ease": "inOut"
+    },
+    {
+     "t": 5.5,
+     "eye": 1.65,
+     "yaw": 0.5,
+     "pitch": -0.28,
+     "ease": "inOut"
+    },
+    {
+     "t": 8.5,
+     "eye": 1.65,
+     "yaw": -0.5,
+     "pitch": -0.28,
+     "ease": "inOut"
+    },
+    {
+     "t": 11,
+     "eye": 1.65,
+     "yaw": 0.0,
+     "pitch": 0.55,
+     "ease": "inOut"
+    },
+    {
+     "t": 13,
+     "eye": 1.65,
+     "yaw": -0.15,
+     "pitch": 0.3,
+     "ease": "inOut"
+    },
+    {
+     "t": 15.5,
+     "eye": 1.65,
+     "yaw": -1.5707963267948966,
+     "pitch": 0.0,
+     "ease": "inOut"
+    }
+   ],
+   "events": [
+    {
+     "at": 0.5,
+     "say": "WATER SCAN ........ 0.0%",
+     "for": 3.5
+    },
+    {
+     "at": 4.6,
+     "say": "DRY BASIN. NO FISH. NO WATER.",
+     "for": 3
+    },
+    {
+     "at": 8.4,
+     "say": "RED GIANT SUN, 3 DEGREES OVER THE HORIZON. NOTED.",
+     "for": 2.8
+    },
+    {
+     "at": 11.2,
+     "say": "LIQUID WATER DETECTED // THALASSA MINOR",
+     "for": 3.2
+    },
+    {
+     "at": 14.6,
+     "shake": {
+      "amp": 0.03,
+      "dur": 0.5
+     }
+    }
+   ],
+   "then": [
+    {
+     "directive": "rewritten"
+    }
+   ]
+  },
+  "mainframe_boot": {
+   "duration": 9,
+   "fadeStart": 0,
+   "skippable": true,
+   "crt": {
+    "until": 6,
+    "fade": 1,
+    "lines": [
+     {
+      "at": 0.4,
+      "text": "HARBOR MAINFRAME // POWER OK"
+     },
+     {
+      "at": 1.6,
+      "text": "CORE BUS ........ STABLE"
+     },
+     {
+      "at": 2.8,
+      "text": "ARCHIVE .......... MOUNTED"
+     },
+     {
+      "at": 4.0,
+      "text": "LOG-001 .......... UNLOCKED"
+     },
+     {
+      "at": 5.0,
+      "text": "BOOSTER JETPACK SCHEMATICS FOUND"
+     }
+    ]
+   },
+   "camera": [
+    {
+     "t": 0,
+     "eye": 1.65
+    },
+    {
+     "t": 9,
+     "eye": 1.65
+    }
+   ],
+   "events": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "sound": "solved"
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "fade": {
+      "to": 0,
+      "over": 1.5
+     }
+    },
+    {
+     "at": 7.8,
+     "say": "Directive overwritten. Again.",
+     "for": 1.2
+    }
+   ],
+   "then": [
+    {
+     "directive": "launch"
+    }
+   ]
+  }
+ }
 }

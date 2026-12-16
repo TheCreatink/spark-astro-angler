@@ -1,3 +1,238 @@
 {
- "_about": "Puzzles for this spark. See docs/ARTIFICER.md."
+ "story": {
+  "name": "Where you are",
+  "place": {
+   "anchor": "city",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "left-depot",
+    "type": "zone",
+    "at": [
+     -12,
+     84
+    ],
+    "radius": 4
+   },
+   {
+    "id": "sea-w",
+    "type": "zone",
+    "at": [
+     -80,
+     -63
+    ],
+    "radius": 16
+   },
+   {
+    "id": "sea-c",
+    "type": "zone",
+    "at": [
+     0,
+     -63
+    ],
+    "radius": 16
+   },
+   {
+    "id": "sea-e",
+    "type": "zone",
+    "at": [
+     80,
+     -63
+    ],
+    "radius": 16
+   },
+   {
+    "id": "near-command",
+    "type": "zone",
+    "at": [
+     58,
+     -4
+    ],
+    "radius": 14
+   }
+  ],
+  "rules": [
+   {
+    "id": "out",
+    "when": "left-depot",
+    "once": true,
+    "do": [
+     {
+      "set": "aa-left-depot"
+     }
+    ]
+   },
+   {
+    "id": "sea",
+    "when": {
+     "any": [
+      "sea-w",
+      "sea-c",
+      "sea-e"
+     ]
+    },
+    "once": true,
+    "do": [
+     {
+      "set": "sea-seen"
+     },
+     {
+      "cutscene": "sea_discovery"
+     }
+    ]
+   },
+   {
+    "id": "found",
+    "when": "near-command",
+    "once": true,
+    "do": [
+     {
+      "set": "command-found"
+     }
+    ]
+   }
+  ]
+ },
+ "mainframe": {
+  "name": "The harbor mainframe",
+  "place": {
+   "anchor": "mainframe",
+   "clear": 0
+  },
+  "elements": [
+   {
+    "id": "slot-a",
+    "type": "lock",
+    "model": "lock-pedestal",
+    "at": [
+     -2.9,
+     1.7
+    ],
+    "needs": [
+     {
+      "has": "power-cell"
+     }
+    ],
+    "take": "power-cell",
+    "prompt": "Fit a power cell",
+    "okText": "Cell seated. 240V DC.",
+    "failText": "Empty socket. It wants a power cell.",
+    "doneText": "The cell is seated and humming."
+   },
+   {
+    "id": "slot-b",
+    "type": "lock",
+    "model": "lock-pedestal",
+    "at": [
+     2.9,
+     1.7
+    ],
+    "needs": [
+     {
+      "has": "power-cell"
+     }
+    ],
+    "take": "power-cell",
+    "prompt": "Fit a power cell",
+    "okText": "Cell seated. 240V DC.",
+    "failText": "Empty socket. It wants a power cell.",
+    "doneText": "The cell is seated and humming."
+   },
+   {
+    "id": "matrix",
+    "type": "circuit",
+    "model": "circuit-console",
+    "at": [
+     0,
+     3.2
+    ],
+    "title": "Harbor mainframe // power matrix",
+    "prompt": "Open the power matrix",
+    "doneText": "Matrix stable. The mainframe is awake.",
+    "when": {
+     "all": [
+      "slot-a",
+      "slot-b"
+     ]
+    },
+    "failText": "Dead. Two sockets are empty.",
+    "sounds": {
+     "on": "solved"
+    },
+    "board": {
+     "layout": [
+      "a-L#L-.",
+      ".L-T-L.",
+      ".#LT--E",
+      ".L#-TL.",
+      "b--L#L."
+     ],
+     "start": [
+      "0111011",
+      "0220202",
+      "0000000",
+      "0301230",
+      "0121012"
+     ],
+     "solution": [
+      "0020000",
+      "0010000",
+      "0002000",
+      "0001000",
+      "0003000"
+     ],
+     "labels": {
+      "a": "CELL A (240V DC)",
+      "b": "CELL B (240V DC)",
+      "sink": "CORE BUS"
+     }
+    }
+   },
+   {
+    "id": "mainframe",
+    "type": "lamp",
+    "model": "mainframe",
+    "at": [
+     0,
+     0
+    ],
+    "when": "matrix",
+    "publish": "mainframe-live"
+   }
+  ],
+  "rules": [
+   {
+    "id": "fitted",
+    "when": {
+     "all": [
+      "slot-a",
+      "slot-b"
+     ]
+    },
+    "once": true,
+    "do": [
+     {
+      "set": "slots-fitted"
+     },
+     {
+      "directive": "slot"
+     },
+     {
+      "toast": "Both sockets are live. The matrix will take a signal."
+     }
+    ]
+   },
+   {
+    "id": "awake",
+    "when": "matrix",
+    "once": true,
+    "do": [
+     {
+      "cutscene": "mainframe_boot"
+     }
+    ]
+   }
+  ]
+ }
 }

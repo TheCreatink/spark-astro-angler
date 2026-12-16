@@ -1,5 +1,44 @@
 {
- "_about": "Objective radar targets. See docs/RADAR.md.",
- "range": 100,
- "targets": []
+ "_about": "Objective radar. Offline until the mainframe has been inspected (flag radar-online). Format: docs/RADAR.md.",
+ "range": 130,
+ "unlock": [
+  {
+   "flag": "radar-online"
+  }
+ ],
+ "targets": [
+  {
+   "pickup": {
+    "group": "cells"
+   },
+   "label": "Power cell",
+   "when": [
+    {
+     "directive": "power"
+    }
+   ]
+  },
+  {
+   "poi": "mainframe",
+   "label": "Mainframe",
+   "when": [
+    {
+     "directive": "power"
+    },
+    {
+     "has": "power-cell",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "poi": "mainframe",
+   "label": "Mainframe",
+   "when": [
+    {
+     "directive": "slot"
+    }
+   ]
+  }
+ ]
 }

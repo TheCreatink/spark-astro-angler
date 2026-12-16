@@ -2,5 +2,6 @@
  "id": "astro-angler",
  "title": "Astro-Angler",
  "tagline": "Fish. Feed people. (Directive pending.)",
- "code": false
+ "code": false,
+ "level": "city"
 }

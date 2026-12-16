@@ -1,4 +1,116 @@
 {
- "_about": "Directive stages for the corner card. See docs/CHRONICLER.md.",
- "stages": {}
+ "_about": "Astro-Angler directive card. The story rewrites it (v1.0 to v1.4).",
+ "start": "fish",
+ "stages": {
+  "fish": {
+   "label": "PRIMARY DIRECTIVE // FISHING",
+   "chain": [
+    "EXIT DEPOT",
+    "FIND WATER",
+    "FISH",
+    "FEED PEOPLE"
+   ],
+   "tasks": [
+    {
+     "text": "Leave Depot 04",
+     "done": [
+      {
+       "flag": "aa-left-depot"
+      }
+     ]
+    }
+   ]
+  },
+  "rewritten": {
+   "label": "DIRECTIVE v1.1 // REWRITTEN",
+   "chain": [
+    "FIND COMMAND",
+    "POWER DATA",
+    "REACH MOON",
+    "FISH"
+   ],
+   "tasks": [
+    {
+     "text": "Find the Command Centre",
+     "done": [
+      {
+       "flag": "command-found"
+      }
+     ]
+    }
+   ]
+  },
+  "power": {
+   "label": "DIRECTIVE v1.2 // POWER & REPAIR",
+   "chain": [
+    "FIND COMMAND",
+    "POWER & FIX",
+    "REACH MOON",
+    "FISH"
+   ],
+   "tasks": [
+    {
+     "text": "Salvage power cells",
+     "progress": {
+      "item": "power-cell",
+      "of": 2
+     }
+    },
+    {
+     "text": "Fit both cells to the mainframe",
+     "done": [
+      {
+       "flag": "slots-fitted"
+      }
+     ]
+    }
+   ]
+  },
+  "slot": {
+   "label": "DIRECTIVE v1.2 // POWER & REPAIR",
+   "chain": [
+    "FIND COMMAND",
+    "POWER & FIX",
+    "REACH MOON",
+    "FISH"
+   ],
+   "tasks": [
+    {
+     "text": "Salvage power cells",
+     "done": [
+      {
+       "flag": "slots-fitted"
+      }
+     ]
+    },
+    {
+     "text": "Reroute power through the matrix",
+     "done": [
+      {
+       "flag": "mainframe-live"
+      }
+     ]
+    }
+   ]
+  },
+  "launch": {
+   "label": "DIRECTIVE v1.4 // LAUNCH SCHEMATICS",
+   "chain": [
+    "FIND COMMAND",
+    "POWER DATA",
+    "BUILD JETPACK",
+    "REACH MOON"
+   ],
+   "tasks": [
+    {
+     "text": "Read LOG-001 at the mainframe",
+     "done": [
+      {
+       "flag": "log001-read"
+      }
+     ]
+    }
+   ]
+  }
+ }
 }
