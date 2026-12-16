@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { Contraption, evalExpr, checkContraptions } from '../src/artificer/artificer.js';
 import { Board, turnMask, N, E, S, W } from '../src/artificer/circuit.js';
+import { worldIds } from './world-ids.mjs';
 
 const j = (f) => JSON.parse(readFileSync(new URL(`../grimoire/${f}.json`, import.meta.url)));
 const defs = j('contraptions'), items = j('items'), abilities = j('abilities'), book = j('songbook');
@@ -23,7 +24,7 @@ const stand = (...ids) => ({ standing: (id) => ids.includes(id), near: (id) => i
 const tick = (c, secs, sense, dt = 0.1) => { for (let i = 0; i < Math.round(secs / dt); i++) c.update(dt, sense); };
 
 t('the shipped puzzles are valid, with no warnings', () => {
-  const r = checkContraptions(defs, { items, abilities, anchors: ['rock-arch', 'stones', 'spawn', 'hamlet', 'ruin'], models, sounds: Object.keys(book.sounds), events: Object.keys(book.events), directives: Object.keys(j('directives').stages), cutscenes: Object.keys(j('cutscenes').scenes) });
+  const r = checkContraptions(defs, { items, abilities, anchors: worldIds().anchors, models, sounds: Object.keys(book.sounds), events: Object.keys(book.events), directives: Object.keys(j('directives').stages), cutscenes: Object.keys(j('cutscenes').scenes) });
   assert.deepEqual(r.errors, []); assert.deepEqual(r.warnings, []);
 });
 t('the checker catches mistakes', () => {

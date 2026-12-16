@@ -33,7 +33,7 @@
   "color": "trunk",
   "type": "resource",
   "stack": 20,
-  "weight": 1.0,
+  "weight": 1,
   "desc": "Planed timber from the hamlet."
  },
  "lantern": {
@@ -82,7 +82,7 @@
   "color": "leaf",
   "type": "gear",
   "stack": 1,
-  "weight": 1.0,
+  "weight": 1,
   "equip": "feet",
   "grants": [
    "launch"
