@@ -9,13 +9,5 @@
   "Gauge scale, in metres below the old mark: 1, 2, 3, 4, 5, 6, 7. The needle sits past the end of the scale, on a bolt.",
   "Brass plate: ERECTED TO WATCH THE TIDE COME IN. Beneath it, scratched with something sharp: it went out.",
   "Past the rail the ground drops about eight metres into a basin of dry sand. A lot of rope lies down there. Rope used to be attached to boats."
- ],
- "do": [
-  {
-   "set": "sea-seen"
-  },
-  {
-   "cutscene": "sea_discovery"
-  }
  ]
 }

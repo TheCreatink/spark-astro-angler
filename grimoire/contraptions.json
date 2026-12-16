@@ -368,8 +368,8 @@
     "type": "lock",
     "model": "lock-pedestal",
     "at": [
-     -2.9,
-     1.7
+     -3.4,
+     1.4
     ],
     "needs": [
      {
@@ -387,8 +387,8 @@
     "type": "lock",
     "model": "lock-pedestal",
     "at": [
-     2.9,
-     1.7
+     3.4,
+     1.4
     ],
     "needs": [
      {
@@ -406,8 +406,8 @@
     "type": "circuit",
     "model": "circuit-console",
     "at": [
-     0,
-     3.2
+     -2.2,
+     3.0
     ],
     "title": "Harbor mainframe // power matrix",
     "prompt": "Open the power matrix",

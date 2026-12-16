@@ -158,7 +158,7 @@
    "rot": 0
   },
   "mainframe": {
-   "x": 74,
+   "x": 76.5,
    "z": -4,
    "rot": -1.5707963267948966
   }
@@ -1084,8 +1084,8 @@
   {
    "id": "command-desk",
    "at": [
-    71.0,
-    -9.5
+    80.4,
+    -10.0
    ],
    "radius": 2.6,
    "prompt": "Read the harbor archive",
@@ -1094,10 +1094,10 @@
   {
    "id": "mainframe",
    "at": [
-    73.5,
+    75.0,
     -4
    ],
-   "radius": 2.4,
+   "radius": 2.2,
    "prompt": "Inspect the mainframe",
    "height": 1.4
   },
