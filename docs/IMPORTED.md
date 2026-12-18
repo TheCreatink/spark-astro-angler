@@ -22,6 +22,8 @@ The Bench and the Blacksmith build models from shapes written as data. That is q
 | `import.ground` | Default `true`: the lowest point is lifted or lowered to y = 0. `false` keeps the file's own height. |
 | `import.center` | `true` centres the model on x and z. Default `false` (keep the file's origin, often the base of a post or a door). |
 | `import.offset` | `[x, y, z]` moved after all of the above. |
+| `import.weather` | `{ "dust": "#b8a080", "amount": 0.4, "fade": 0.6 }`: makes bright store-bought colours fit the spark. `fade` (0 to 1) drains colour toward grey, then `amount` (0 to 1) mixes in the dust colour, darker where the art is darker. Applied to textures and material colours once per file, shared by every copy. |
+| `import.roughness` | 0 to 1: replaces the file's roughness (and roughness map). `0.9` takes the shine off plastic-looking art. |
 | `import.shadows` | Default `true`. `false` stops the model casting shadows (cheaper for small clutter). |
 | `credit` | **Required**: `author`, `licence`, `source` (and optionally `title`, `changes`). Only use art whose licence allows it; CC0 is simplest. |
 | `colliders`, `floors`, `lights`, `budget` | Exactly as in `docs/MODEL-FORMAT.md`. The file brings no collision: declare it. |

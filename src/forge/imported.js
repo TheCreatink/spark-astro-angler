@@ -84,6 +84,15 @@ export function checkImport(def, info, note) {
   if (imp?.scale !== undefined && !(isNum(imp.scale) && imp.scale > 0)) note('error', 'import.scale', '"scale" must be a number above 0.');
   if (imp?.rotY !== undefined && !isNum(imp.rotY)) note('error', 'import.rotY', '"rotY" must be a number of degrees.');
   if (imp?.offset !== undefined && !isVec3(imp.offset)) note('error', 'import.offset', '"offset" must be [x, y, z] numbers.');
+  if (imp?.roughness !== undefined && !(isNum(imp.roughness) && imp.roughness >= 0 && imp.roughness <= 1)) note('error', 'import.roughness', '"roughness" must be a number from 0 to 1.');
+  const w = imp?.weather;
+  if (w !== undefined) {
+    if (!w || typeof w !== 'object') note('error', 'import.weather', '"weather" must be { "dust": "#rrggbb", "amount": 0..1, "fade": 0..1 }.');
+    else {
+      for (const k of ['amount', 'fade']) if (w[k] !== undefined && !(isNum(w[k]) && w[k] >= 0 && w[k] <= 1)) note('error', 'import.weather', `"${k}" must be a number from 0 to 1.`);
+      if (w.dust !== undefined && !/^#[0-9a-f]{6}$/i.test(w.dust)) note('error', 'import.weather', '"dust" must be a hex colour like "#b8a080".');
+    }
+  }
   const c = def.credit;
   if (!c || typeof c.licence !== 'string' || typeof c.author !== 'string' || typeof c.source !== 'string') note('error', 'credit', 'An imported model needs "credit": { "author", "licence", "source" }. Only use art whose licence allows it (CC0 is simplest).');
   if (Array.isArray(def.parts)) note('error', 'parts', 'A model is either imported or built from "parts", not both.');
@@ -113,10 +122,64 @@ export async function loadImported(url) {
   return { scene, min: b.min.toArray(), max: b.max.toArray(), triangles: Math.round(triangles), parts };
 }
 
-/** A placed copy of a loaded file, following the model's "import" block (scale, turn, ground, centre, shadows). */
+/**
+ * Weathering, so bright store-bought colours fit a spark's world: `fade` (0 to 1) drains colour toward grey,
+ * then `amount` (0 to 1) mixes toward the `dust` colour. Works on 0..255 sRGB values; returns [r, g, b].
+ */
+export function weatherRGB(r, g, b, w) {
+  const fade = clamp01(w?.fade ?? 0.5), amount = clamp01(w?.amount ?? 0.3), d = w?.dustRGB ?? [184, 160, 128];
+  const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const mix = (c, i) => { const f = c + (l - c) * fade; return Math.round(f + (d[i] * (l / 200 + 0.35) - f) * amount); };
+  return [r, g, b].map(mix).map((v) => Math.max(0, Math.min(255, v)));
+}
+const clamp01 = (v) => (Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0);
+const hexRGB = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(h ?? ''); return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : null; };
+
+/** Weathered copies of a loaded file's materials, made once per weather setting and shared by every copy. */
+function weatheredMaterials(loaded, w, roughness) {
+  const key = JSON.stringify([w ?? null, roughness ?? null]);
+  loaded.variants ??= new Map();
+  if (loaded.variants.has(key)) return loaded.variants.get(key);
+  const ww = w ? { ...w, dustRGB: hexRGB(w.dust) ?? undefined } : null;
+  const swap = new Map(), textures = new Map();
+  const weatherTexture = (tex) => {
+    if (!ww || !tex?.image) return tex;
+    if (textures.has(tex)) return textures.get(tex);
+    const img = tex.image, c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const px = g.getImageData(0, 0, c.width, c.height), a = px.data;
+    for (let i = 0; i < a.length; i += 4) { const o = weatherRGB(a[i], a[i + 1], a[i + 2], ww); a[i] = o[0]; a[i + 1] = o[1]; a[i + 2] = o[2]; }
+    g.putImageData(px, 0, 0);
+    const t = tex.clone(); t.image = c; t.needsUpdate = true;
+    textures.set(tex, t);
+    return t;
+  };
+  loaded.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+      if (swap.has(m)) continue;
+      const n = m.clone();
+      if (ww) {
+        n.map = weatherTexture(m.map);
+        if (n.color) { const c = weatherRGB(n.color.r * 255, n.color.g * 255, n.color.b * 255, ww); n.color.setRGB(c[0] / 255, c[1] / 255, c[2] / 255); }
+      }
+      if (Number.isFinite(roughness) && 'roughness' in n) { n.roughness = roughness; n.roughnessMap = null; }
+      swap.set(m, n);
+    }
+  });
+  loaded.variants.set(key, swap);
+  return swap;
+}
+
+/** A placed copy of a loaded file, following the model's "import" block (scale, turn, ground, centre, shadows, weather). */
 export function placeImported(loaded, imp) {
   const t = importTransform(imp, loaded.min, loaded.max);
   const copy = loaded.scene.clone(true);
+  if (imp?.weather || Number.isFinite(imp?.roughness)) {
+    const swap = weatheredMaterials(loaded, imp.weather, imp.roughness);
+    copy.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map((m) => swap.get(m) ?? m) : (swap.get(o.material) ?? o.material); });
+  }
   copy.applyMatrix4(t.matrix);
   copy.traverse((o) => { if (o.isMesh) { o.castShadow = imp?.shadows !== false; o.receiveShadow = true; } });
   const size = t.max.map((v, i) => v - t.min[i]);
