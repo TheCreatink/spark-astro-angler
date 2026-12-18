@@ -1,7 +1,7 @@
 // Live tuning panel (press Tab). Every slider edits the settings object directly.
 import GUI from '../../vendor/lil-gui.esm.min.js';
 
-export function buildDebugPanel({ settings, onRegenerate, onTimeOfDay, onFog, onRespawn, onResetSave, getStatsVisible, setStatsVisible }) {
+export function buildDebugPanel({ settings, onRegenerate, onTimeOfDay, onFog, onRender, onRespawn, onResetSave, getStatsVisible, setStatsVisible }) {
   const gui = new GUI({ title: 'Emberforge tuning', width: 300 });
   gui.domElement.style.zIndex = 30;
 
@@ -34,6 +34,28 @@ export function buildDebugPanel({ settings, onRegenerate, onTimeOfDay, onFog, on
   w.add(settings.world, 'rockDensity', 0, 2, 0.05).name('Rock density');
   w.add(settings.world, 'groundCover', 0, 2, 0.05).name('Grass, flowers, ferns');
   w.add({ regenerate: onRegenerate }, 'regenerate').name('Regenerate island');
+
+  // The Kiln (docs/KILN.md). Quality is a player option in the pause menu; these are the spark's look.
+  const r = settings.render, k = gui.addFolder('Kiln (light and look)');
+  const tune = () => onRender?.();
+  k.add(r, 'exposure', 0.2, 3, 0.01).name('Exposure').onChange(tune);
+  k.add(r, 'envIntensity', 0, 3, 0.01).name('Sky light').onChange(tune);
+  k.add(r, 'hemiScale', 0, 2, 0.01).name('Flat ambient').onChange(tune);
+  k.add(r, 'sunScale', 0, 3, 0.01).name('Sun').onChange(tune);
+  k.add(r.ao, 'intensity', 0, 1.5, 0.01).name('AO strength').onChange(tune);
+  k.add(r.ao, 'radius', 0.05, 4, 0.01).name('AO radius').onChange(tune);
+  k.add(r.haze, 'density', 0, 0.05, 0.0005).name('Haze').onChange(tune);
+  k.add(r.haze, 'sunGlow', 0, 3, 0.01).name('Sun glow in haze').onChange(tune);
+  k.add(r.haze, 'tint', 0, 1, 0.01).name('Haze colour').onChange(tune);
+  k.add(r.bloom, 'strength', 0, 3, 0.01).name('Bloom').onChange(tune);
+  k.add(r.bloom, 'radius', 0, 1, 0.01).name('Bloom spread').onChange(tune);
+  k.add(r.bloom, 'threshold', 0, 4, 0.01).name('Bloom threshold').onChange(tune);
+  k.add(r.grade, 'saturation', 0, 2, 0.01).name('Saturation').onChange(tune);
+  k.add(r.grade, 'contrast', 0.5, 1.6, 0.01).name('Contrast').onChange(tune);
+  k.add(r.grade, 'warmth', -0.3, 0.3, 0.005).name('Warmth').onChange(tune);
+  k.add(r.grade, 'lift', -0.2, 0.2, 0.005).name('Lift').onChange(tune);
+  k.add(r.grade, 'vignette', 0, 1, 0.01).name('Vignette').onChange(tune);
+  k.close();
 
   const inv = gui.addFolder('Inventory');
   inv.add(settings.inventory, 'limitStyle', ['slots', 'weight', 'pouches']).name('Limit style');

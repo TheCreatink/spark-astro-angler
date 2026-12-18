@@ -55,7 +55,16 @@ export class World {
       new THREE.ShaderMaterial({ vertexShader: skyVert, fragmentShader: skyFrag, uniforms: this.skyUniforms, side: THREE.BackSide, depthWrite: false, fog: false }),
     );
     this.sky.renderOrder = -1;
+    this.sky.userData.noAO = true;
     this.scene.add(this.sky);
+    // The Kiln lights the world from this little scene: the same sky, over a dark ground. It is re-baked
+    // whenever `envVersion` changes (time of day).
+    this.envScene = new THREE.Scene();
+    this.envGround = new THREE.Mesh(new THREE.CircleGeometry(480, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.ambientGround).multiplyScalar(0.55), fog: false }));
+    this.envGround.rotation.x = -Math.PI / 2;
+    this.envGround.position.y = -12;
+    this.envScene.add(new THREE.Mesh(this.sky.geometry, this.sky.material), this.envGround);
+    this.envVersion = 0;
     this.scene.fog = new THREE.FogExp2(P.fog, this.settings.world.fogDensity);
   }
 
@@ -85,8 +94,18 @@ export class World {
     this.skyUniforms.horizon.value.copy(horizon);
     this.scene.fog.color.copy(horizon).lerp(new THREE.Color(P.fog), 0.3);
     this.sun.color.set(P.sun).lerp(new THREE.Color('#ff8a4a'), warm * 0.8);
-    this.sun.intensity = 0.4 + 2.2 * smoothstep(0.0, 0.35, Math.sin(ang));
-    this.hemi.intensity = 0.9 + 0.55 * smoothstep(0.0, 0.4, Math.sin(ang));
+    // With the Kiln's sky light on, the flat hemisphere light is mostly redundant: `render.hemiScale` turns it down.
+    const r = this.settings.render ?? {};
+    this.sun.intensity = (0.4 + 2.2 * smoothstep(0.0, 0.35, Math.sin(ang))) * (r.sunScale ?? 1);
+    this.hemi.intensity = (0.9 + 0.55 * smoothstep(0.0, 0.4, Math.sin(ang))) * (r.hemiScale ?? 1);
+    this.envVersion++;
+  }
+
+  /** Shadow detail, set by the Kiln's quality. */
+  setShadowSize(n) {
+    if (this.sun.shadow.mapSize.x === n) return;
+    this.sun.shadow.map?.dispose(); this.sun.shadow.map = null;
+    this.sun.shadow.mapSize.set(n, n);
   }
 
   /** Keep the shadow box around a point (the player). */

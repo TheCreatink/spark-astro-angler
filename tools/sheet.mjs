@@ -36,7 +36,7 @@ const ids = flagsAll() ? JSON.parse(readFileSync(path.join(root, 'grimoire/armou
 function flagsAll() { return args.includes('--all'); }
 if (!ids.length) { console.error('Name a model (for example: node tools/sheet.mjs cottage) or use --all.'); process.exit(2); }
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.jpg': 'image/jpeg', '.bin': 'application/octet-stream' };
 const server = http.createServer((req, res) => {
   const file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!file.startsWith(root) || !existsSync(file) || file === root) { res.writeHead(404).end('not found'); return; }

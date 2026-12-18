@@ -8,6 +8,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateModel } from '../src/forge/forge.js';
+import { readGltfJson, gltfInfo } from '../src/forge/imported.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const armouryDir = path.join(root, 'grimoire', 'armoury');
@@ -38,7 +39,14 @@ for (const id of targets) {
   let def;
   try { def = load(id); } catch (e) { results.push({ id: base, errors: [{ path: 'file', msg: 'Not valid JSON: ' + e.message }], warnings: [], infos: [], stats: null }); failed = true; continue; }
   if (!def) { results.push({ id: base, errors: [{ path: 'file', msg: 'No such model.' }], warnings: [], infos: [], stats: null }); failed = true; continue; }
-  const r = validateModel(def, palette, resolve, materials);
+  // An imported model: read its file's bounds here (the checks themselves are pure, in src/forge/imported.js).
+  let info;
+  if (def.import && typeof def.import.file === 'string') {
+    const f = path.join(root, def.import.file);
+    if (!existsSync(f)) { results.push({ id: base, errors: [{ path: 'import.file', msg: `${def.import.file} does not exist.` }], warnings: [], infos: [], stats: null }); failed = true; continue; }
+    try { info = gltfInfo(readGltfJson(readFileSync(f))); } catch (e) { results.push({ id: base, errors: [{ path: 'import.file', msg: 'Could not read the file: ' + e.message }], warnings: [], infos: [], stats: null }); failed = true; continue; }
+  }
+  const r = validateModel(def, palette, resolve, materials, info);
   results.push({ id: base, ...r });
   if (r.errors.length || (flags.has('--strict') && r.warnings.length)) failed = true;
 }

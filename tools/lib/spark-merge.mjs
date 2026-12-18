@@ -2,9 +2,9 @@
 // Format and the reasons: docs/SPARKS.md.
 
 /** Replaced wholesale on every sync. A spark does not edit these (it has spark/ for its own code). */
-export const KIT_OWNED = ['src', 'vendor', 'tools', 'docs', 'index.html', 'forge.html', 'bard.html', 'package.json', 'CLAUDE.md', '.gitignore'];
+export const KIT_OWNED = ['src', 'vendor', 'tools', 'docs', 'assets/kit', 'index.html', 'forge.html', 'bard.html', 'package.json', 'CLAUDE.md', '.gitignore'];
 /** Belongs to the spark. Sync only ever merges grimoire/ (see below) and leaves the rest alone. */
-export const SPARK_OWNED = ['grimoire', 'spark', 'spark.json', 'SPARK.md', 'README.md', 'kit.json'];
+export const SPARK_OWNED = ['grimoire', 'assets', 'spark', 'spark.json', 'SPARK.md', 'README.md', 'kit.json'];
 /** Never copied or synced. */
 export const SKIP = ['node_modules', '.git', 'tools/out', 'grimoire/briefs', 'grimoire/.incoming'];
 /** Kept even though grimoire/briefs is skipped. */

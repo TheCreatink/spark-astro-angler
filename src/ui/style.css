@@ -228,3 +228,8 @@ kbd { display: inline-block; min-width: 24px; padding: 2px 7px; margin-right: 3p
 /* The objective radar (src/ui/radar.js) */
 #radar { position: absolute; right: 16px; top: 16px; width: 132px; display: flex; flex-direction: column; align-items: center; gap: 4px; filter: drop-shadow(0 0 6px rgba(77, 245, 225, 0.25)); }
 #radar .rd-read { max-width: 190px; text-align: center; font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: #bff7ee; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Pause menu: choice options (Graphics) */
+#pause .row.choice { grid-template-columns: 1fr auto; }
+#pause select { min-width: 9em; padding: 3px 8px; font: inherit; font-size: 13px; color: inherit; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 6px; }
+#pause select:focus-visible { outline: 2px solid #ff8a3d; outline-offset: 1px; }

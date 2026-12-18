@@ -90,7 +90,7 @@ export class Terrain {
         if ((i + j) % 2 === 0) { push(p00, p01, p10); push(p10, p01, p11); }
         else { push(p00, p01, p11); push(p00, p11, p10); }
       }
-    const plain = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+    const plain = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95, metalness: 0 });
     this.meshes = [];
     for (const [kind, g] of Object.entries(groups)) {
       if (!g.pos.length) continue;
@@ -112,7 +112,8 @@ export class Terrain {
 
     const water = new THREE.Mesh(
       new THREE.CircleGeometry(size * 2.2, 48),
-      new THREE.MeshPhongMaterial({ color: this.palette.water, transparent: true, opacity: 0.8, flatShading: true, shininess: 70, specular: 0x88aacc }),
+      // Low roughness: the water mirrors the Kiln's sky light, brighter at grazing angles.
+      new THREE.MeshStandardMaterial({ color: this.palette.water, transparent: true, opacity: 0.82, flatShading: true, roughness: 0.12, metalness: 0 }),
     );
     water.rotation.x = -Math.PI / 2;
     water.position.y = waterLevel;
