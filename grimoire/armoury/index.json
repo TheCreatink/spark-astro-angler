@@ -61,6 +61,19 @@
   "wreck-skiff",
   "wreck-generator",
   "wreck-tow-truck",
-  "blue-moon"
+  "blue-moon",
+  "k-building-a",
+  "k-building-b",
+  "k-building-c",
+  "k-building-d",
+  "k-garage",
+  "k-truck",
+  "k-skyscraper-a",
+  "k-skyscraper-b",
+  "k-skyscraper-c",
+  "k-skyscraper-d",
+  "k-skyscraper-e",
+  "k-console-desk",
+  "k-computer-bank"
  ]
 }

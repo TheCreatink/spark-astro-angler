@@ -1,0 +1,35 @@
+{
+  "name": "Truck (Kenney)",
+  "import": {
+    "file": "assets/models/kenney-racing/vehicle-truck-red.glb",
+    "scale": 1.6,
+    "weather": {
+      "dust": "#8a5a3a",
+      "amount": 0.5,
+      "fade": 0.55
+    },
+    "roughness": 0.9
+  },
+  "credit": {
+    "author": "Kenney (kenney.nl)",
+    "licence": "CC0-1.0",
+    "source": "https://github.com/KenneyNL/Starter-Kit-Racing (models/)",
+    "title": "vehicle-truck-red"
+  },
+  "colliders": [
+    {
+      "pos": [
+        0,
+        1.1
+      ],
+      "radius": 1.2
+    },
+    {
+      "pos": [
+        0,
+        -1.1
+      ],
+      "radius": 1.2
+    }
+  ]
+}

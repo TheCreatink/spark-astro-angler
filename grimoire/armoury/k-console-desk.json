@@ -1,0 +1,35 @@
+{
+  "name": "Console desk (Kenney)",
+  "import": {
+    "file": "assets/models/kenney-space-station/computer-wide.glb",
+    "scale": 3,
+    "weather": {
+      "dust": "#9a8a7a",
+      "amount": 0.3,
+      "fade": 0.5
+    },
+    "roughness": 0.7
+  },
+  "credit": {
+    "author": "Kenney (kenney.nl)",
+    "licence": "CC0-1.0",
+    "source": "https://kenney.nl/assets/space-station-kit (Space Station Kit, License.txt in the asset folder)",
+    "title": "computer-wide"
+  },
+  "colliders": [
+    {
+      "pos": [
+        -0.6,
+        0
+      ],
+      "radius": 0.75
+    },
+    {
+      "pos": [
+        0.6,
+        0
+      ],
+      "radius": 0.75
+    }
+  ]
+}
