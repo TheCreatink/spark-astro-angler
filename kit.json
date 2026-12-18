@@ -2,11 +2,12 @@
  "kit": {
   "repo": "TheCreatink/emberforge",
   "commit": "4ca266e6272bad60c01833fc181d7cf2d2e52662",
-  "syncedAt": "2026-12-18T11:31:40.418Z"
+  "syncedAt": "2026-12-18T11:32:04.883Z"
  },
  "owned": {
   ".gitignore": "431c304a5444170ded6cbc14583de239111bc111",
   "CLAUDE.md": "f508ad883d0403d4f8d0cc3210228287a3c19275",
+  "assets/kit/models/lantern.glb": "711a461687be8b91dc57fa0645aaaa6639f4dce7",
   "bard.html": "d532050fcf4730531cea62627f03cae8e086c8a3",
   "docs/ARTIFICER.md": "a6350b8d6f2ecb93bf486a4d13ac15e6e9d671a7",
   "docs/CHRONICLER.md": "d5482587f32606d7b381270a5f29e81fac5dfc3c",
