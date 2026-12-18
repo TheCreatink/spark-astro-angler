@@ -53,5 +53,37 @@
     "wheelMode": "wheel",
     "wheelSlowScale": 0.15,
     "wheelSlots": 8
+  },
+  "render": {
+    "_about": "The Kiln's look (docs/KILN.md). quality is the default before a player picks Low, Medium or High in the pause menu. Tab > Kiln edits these live.",
+    "quality": "high",
+    "exposure": 0.98,
+    "envIntensity": 0.65,
+    "hemiScale": 0.15,
+    "sunScale": 1.2,
+    "shadowMapSize": 4096,
+    "ao": {
+      "intensity": 1.0,
+      "radius": 1.0,
+      "thickness": 1.5,
+      "distanceFalloff": 1.0
+    },
+    "haze": {
+      "density": 0.008,
+      "sunGlow": 0.7,
+      "tint": 0.25
+    },
+    "bloom": {
+      "strength": 0.35,
+      "radius": 0.55,
+      "threshold": 0.85
+    },
+    "grade": {
+      "saturation": 1.12,
+      "contrast": 1.06,
+      "warmth": 0.04,
+      "lift": 0.0,
+      "vignette": 0.22
+    }
   }
 }

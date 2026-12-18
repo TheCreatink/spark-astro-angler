@@ -1,5 +1,7 @@
 # Emberforge model format (v3: Bench and Blacksmith)
 
+> A model can also be **imported** from a glTF file made in a 3D program instead of built from parts: see `docs/IMPORTED.md`.
+
 A model is one JSON file in `grimoire/armoury/`, listed in `grimoire/armoury/index.json`. It is a tree of primitive shapes. The forge bakes it into flat-shaded meshes. **Bench** models are plain primitives with vertex colours (fast, blocky, perfect for blockouts). **Blacksmith** models add procedural textures, bevels, carved openings and hand-made wobble on top of the same format. There are no image files: textures are painted from numbers in `grimoire/materials.json`. Every v2 model still works unchanged.
 
 Look at your work in the **Forge Bench** (`forge.html`) or with `node tools/sheet.mjs <id>`.

@@ -3,6 +3,7 @@
 import * as THREE from '../../vendor/three.module.js';
 import { makeChamfer, makeCutBox, makeLathe, makeExtrude, jitter, assignUV, varyColors, hashString, hash3 } from './smith.js';
 import { makeTexture } from './textures.js';
+import { checkImport, loadImported, placeImported } from './imported.js';
 
 // ---------------------------------------------------------------- shapes
 
@@ -108,16 +109,21 @@ function mirrorVariants(spec) {
  * Returns { leaves, issues, stats }. Never throws on bad data: problems go in `issues`
  * so the bench can still show whatever did build.
  */
-export function flattenModel(def, palette, resolve = () => undefined, materials) {
+export function flattenModel(def, palette, resolve = () => undefined, materials, importInfo) {
   const leaves = [], issues = [], colliders = [], lights = [], floors = [];
   const note = (level, path, msg) => issues.push({ level, path, msg });
+  if (def?.import) { // an imported glTF (imported.js): no parts, but colliders, floors and lights work as usual
+    addExtras(def, new THREE.Matrix4());
+    const stats = checkImport(def, importInfo, note) ?? { triangles: 0, parts: 0, size: [0, 0, 0], min: [0, 0, 0], max: [0, 0, 0], groups: 0 };
+    return { leaves, issues, stats, colliders, lights, floors };
+  }
   if (!def || !Array.isArray(def.parts)) {
     note('error', 'model', 'The model needs a "parts" list.');
     return { leaves, issues, stats: measure(leaves, def, issues), colliders, lights, floors };
   }
 
   // Collision circles and lights travel with the model, so a scene built from other models gets theirs too.
-  const addExtras = (d, M) => {
+  function addExtras(d, M) {
     const k = M.getMaxScaleOnAxis();
     for (const c of d.colliders ?? []) {
       if (!isVec(c?.pos, 2) || !isNum(c.radius)) { note('warn', 'colliders', 'Each collider needs "pos": [x, z] and "radius".'); continue; }
@@ -135,7 +141,7 @@ export function flattenModel(def, palette, resolve = () => undefined, materials)
       const p = new THREE.Vector3(...l.pos).applyMatrix4(M);
       lights.push({ pos: p.toArray(), color: l.color ?? 'ember', intensity: l.intensity ?? 6, distance: (l.distance ?? 12) * k, flicker: l.flicker ?? 0.15 });
     }
-  };
+  }
   addExtras(def, new THREE.Matrix4());
 
   const walk = (parts, parentM, path, depth, inherit, stack) => {
@@ -330,8 +336,9 @@ function measure(leaves, def, issues) {
   return stats;
 }
 
-export function validateModel(def, palette, resolve, materials) {
-  const { issues, stats } = flattenModel(def, palette, resolve, materials);
+/** `importInfo` (gltfInfo of the file) is only needed for an imported model; validate.mjs reads it. */
+export function validateModel(def, palette, resolve, materials, importInfo) {
+  const { issues, stats } = flattenModel(def, palette, resolve, materials, importInfo);
   return {
     errors: issues.filter((i) => i.level === 'error'),
     warnings: issues.filter((i) => i.level === 'warn'),
@@ -360,7 +367,16 @@ function merge(geos) {
   return merged;
 }
 
-const solidMaterial = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+// Surfaces react to light (the Kiln's sky light, the sun, reflections). Flat shading keeps the faceted look.
+// A material in grimoire/materials.json can set its own `roughness` (0 mirror, 1 chalk) and `metalness`.
+export const SURFACE_DEFAULTS = { roughness: 0.88, metalness: 0 };
+const TYPE_SURFACE = { metal: { roughness: 0.42, metalness: 0.55 }, snow: { roughness: 0.7 }, sand: { roughness: 0.95 }, rockface: { roughness: 0.92 }, foliage: { roughness: 0.8 }, needles: { roughness: 0.8 } };
+export function surfaceOf(def) {
+  const t = { ...SURFACE_DEFAULTS, ...(TYPE_SURFACE[def?.type] ?? {}) };
+  for (const k of ['roughness', 'metalness']) if (typeof def?.[k] === 'number') t[k] = Math.min(1, Math.max(0, def[k]));
+  return t;
+}
+const solidMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, ...SURFACE_DEFAULTS });
 const glowMaterial = new THREE.MeshBasicMaterial({ vertexColors: true });
 
 /**
@@ -397,11 +413,12 @@ export class Armoury {
     this.materialDefs = {};
     this.cache = new Map();
     this.lib = { defs: this.materialDefs, material: (name) => this.material(name) };
+    this.imports = new Map(); // id -> template Group of an imported model (null if its file failed to load)
   }
   material(name) {
     if (!this.cache.has(name)) {
       const d = this.materialDefs[name];
-      this.cache.set(name, d ? new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, map: makeTexture(THREE, d, name) }) : solidMaterial);
+      this.cache.set(name, d ? new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, map: makeTexture(THREE, d, name), ...surfaceOf(d) }) : solidMaterial);
     }
     return this.cache.get(name);
   }
@@ -414,9 +431,22 @@ export class Armoury {
     await Promise.all(index.models.map(async (id) => {
       this.defs.set(id, await (await fetch(`${base}${id}.json`)).json());
     }));
+    // Imported models: load each file once. The path in "import.file" is from the site root (base is grimoire/armoury/).
+    this.root = new URL(base + '../../', location.href);
+    await Promise.all([...this.defs].filter(([, d]) => d.import).map(([id, d]) => this.loadImport(id, d)));
     return this;
   }
-  register(id, def) { this.defs.set(id, def); }
+  async loadImport(id, def) {
+    const file = def.import.file;
+    try { this.imports.set(id, { file, loaded: await loadImported(new URL(file, this.root ?? location.href).href) }); }
+    catch (e) { console.error(`Armoury: could not load "${id}" from ${file}:`, e); this.imports.set(id, { file, loaded: null }); }
+  }
+  /** Add or replace a model. For an imported one, returns a promise that settles once its file is loaded. */
+  register(id, def) {
+    this.defs.set(id, def);
+    if (def?.import && typeof def.import.file === 'string' && this.imports.get(id)?.file !== def.import.file) return this.loadImport(id, def);
+    return Promise.resolve();
+  }
   has(id) { return this.defs.has(id); }
   get(id) { return this.defs.get(id); }
   ids() { return [...this.defs.keys()]; }
@@ -424,10 +454,27 @@ export class Armoury {
   build(id) {
     const def = this.defs.get(id);
     if (!def) throw new Error(`Armoury: no model "${id}"`);
+    if (def.import) return this.buildImported(id, def);
     return buildModel(def, this.palette, this.resolve, this.lib);
+  }
+  /** A copy of an imported model. Geometry and materials are shared between copies. */
+  buildImported(id, def) {
+    const { issues, colliders, lights, floors } = flattenModel(def, this.palette, this.resolve);
+    const loaded = this.imports.get(id)?.loaded, group = new THREE.Group();
+    group.name = def.name ?? id;
+    let stats = { triangles: 0, parts: 0, size: [0, 0, 0], min: [0, 0, 0], max: [0, 0, 0], groups: 0 };
+    if (loaded) { const p = placeImported(loaded, def.import); group.add(p.object); stats = p.stats; }
+    else issues.push({ level: 'error', path: 'import.file', msg: `Could not load ${def.import?.file}. See the console.` });
+    group.userData = { def, issues, stats, colliders, lights, floors };
+    return group;
   }
   /** One InstancedMesh per sub-mesh for many copies of a model (used for trees and rocks). */
   buildInstanced(id, matrices) {
+    if (this.defs.get(id)?.import) { // imported scenes are nested: place plain copies instead
+      const out = new THREE.Group();
+      for (const m of matrices) { const c = this.build(id); c.applyMatrix4(m); out.add(c); }
+      return out;
+    }
     const proto = this.build(id);
     const out = new THREE.Group();
     for (const child of proto.children) {

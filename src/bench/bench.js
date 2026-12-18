@@ -115,8 +115,17 @@ async function boot() {
   function apply(text, opts) {
     let def;
     try { def = JSON.parse(text); } catch (e) { showIssues([], jsonErrorText(text, e)); return false; }
-    armoury.register(current, def);
-    const group = buildModel(def, palette, armoury.resolve, armoury.lib);
+    const loading = armoury.register(current, def);
+    if (def.import) { // an imported glTF: wait for its file (only the first time, or when the path changes)
+      const id = current;
+      window.__benchReady = false;
+      loading.then(() => { if (id === current) show(armoury.build(id), opts); window.__benchReady = true; });
+      return true;
+    }
+    show(buildModel(def, palette, armoury.resolve, armoury.lib), opts);
+    return true;
+  }
+  function show(group, opts) {
     stage.setModel(group, opts);
     showIssues(group.userData.issues);
     showReadout(group);
@@ -124,7 +133,6 @@ async function boot() {
     stage.caption = `${current}  \u00B7  ${$('readout').textContent}`;
     if (bare && !stage.sheetMode) stage.drawCaption();
     if (stage.sheetMode) stage.renderSheet();
-    return true;
   }
 
   function updateBadges() {
@@ -223,7 +231,7 @@ async function boot() {
   select(start);
   if (params.has('view') && !params.has('sheet')) stage.fit(params.get('view'));
   if (params.has('turn')) { $('t-turn').checked = true; stage.setOption('turn', true); }
-  requestAnimationFrame(() => requestAnimationFrame(() => { window.__benchReady = true; }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (window.__benchReady !== false) window.__benchReady = true; }));
   window.bench = { stage, armoury, select, texts };
 }
 

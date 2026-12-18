@@ -10,14 +10,14 @@ This repository is a browser-based kit for building small 3D first-person explor
 - **Burned out**: an idea that did not work. That is allowed.
 - **Grimoire**: the folder of data definitions (`grimoire/`).
 - **Armoury**: the library of approved models (`grimoire/armoury/`).
-- **Bench** and **Blacksmith**: the quick-blockout and the detailed model builders.
+- **Bench** and **Blacksmith**: the quick-blockout and the detailed model builders. **Kiln**: lighting and post-processing.
 - **Hearth**: the pause and settings menu. **Bard**: sound. **Scribe**: notes, dialogue and the journal. **Artificer**: plates, switches, locks, doors and puzzles. **Surveyor**: hand-laid levels. **Chronicler**: the directive card, cutscenes and the objective radar.
 
 ## Rules of the house
 
 - No build step, no CDN. Plain ES modules, with libraries vendored under `vendor/`.
 - Content is data. Put models, palette and tuning in `grimoire/`, not in code.
-- House style: low-poly, flat shading, warm light, the palette in `grimoire/palette.json`. Prefer palette keys over raw hex.
+- House style: low-poly, flat shading, warm light, the palette in `grimoire/palette.json`. Prefer palette keys over raw hex. Light and atmosphere come from the Kiln (sky light, haze, AO, bloom, grade): flat-shaded does not mean flat-lit.
 - First person is the default camera.
 - Keep prototypes small. One vertical slice beats five half-features.
 
@@ -50,6 +50,10 @@ Rules that came from mistakes:
 - Run `node tools/test-forge.mjs` after any change to `src/forge/`.
 - Judge Blacksmith models close up too: place one in the game and screenshot it from first person (the cottage looked right on the contact sheet and the texture bugs only showed on the mirrored half).
 - Say plainly what you did and did not look at. Do not claim a visual check you did not make.
+
+## Imported models (glTF)
+
+Format: `docs/IMPORTED.md`. A model can be an imported `.glb` instead of `parts`: `"import": { "file", "scale", "rotY" }` plus a **required** `credit` (author, licence, source). Only bring in art whose licence allows it (CC0 is simplest) and never invent a credit: if you cannot find the licence, do not use the file. The same look-and-fix loop applies: validate (it reads the file's bounds and prints the size), render the sheet and look at it, then screenshot it in the game and walk into it. The file brings no collision, so declare `colliders`. Keep files small (textures 1024 px or less), and keep one art style per spark. A spark's own files go in `assets/`; `assets/kit/` belongs to the kit.
 
 ## Putting a model in the game
 
@@ -93,6 +97,10 @@ Format: `docs/LEVEL.md`. A level in `grimoire/levels/<name>.json` replaces the p
 Format: `docs/CHRONICLER.md`. The directive card and cutscenes are data in `grimoire/directives.json` and `grimoire/cutscenes.json`; the story rewrites the card with the Scribe effect `{directive}` and starts a scene with `{cutscene}`. Run `node tools/test-cutscene.mjs` after any change. **Play every scene** headless (`?autostart&fresh&cutscene=<id>`): read the scene clock, check the player stays frozen, skip it with Space, and screenshot the screen at the points that matter (wait on `emberforge.cutscenes.active.t`, not wall time: headless frames are slow). Skipping a scene cuts the show but still runs every `do` and `then` once, so state never depends on watching. A task on the card that reads a flag the Artificer publishes (`altar-lit`) cannot be faked from the console, because the puzzle rewrites it every frame. Say what you could not see: motion at real speed, timing feel, and sound.
 
 The objective radar (`docs/RADAR.md`, `grimoire/radar.json`) belongs to the same story: its targets are switched by the same conditions. Run `node tools/test-radar.mjs` after any change, and check by playing that the blip is where the thing really is (face the target: the blip is at the top; turn left: it moves right). A new blank spark starts with empty directives, cutscenes and radar data.
+
+## Light and look (the Kiln)
+
+Format: `docs/KILN.md`. The look is data in `grimoire/settings.json` under `render` (a level may override it); the player picks Graphics Low, Medium or High in the pause menu. Run `node tools/test-kiln.mjs` after any change to `src/kiln/` or the render block. **Judge a look change by screenshots, before and after, at every quality**, with the HUD hidden and the same views (close, toward the sun, far, in shade), and look at them. Headless screenshots come from a software renderer: they show the look but say nothing about the frame rate on a real graphics card, so say so. Post-processing passes come from three.js's own `examples/jsm` at the same revision as `vendor/three.module.js`; never mix revisions. Anything that should not cast ambient occlusion (sky, water, see-through things) sets `userData.noAO` or is transparent.
 
 ## Sparks
 

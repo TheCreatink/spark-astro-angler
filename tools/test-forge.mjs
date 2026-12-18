@@ -49,4 +49,41 @@ t('grime darkens low vertices only', () => {
   for (let i = 0; i < p.length / 3; i++) { if (p[i * 3 + 1] < 0.01) lo = Math.min(lo, c[i * 3]); if (p[i * 3 + 1] > 1.5) hi = Math.max(hi, c[i * 3]); }
   assert.ok(lo < 0.6 * hi, `${lo} vs ${hi}`);
 });
+
+// Imported models (src/forge/imported.js)
+const { readGltfJson, gltfInfo, importTransform } = await import('../src/forge/imported.js');
+const { validateModel } = await import('../src/forge/forge.js');
+const credit = { author: 'a', licence: 'CC0-1.0', source: 's' };
+const tinyGltf = { scene: 0, scenes: [{ nodes: [1] }], nodes: [{ mesh: 0, translation: [0, 5, 0] }, { children: [0], scale: [2, 2, 2] }],
+  meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1 }] }], accessors: [{ min: [-1, -1, -1], max: [1, 1, 1], count: 8 }, { count: 36 }] };
+t('gltf info: bounds follow node transforms; triangles counted', () => {
+  const i = gltfInfo(tinyGltf);
+  assert.deepEqual(i.min, [-2, 8, -2]); assert.deepEqual(i.max, [2, 12, 2]); assert.equal(i.triangles, 12); assert.equal(i.meshes, 1);
+});
+t('glb: the JSON chunk is read from a binary file', () => {
+  const j = new TextEncoder().encode(JSON.stringify(tinyGltf) + '  '.slice(0, (4 - (JSON.stringify(tinyGltf).length % 4)) % 4));
+  const b = new Uint8Array(20 + j.length), dv = new DataView(b.buffer);
+  dv.setUint32(0, 0x46546c67, true); dv.setUint32(4, 2, true); dv.setUint32(8, b.length, true); dv.setUint32(12, j.length, true); dv.setUint32(16, 0x4e4f534a, true); b.set(j, 20);
+  assert.equal(readGltfJson(b).nodes.length, 2);
+});
+t('import transform: scaled, turned, and set on the ground', () => {
+  const r = importTransform({ scale: 0.5, rotY: 90 }, [-2, 8, -4], [2, 12, 4]);
+  near(r.min[1], 0); near(r.max[1], 2); near(r.max[0] - r.min[0], 4); near(r.max[2] - r.min[2], 2);
+  const c = importTransform({ center: true }, [10, 0, 10], [12, 1, 14]);
+  near(c.min[0], -1); near(c.max[2], 2);
+  near(importTransform({ ground: false }, [0, 3, 0], [1, 4, 1]).min[1], 3);
+});
+t('imported model: needs a credit and a file, and warns about centimetre-scale files', () => {
+  const info = gltfInfo(tinyGltf);
+  assert.equal(validateModel({ import: { file: 'm.glb' }, credit }, palette, () => undefined, undefined, info).errors.length, 0);
+  assert.ok(validateModel({ import: { file: 'm.glb' } }, palette, () => undefined, undefined, info).errors.some((e) => e.path === 'credit'));
+  assert.ok(validateModel({ import: { file: 'm.obj' }, credit }, palette, () => undefined, undefined, info).errors.some((e) => e.path === 'import.file'));
+  assert.ok(validateModel({ import: { file: 'm.glb', scale: 100 }, credit }, palette, () => undefined, undefined, info).warnings.some((e) => e.path === 'import.scale'));
+  const draco = { ...tinyGltf, extensionsRequired: ['KHR_draco_mesh_compression'] };
+  assert.ok(validateModel({ import: { file: 'm.glb' }, credit }, palette, () => undefined, undefined, gltfInfo(draco)).errors.some((e) => /cannot decode/.test(e.msg)));
+});
+t('imported model: colliders and lights still work', () => {
+  const r = flattenModel({ import: { file: 'm.glb' }, credit, colliders: [{ pos: [1, 0], radius: 0.3 }], lights: [{ pos: [0, 2, 0] }] }, palette);
+  assert.equal(r.colliders.length, 1); assert.equal(r.lights.length, 1); assert.equal(r.leaves.length, 0);
+});
 console.log(`\n${n} tests passed`);

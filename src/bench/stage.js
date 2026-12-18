@@ -8,6 +8,20 @@ export const VIEWS = {
 };
 export const SHEET_ORDER = ['front', 'right', 'back', 'left', 'top', 'iso'];
 
+/** A soft sky-over-ground light probe for the studio, baked once. */
+function studioEnvironment(renderer, sky, ground) {
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, uniforms: { sky: { value: new THREE.Color(sky) }, ground: { value: new THREE.Color(ground) } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform vec3 sky, ground; varying vec3 vP; void main(){ float h = normalize(vP).y; gl_FragColor = vec4(mix(ground * 0.6, sky, smoothstep(-0.15, 0.4, h)), 1.0); }',
+  })));
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const tex = pmrem.fromScene(env, 0.04).texture;
+  pmrem.dispose();
+  return tex;
+}
+
 export class Stage {
   constructor(canvas, labelsEl, palette, armoury) {
     this.canvas = canvas;
@@ -30,7 +44,10 @@ export class Stage {
 
     const s = (this.scene = new THREE.Scene());
     s.background = new THREE.Color('#d9cdbb');
-    s.add(new THREE.HemisphereLight('#dbe6f5', '#8f7a62', 1.25));
+    // Light from a studio sky (the Kiln's image-based light, as in the game), with a little flat fill.
+    s.add(new THREE.HemisphereLight('#dbe6f5', '#8f7a62', 0.35));
+    s.environment = studioEnvironment(r, '#dbe6f5', '#8f7a62');
+    s.environmentIntensity = 0.5;
     const sun = new THREE.DirectionalLight('#ffe2b8', 2.4);
     sun.position.set(7, 11, 8);
     sun.castShadow = true;
@@ -40,7 +57,7 @@ export class Stage {
     sun.shadow.normalBias = 0.05;
     s.add(sun);
 
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshLambertMaterial({ color: '#c4b8a3' }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshStandardMaterial({ color: '#c4b8a3', roughness: 0.95 }));
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     s.add(floor);

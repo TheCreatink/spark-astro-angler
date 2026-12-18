@@ -22,6 +22,8 @@ import { DirectiveCard, CutsceneView } from './ui/directive.js';
 import { radar as readRadar } from './radar/radar.js';
 import { RadarScope } from './ui/radar.js';
 import { defaultPrefs, loadPrefs, savePrefs, applyPrefs } from './core/prefs.js';
+import { Kiln } from './kiln/kiln.js';
+import { renderSettings } from './kiln/plan.js';
 
 const params = new URLSearchParams(location.search);
 const autostart = params.has('autostart'); // skips the click-to-play overlay (testing, screenshots)
@@ -57,6 +59,12 @@ async function boot() {
   if (params.get('camera')) settings.camera.mode = params.get('camera');
   if (params.get('seed')) settings.world.seed = Number(params.get('seed'));
   if (level?.world) Object.assign(settings.world, level.world); // a level sets its own size, water, light and fog
+  const lr = level?.render ?? {}; // the Kiln's look; a level may override any of it
+  settings.render = renderSettings(Object.fromEntries([...new Set([...Object.keys(settings.render ?? {}), ...Object.keys(lr)])].map((k) => {
+    const a = settings.render?.[k], b = lr[k];
+    return [k, a && b && typeof a === 'object' && typeof b === 'object' ? { ...a, ...b } : (b ?? a)];
+  })));
+  if (params.get('quality')) settings.render.quality = params.get('quality');
   const armoury = await new Armoury(palette).load('./grimoire/armoury/');
 
   const canvas = document.getElementById('game');
@@ -65,7 +73,7 @@ async function boot() {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.info.autoReset = false; // the Kiln draws several passes a frame; the stats count them all
 
   // Options from the pause menu are kept in the browser and override the grimoire's defaults.
   let storage = null; try { storage = localStorage; } catch { /* private mode */ }
@@ -82,6 +90,10 @@ async function boot() {
   document.addEventListener('visibilitychange', () => (document.hidden ? bard.suspend() : bard.resume()));
   const hud = new Hud(document.getElementById('hud'), { title: spark.title, tagline: spark.tagline });
   const world = new World({ settings, palette, armoury, items: itemDefs, scrolls: scrollList, contraptions, level });
+  const kiln = new Kiln(renderer, world.scene, camera, settings.render);
+  let bakedEnv = -1;
+  const setQuality = (q) => { world.setShadowSize(kiln.setQuality(q).shadowMapSize); kiln.setSize(innerWidth, innerHeight); };
+  setQuality(params.get('quality') ?? prefs.graphics ?? settings.render.quality);
   const player = new Player(settings);
   const rig = new CameraRig(camera, settings);
   const avatar = armoury.build('wanderer');
@@ -115,6 +127,7 @@ async function boot() {
     onResetSave: () => { noSave = true; game.reset(); location.reload(); },
     onTimeOfDay: () => world.updateTimeOfDay(),
     onFog: (v) => { world.scene.fog.density = v; },
+    onRender: () => { kiln.tune(); world.updateTimeOfDay(); },
     onRespawn: () => player.respawn(world),
     getStatsVisible: () => statsOn,
     setStatsVisible: (v) => { statsOn = v; if (!v) hud.setStats(''); },
@@ -131,8 +144,8 @@ async function boot() {
   // Pause and settings. It opens whenever the mouse is released in play, and freezes the world while open.
   const pause = new PauseMenu(document.getElementById('hud'), {
     prefs,
-    onChange: (k) => { applyPrefs(prefs, settings); savePrefs(storage, prefs); if (k === 'showFps') { statsOn = prefs.showFps; if (!statsOn) hud.setStats(''); } },
-    onResetSettings: () => { Object.assign(prefs, prefDefaults); applyPrefs(prefs, settings); savePrefs(storage, prefs); statsOn = prefs.showFps; if (!statsOn) hud.setStats(''); },
+    onChange: (k) => { applyPrefs(prefs, settings); savePrefs(storage, prefs); if (k === 'graphics') setQuality(prefs.graphics); if (k === 'showFps') { statsOn = prefs.showFps; if (!statsOn) hud.setStats(''); } },
+    onResetSettings: () => { Object.assign(prefs, prefDefaults); applyPrefs(prefs, settings); savePrefs(storage, prefs); setQuality(prefs.graphics); statsOn = prefs.showFps; if (!statsOn) hud.setStats(''); },
     onResume: () => setPause(false),
     onResetSave: () => { noSave = true; game.reset(); location.reload(); },
   });
@@ -181,6 +194,7 @@ async function boot() {
   function resize() {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false);
+    kiln.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
@@ -360,7 +374,10 @@ async function boot() {
     });
     hud.setStamina(player.stamina / settings.player.maxStamina);
 
-    renderer.render(world.scene, camera);
+    if (world.envVersion !== bakedEnv) { kiln.bake(world.envScene); bakedEnv = world.envVersion; }
+    kiln.setSky(world.sunDir, world.sun.color, world.scene.fog.color);
+    renderer.info.reset();
+    kiln.draw();
     input.endFrame();
 
     frames++; fpsClock += real;
@@ -373,7 +390,7 @@ async function boot() {
   requestAnimationFrame(frame);
 
   // Handy for tinkering in the browser console, and used by tests.
-  window.emberforge = { get artificer() { return artificer; }, scope, radarDefs, cutscenes, directives, scribe, openScroll, bard, settings, palette, armoury, world, player, rig, camera, renderer, input, hud, game, ui, useActive };
+  window.emberforge = { get artificer() { return artificer; }, scope, radarDefs, cutscenes, directives, scribe, openScroll, bard, settings, palette, armoury, world, player, rig, camera, renderer, kiln, setQuality, input, hud, game, ui, useActive };
   document.getElementById('loading')?.remove();
 
   // A spark's own code: spark.json says "code": true, and spark/index.js exports a default function. It gets the same
