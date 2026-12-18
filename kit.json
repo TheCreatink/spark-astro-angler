@@ -1,8 +1,8 @@
 {
  "kit": {
   "repo": "TheCreatink/emberforge",
-  "commit": "4ca266e6272bad60c01833fc181d7cf2d2e52662",
-  "syncedAt": "2026-12-18T11:32:04.883Z"
+  "commit": "cd849e0354a6b30e2cb754eb1ebcc1c099b7dcee",
+  "syncedAt": "2026-12-18T12:07:34.633Z"
  },
  "owned": {
   ".gitignore": "431c304a5444170ded6cbc14583de239111bc111",
@@ -11,7 +11,7 @@
   "bard.html": "d532050fcf4730531cea62627f03cae8e086c8a3",
   "docs/ARTIFICER.md": "a6350b8d6f2ecb93bf486a4d13ac15e6e9d671a7",
   "docs/CHRONICLER.md": "d5482587f32606d7b381270a5f29e81fac5dfc3c",
-  "docs/IMPORTED.md": "fbad581b37532062d96519610d475d3e5e61f5b5",
+  "docs/IMPORTED.md": "1cd60d79fb9667297f8f89ed043183593a51cb21",
   "docs/INVENTORY.md": "5fa02f22acfd9df5602dfa159ab384e20adf35ca",
   "docs/KILN.md": "625ab290c1e9ddb6bc7e21f60d93655a55fbd5ff",
   "docs/LEVEL.md": "88cbc8246affc3541978ebb504f8d4a87f67a53a",
@@ -40,7 +40,7 @@
   "src/cutscene/cutscene.js": "daeab4f74635084de7fe0cdc83e71ee891c1c58e",
   "src/directive/directive.js": "609b45ea7d8dcb79d061d2e979e507850ab6a03a",
   "src/forge/forge.js": "a3faa66a9ec15b24b9f16d12b47e3fcebd0569b0",
-  "src/forge/imported.js": "b7a22e21003b18f0ff9fa177cff1d18feac7df87",
+  "src/forge/imported.js": "149cb97bd6a0ed439c25dc2634803cfd45f031b2",
   "src/forge/smith.js": "051c98d048334a70e9ad93d586bdd5f2d464f91a",
   "src/forge/textures.js": "1fbf9ad4710f73a5c2d6c53a92ba8fd8a859a285",
   "src/game/effects.js": "7e05643816cadf2b7114dd7fdecd8421f53e8704",
@@ -77,7 +77,7 @@
   "tools/test-artificer.mjs": "82b541565c624161722a6cbdcbde8cf30e91913b",
   "tools/test-bard.mjs": "a47a2e8aa53527d5df1ed03c0eca4ce5d0b93bba",
   "tools/test-cutscene.mjs": "96d7f3f575fdc81f050ad4efda46aa651add2f64",
-  "tools/test-forge.mjs": "c7ab0a6235601d59fce2d0297530b05ed40daaee",
+  "tools/test-forge.mjs": "cea9bb3e72ead84e2277c2b19b117b2bcefeec44",
   "tools/test-game.mjs": "44ebb5ba28136668c2fc89a76c945d4b91b99a59",
   "tools/test-kiln.mjs": "d9bcd22b3b1fbc238a1631b82b3409192d1445a2",
   "tools/test-level.mjs": "b96efb4bd5f7e73a16217229d005b87afa2fff6a",

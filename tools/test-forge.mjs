@@ -51,7 +51,8 @@ t('grime darkens low vertices only', () => {
 });
 
 // Imported models (src/forge/imported.js)
-const { readGltfJson, gltfInfo, importTransform } = await import('../src/forge/imported.js');
+const imported = await import('../src/forge/imported.js');
+const { readGltfJson, gltfInfo, importTransform } = imported;
 const { validateModel } = await import('../src/forge/forge.js');
 const credit = { author: 'a', licence: 'CC0-1.0', source: 's' };
 const tinyGltf = { scene: 0, scenes: [{ nodes: [1] }], nodes: [{ mesh: 0, translation: [0, 5, 0] }, { children: [0], scale: [2, 2, 2] }],
@@ -85,5 +86,15 @@ t('imported model: needs a credit and a file, and warns about centimetre-scale f
 t('imported model: colliders and lights still work', () => {
   const r = flattenModel({ import: { file: 'm.glb' }, credit, colliders: [{ pos: [1, 0], radius: 0.3 }], lights: [{ pos: [0, 2, 0] }] }, palette);
   assert.equal(r.colliders.length, 1); assert.equal(r.lights.length, 1); assert.equal(r.leaves.length, 0);
+});
+t('weather: fade greys a colour, dust pulls it toward the dust colour', () => {
+  const { weatherRGB } = imported;
+  const purple = [140, 60, 200];
+  const grey = weatherRGB(...purple, { fade: 1, amount: 0 });
+  assert.ok(Math.abs(grey[0] - grey[2]) <= 1 && Math.abs(grey[0] - grey[1]) <= 1, String(grey));
+  assert.deepEqual(weatherRGB(...purple, { fade: 0, amount: 0 }), purple);
+  const dusty = weatherRGB(...purple, { fade: 0.6, amount: 0.5, dustRGB: [200, 150, 100] });
+  assert.ok(dusty[0] > dusty[2], 'dust should warm a cold colour: ' + dusty);
+  assert.ok(validateModel({ import: { file: 'm.glb', weather: { amount: 2 } }, credit }, palette, () => undefined, undefined, gltfInfo(tinyGltf)).errors.some((e) => e.path === 'import.weather'));
 });
 console.log(`\n${n} tests passed`);
