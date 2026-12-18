@@ -1,0 +1,1 @@
+Models from https://github.com/KenneyNL/Starter-Kit-Racing (models/), which its README marks as CC0. By Kenney (www.kenney.nl).

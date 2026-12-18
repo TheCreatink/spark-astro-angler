@@ -1,0 +1,56 @@
+{
+  "name": "Skyscraper B (Kenney)",
+  "import": {
+    "file": "assets/models/kenney-city-commercial/building-skyscraper-b.glb",
+    "scale": 9.4,
+    "weather": {
+      "dust": "#b0886a",
+      "amount": 0.45,
+      "fade": 0.65
+    },
+    "roughness": 0.9
+  },
+  "credit": {
+    "author": "Kenney (kenney.nl)",
+    "licence": "CC0-1.0",
+    "source": "https://kenney.nl/assets/city-kit-commercial (City Kit Commercial 2.1, License.txt in the asset folder)",
+    "title": "building-skyscraper-b"
+  },
+  "colliders": [
+    {
+      "pos": [
+        0,
+        0
+      ],
+      "radius": 6.07
+    },
+    {
+      "pos": [
+        -4.4744,
+        -4.4744
+      ],
+      "radius": 2.05
+    },
+    {
+      "pos": [
+        -4.4744,
+        4.4744
+      ],
+      "radius": 2.05
+    },
+    {
+      "pos": [
+        4.4744,
+        -4.4744
+      ],
+      "radius": 2.05
+    },
+    {
+      "pos": [
+        4.4744,
+        4.4744
+      ],
+      "radius": 2.05
+    }
+  ]
+}

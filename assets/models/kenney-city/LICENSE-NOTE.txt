@@ -1,0 +1,1 @@
+Models from https://github.com/KenneyNL/Starter-Kit-City-Builder (models/), which its README marks as CC0. By Kenney (www.kenney.nl).

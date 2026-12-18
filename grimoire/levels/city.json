@@ -600,7 +600,7 @@
    "rot": 0
   },
   {
-   "model": "tower-a",
+   "model": "k-skyscraper-b",
    "at": [
     -16,
     28
@@ -608,7 +608,7 @@
    "rot": 1.571
   },
   {
-   "model": "tower-b",
+   "model": "k-skyscraper-c",
    "at": [
     34,
     60
@@ -616,7 +616,7 @@
    "rot": -1.571
   },
   {
-   "model": "tower-a",
+   "model": "k-skyscraper-d",
    "at": [
     36,
     -30
@@ -624,7 +624,7 @@
    "rot": -1.571
   },
   {
-   "model": "tower-b",
+   "model": "k-skyscraper-e",
    "at": [
     -30,
     -24
@@ -632,7 +632,7 @@
    "rot": 1.571
   },
   {
-   "model": "tower-a",
+   "model": "k-skyscraper-a",
    "at": [
     -92,
     30
@@ -640,7 +640,7 @@
    "rot": 1.571
   },
   {
-   "model": "tower-b",
+   "model": "k-skyscraper-c",
    "at": [
     96,
     70
@@ -648,7 +648,7 @@
    "rot": -1.571
   },
   {
-   "model": "tower-a",
+   "model": "k-skyscraper-b",
    "at": [
     -70,
     -30
@@ -656,7 +656,7 @@
    "rot": 0
   },
   {
-   "model": "tower-b",
+   "model": "k-skyscraper-e",
    "at": [
     104,
     -30
@@ -664,7 +664,7 @@
    "rot": -1.571
   },
   {
-   "model": "tower-a",
+   "model": "k-skyscraper-b",
    "at": [
     -100,
     90
@@ -672,7 +672,7 @@
    "rot": 1.571
   },
   {
-   "model": "block-low",
+   "model": "k-building-a",
    "at": [
     -60,
     72
@@ -680,7 +680,7 @@
    "rot": 0
   },
   {
-   "model": "block-low",
+   "model": "k-building-b",
    "at": [
     60,
     96
@@ -688,7 +688,7 @@
    "rot": 3.142
   },
   {
-   "model": "block-low",
+   "model": "k-building-c",
    "at": [
     100,
     22
@@ -696,7 +696,7 @@
    "rot": -1.571
   },
   {
-   "model": "block-low",
+   "model": "k-building-d",
    "at": [
     -98,
     -6
@@ -704,7 +704,7 @@
    "rot": 1.571
   },
   {
-   "model": "block-low",
+   "model": "k-building-a",
    "at": [
     30,
     45
@@ -712,7 +712,7 @@
    "rot": -1.571
   },
   {
-   "model": "block-low",
+   "model": "k-building-b",
    "at": [
     -70,
     100
@@ -832,7 +832,7 @@
    "rot": 4.342
   },
   {
-   "model": "sedan",
+   "model": "k-truck",
    "at": [
     6,
     40
@@ -840,7 +840,7 @@
    "rot": 0.3
   },
   {
-   "model": "sedan",
+   "model": "k-truck",
    "at": [
     11,
     10
@@ -848,7 +848,7 @@
    "rot": 3.0
   },
   {
-   "model": "sedan",
+   "model": "k-truck",
    "at": [
     4,
     -20
@@ -856,7 +856,7 @@
    "rot": 1.7
   },
   {
-   "model": "sedan",
+   "model": "k-truck",
    "at": [
     0,
     70
@@ -864,7 +864,7 @@
    "rot": 0.1
   },
   {
-   "model": "sedan",
+   "model": "k-truck",
    "at": [
     -3,
     92
@@ -872,7 +872,7 @@
    "rot": 2.0
   },
   {
-   "model": "sedan",
+   "model": "k-truck",
    "at": [
     55,
     20
@@ -880,7 +880,7 @@
    "rot": 1.4
   },
   {
-   "model": "sedan",
+   "model": "k-truck",
    "at": [
     -40,
     20
@@ -888,7 +888,7 @@
    "rot": -0.2
   },
   {
-   "model": "sedan",
+   "model": "k-truck",
    "at": [
     70,
     -30
@@ -1048,6 +1048,38 @@
    "rot": 0,
    "id": "moon",
    "y": 27.5
+  },
+  {
+   "model": "k-console-desk",
+   "at": [
+    78.6,
+    -8.6
+   ],
+   "rot": -1.571
+  },
+  {
+   "model": "k-console-desk",
+   "at": [
+    78.6,
+    0.6
+   ],
+   "rot": -1.571
+  },
+  {
+   "model": "k-computer-bank",
+   "at": [
+    79.2,
+    -11.2
+   ],
+   "rot": -1.571
+  },
+  {
+   "model": "k-computer-bank",
+   "at": [
+    79.2,
+    3.2
+   ],
+   "rot": -1.571
   }
  ],
  "pois": [

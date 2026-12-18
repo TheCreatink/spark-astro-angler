@@ -1,0 +1,28 @@
+{
+  "name": "Garage (Kenney)",
+  "import": {
+    "file": "assets/models/kenney-city/building-garage.glb",
+    "scale": 10,
+    "weather": {
+      "dust": "#b0886a",
+      "amount": 0.45,
+      "fade": 0.65
+    },
+    "roughness": 0.92
+  },
+  "credit": {
+    "author": "Kenney (kenney.nl)",
+    "licence": "CC0-1.0",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder (models/)",
+    "title": "building-garage"
+  },
+  "colliders": [
+    {
+      "pos": [
+        0,
+        0
+      ],
+      "radius": 5.2
+    }
+  ]
+}

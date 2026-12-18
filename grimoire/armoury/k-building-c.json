@@ -1,0 +1,56 @@
+{
+  "name": "City building C (Kenney)",
+  "import": {
+    "file": "assets/models/kenney-city/building-small-c.glb",
+    "scale": 13,
+    "weather": {
+      "dust": "#b0886a",
+      "amount": 0.45,
+      "fade": 0.65
+    },
+    "roughness": 0.92
+  },
+  "credit": {
+    "author": "Kenney (kenney.nl)",
+    "licence": "CC0-1.0",
+    "source": "https://github.com/KenneyNL/Starter-Kit-City-Builder (models/)",
+    "title": "building-small-c"
+  },
+  "colliders": [
+    {
+      "pos": [
+        0,
+        0
+      ],
+      "radius": 6.0
+    },
+    {
+      "pos": [
+        -4.5,
+        -4.5
+      ],
+      "radius": 2.3
+    },
+    {
+      "pos": [
+        -4.5,
+        4.5
+      ],
+      "radius": 2.3
+    },
+    {
+      "pos": [
+        4.5,
+        -4.5
+      ],
+      "radius": 2.3
+    },
+    {
+      "pos": [
+        4.5,
+        4.5
+      ],
+      "radius": 2.3
+    }
+  ]
+}
